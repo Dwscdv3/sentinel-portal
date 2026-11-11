@@ -14,11 +14,16 @@ from typing import Any
 def calculate_bearing_frequencies(
     *,
     rpm: Any,
-    rolling_element_count: Any,
-    rolling_element_diameter_mm: Any,
-    pitch_diameter_mm: Any,
-    contact_angle_deg: Any,
+    rolling_element_count: Any = None,
+    rolling_element_diameter_mm: Any = None,
+    pitch_diameter_mm: Any = None,
+    contact_angle_deg: Any = 0.0,
+    rows: Any = 1,
     shaft_speed_ratio: Any = 1.0,
+    bpfo: Any = None,
+    bpfi: Any = None,
+    bsf: Any = None,
+    ftf: Any = None,
 ) -> dict[str, float]:
     """Return local-shaft BPFO/BPFI/BSF/FTF frequencies.
 
@@ -28,12 +33,29 @@ def calculate_bearing_frequencies(
     base_rpm = _positive_float("rpm", rpm)
     speed_ratio = _positive_float("shaft_speed_ratio", shaft_speed_ratio)
     shaft_hz = base_rpm * speed_ratio / 60.0
-    orders = calculate_bearing_orders(
-        rolling_element_count=rolling_element_count,
-        rolling_element_diameter_mm=rolling_element_diameter_mm,
-        pitch_diameter_mm=pitch_diameter_mm,
-        contact_angle_deg=contact_angle_deg,
-    )
+    if bpfo is not None and bpfi is not None and bsf is not None and ftf is not None:
+        orders = {
+            "BPFO": _positive_float("bpfo", bpfo),
+            "BPFI": _positive_float("bpfi", bpfi),
+            "BSF": _positive_float("bsf", bsf),
+            "FTF": _positive_float("ftf", ftf),
+        }
+    else:
+        orders = calculate_bearing_orders(
+            rolling_element_count=rolling_element_count,
+            rolling_element_diameter_mm=rolling_element_diameter_mm,
+            pitch_diameter_mm=pitch_diameter_mm,
+            contact_angle_deg=contact_angle_deg,
+            rows=rows,
+        )
+        if bpfo is not None:
+            orders["BPFO"] = _positive_float("bpfo", bpfo)
+        if bpfi is not None:
+            orders["BPFI"] = _positive_float("bpfi", bpfi)
+        if bsf is not None:
+            orders["BSF"] = _positive_float("bsf", bsf)
+        if ftf is not None:
+            orders["FTF"] = _positive_float("ftf", ftf)
     return {
         "shaft_speed_ratio": speed_ratio,
         "shaft_rpm": base_rpm * speed_ratio,
@@ -51,9 +73,11 @@ def calculate_bearing_orders(
     rolling_element_diameter_mm: Any,
     pitch_diameter_mm: Any,
     contact_angle_deg: Any,
+    rows: Any = 1,
 ) -> dict[str, float]:
     """Return BPFO/BPFI/BSF/FTF orders relative to the local shaft."""
     element_count = _positive_int("rolling_element_count", rolling_element_count)
+    row_count = _positive_int("rows", 1 if rows is None else rows)
     element_diameter = _positive_float(
         "rolling_element_diameter_mm", rolling_element_diameter_mm
     )
@@ -64,8 +88,8 @@ def calculate_bearing_orders(
         )
 
     contact_angle = _finite_float("contact_angle_deg", contact_angle_deg)
-    if not 0.0 <= contact_angle < 90.0:
-        raise ValueError("contact_angle_deg must be in the range [0, 90)")
+    if not 0.0 <= contact_angle <= 90.0:
+        raise ValueError("contact_angle_deg must be in the range [0, 90]")
 
     diameter_ratio_cos = (
         element_diameter
@@ -75,8 +99,9 @@ def calculate_bearing_orders(
     if not 0.0 <= diameter_ratio_cos < 1.0:
         raise ValueError("bearing geometry produces an invalid diameter ratio")
 
-    bpfo_order = element_count / 2.0 * (1.0 - diameter_ratio_cos)
-    bpfi_order = element_count / 2.0 * (1.0 + diameter_ratio_cos)
+    elements_per_row = element_count / float(row_count)
+    bpfo_order = elements_per_row / 2.0 * (1.0 - diameter_ratio_cos)
+    bpfi_order = elements_per_row / 2.0 * (1.0 + diameter_ratio_cos)
     bsf_order = (
         pitch_diameter
         / (2.0 * element_diameter)

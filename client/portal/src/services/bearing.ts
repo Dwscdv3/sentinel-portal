@@ -32,10 +32,15 @@ export type BearingModel = {
   brand: string;
   model: string;
   bearing_type?: BearingType | null;
+  rows: number;
   rolling_element_count: number;
   rolling_element_diameter_mm: number;
   pitch_diameter_mm: number;
   contact_angle_deg: number;
+  bpfo: number;
+  bpfi: number;
+  bsf: number;
+  ftf: number;
   description?: string | null;
   active: boolean;
 };
@@ -44,12 +49,70 @@ export type BearingModelPayload = {
   brand: string;
   model: string;
   bearing_type?: BearingType | null;
+  rows: number;
   rolling_element_count: number;
   rolling_element_diameter_mm: number;
   pitch_diameter_mm: number;
   contact_angle_deg: number;
+  bpfo?: number;
+  bpfi?: number;
+  bsf?: number;
+  ftf?: number;
   description?: string;
   active: boolean;
+};
+
+export type BearingFaultOrders = {
+  bpfo: number;
+  bpfi: number;
+  bsf: number;
+  ftf: number;
+};
+
+export const calculateBearingOrders = (params: {
+  rows?: number | null;
+  rolling_element_count?: number | null;
+  rolling_element_diameter_mm?: number | null;
+  pitch_diameter_mm?: number | null;
+  contact_angle_deg?: number | null;
+}): BearingFaultOrders | null => {
+  const rows = Number(params.rows ?? 1);
+  const count = Number(params.rolling_element_count);
+  const elementDia = Number(params.rolling_element_diameter_mm);
+  const pitchDia = Number(params.pitch_diameter_mm);
+  const angleDeg = Number(params.contact_angle_deg ?? 0);
+
+  if (
+    !Number.isFinite(rows) ||
+    rows < 1 ||
+    !Number.isInteger(rows) ||
+    !Number.isFinite(count) ||
+    count < 3 ||
+    !Number.isInteger(count) ||
+    !Number.isFinite(elementDia) ||
+    elementDia <= 0 ||
+    !Number.isFinite(pitchDia) ||
+    pitchDia <= elementDia ||
+    !Number.isFinite(angleDeg) ||
+    angleDeg < 0 ||
+    angleDeg > 90
+  ) {
+    return null;
+  }
+
+  const ratioCos = (elementDia / pitchDia) * Math.cos((angleDeg * Math.PI) / 180);
+  if (!Number.isFinite(ratioCos) || ratioCos < 0 || ratioCos >= 1) {
+    return null;
+  }
+
+  const elementsPerRow = count / rows;
+  const round4 = (val: number) => Number(val.toFixed(4));
+  return {
+    bpfo: round4((elementsPerRow / 2) * (1 - ratioCos)),
+    bpfi: round4((elementsPerRow / 2) * (1 + ratioCos)),
+    bsf: round4((pitchDia / (2 * elementDia)) * (1 - ratioCos * ratioCos)),
+    ftf: round4(0.5 * (1 - ratioCos)),
+  };
 };
 
 export type BearingQueryParams = {

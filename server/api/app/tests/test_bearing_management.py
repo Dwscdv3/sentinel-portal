@@ -51,6 +51,37 @@ def test_bearing_contract_rejects_unknown_type_option():
         BearingModelCreate(**payload)
 
 
+def test_bearing_contract_calculates_fault_orders_by_rows_and_allows_override():
+    single_row = BearingModelCreate(**_bearing_payload())
+    assert single_row.rows == 1
+    assert single_row.bpfo == pytest.approx(3.5885)
+    assert single_row.bpfi == pytest.approx(5.4115)
+    assert single_row.bsf == pytest.approx(2.3671)
+    assert single_row.ftf == pytest.approx(0.3987)
+
+    double_row_payload = {
+        **_bearing_payload(),
+        "rows": 2,
+        "rolling_element_count": 18,
+    }
+    double_row = BearingModelCreate(**double_row_payload)
+    assert double_row.rows == 2
+    assert double_row.bpfo == pytest.approx(3.5885)
+    assert double_row.bpfi == pytest.approx(5.4115)
+
+    overridden = BearingModelCreate(
+        **double_row_payload,
+        bpfo=4.1234,
+        bpfi=6.2345,
+        bsf=2.5,
+        ftf=0.45,
+    )
+    assert overridden.bpfo == pytest.approx(4.1234)
+    assert overridden.bpfi == pytest.approx(6.2345)
+    assert overridden.bsf == pytest.approx(2.5)
+    assert overridden.ftf == pytest.approx(0.45)
+
+
 def test_binding_contract_rejects_duplicate_locations():
     bearing_id = uuid4()
     location_id = uuid4()
@@ -258,10 +289,15 @@ async def test_binding_response_uses_explicit_dto_without_recursive_relationship
                 "brand": "SKF",
                 "model": "6205",
                 "bearing_type": None,
+                "rows": 1,
                 "rolling_element_count": 9,
                 "rolling_element_diameter_mm": 7.9,
                 "pitch_diameter_mm": 39.0,
                 "contact_angle_deg": 0.0,
+                "bpfo": 3.5885,
+                "bpfi": 5.4115,
+                "bsf": 2.3671,
+                "ftf": 0.3987,
                 "description": None,
                 "active": True,
                 "id": str(bearing.id),

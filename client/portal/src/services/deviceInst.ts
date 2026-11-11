@@ -15,9 +15,25 @@ export type DeviceInst = {
   device_spec?: { id: string; name: string; model: string; brand: string };
   sensor_monitorings?: Array<{
     id: string;
+    location_id?: string | null;
     location?: { id: string; name: string } | null;
     sensor?: { id: string; sn: string } | null;
   }>;
+  diagnosis_task_completed?: number;
+  diagnosis_task_total?: number;
+};
+
+export type DeviceDiagnosisTaskResult = {
+  tasks: Array<{
+    id: string;
+    sn: string;
+    action: number;
+    val: number;
+    status: number;
+    create_time: string;
+  }>;
+  diagnosis_task_completed: number;
+  diagnosis_task_total: number;
 };
 
 export type DeviceInstPayload = {
@@ -64,5 +80,15 @@ export async function updateDeviceInst(id: string, payload: Partial<DeviceInstPa
 export async function deleteDeviceInst(id: string) {
   return request<{ message: string }>(`/api/v1/device-insts/${id}`, {
     method: 'DELETE',
+  });
+}
+
+export async function createDeviceDiagnosisTasks(
+  deviceId: string,
+  payload?: { location_id?: string; location_ids?: string[] },
+) {
+  return request<DeviceDiagnosisTaskResult>(`/api/v1/devices/${deviceId}/diagnosis-tasks`, {
+    method: 'POST',
+    data: payload || {},
   });
 }

@@ -282,6 +282,15 @@ def _bearing_binding_context(
     bearing: BearingModel,
     rpm: Any,
 ) -> dict[str, Any]:
+    rows = getattr(bearing, "rows", None) or 1
+    raw_bpfo = getattr(bearing, "bpfo", None)
+    raw_bpfi = getattr(bearing, "bpfi", None)
+    raw_bsf = getattr(bearing, "bsf", None)
+    raw_ftf = getattr(bearing, "ftf", None)
+    bpfo_val = float(raw_bpfo) if raw_bpfo is not None and float(raw_bpfo) > 0 else None
+    bpfi_val = float(raw_bpfi) if raw_bpfi is not None and float(raw_bpfi) > 0 else None
+    bsf_val = float(raw_bsf) if raw_bsf is not None and float(raw_bsf) > 0 else None
+    ftf_val = float(raw_ftf) if raw_ftf is not None and float(raw_ftf) > 0 else None
     result = {
         "id": binding.id,
         "device_spec_id": binding.device_spec_id,
@@ -295,10 +304,15 @@ def _bearing_binding_context(
             "brand": bearing.brand,
             "model": bearing.model,
             "bearing_type": bearing.bearing_type,
+            "rows": rows,
             "rolling_element_count": bearing.rolling_element_count,
             "rolling_element_diameter_mm": bearing.rolling_element_diameter_mm,
             "pitch_diameter_mm": bearing.pitch_diameter_mm,
             "contact_angle_deg": bearing.contact_angle_deg,
+            "bpfo": bpfo_val,
+            "bpfi": bpfi_val,
+            "bsf": bsf_val,
+            "ftf": ftf_val,
             "description": bearing.description,
             "active": bearing.active,
         },
@@ -310,7 +324,12 @@ def _bearing_binding_context(
             rolling_element_diameter_mm=bearing.rolling_element_diameter_mm,
             pitch_diameter_mm=bearing.pitch_diameter_mm,
             contact_angle_deg=bearing.contact_angle_deg,
+            rows=rows,
             shaft_speed_ratio=binding.shaft_speed_ratio,
+            bpfo=bpfo_val,
+            bpfi=bpfi_val,
+            bsf=bsf_val,
+            ftf=ftf_val,
         )
         result["frequency_validation_error"] = None
     except ValueError as exc:

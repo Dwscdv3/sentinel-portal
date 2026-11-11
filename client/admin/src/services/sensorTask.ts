@@ -7,7 +7,7 @@ export type SensorTask = {
   action: number;
   val: number;
   remark?: string | null;
-  status: 0 | 1 | 2;
+  status: 0 | 1 | 2 | 3;
   create_time: string;
   dispatched_at?: string | null;
   complete_time?: string | null;
@@ -31,6 +31,7 @@ export async function listSensorTasks(params: {
   pageSize?: number;
   keyword?: string;
   status?: number;
+  task_type?: string;
 }) {
   return request<PagedSensorTaskResponse>('/api/v1/sensors/tasks', {
     method: 'GET',

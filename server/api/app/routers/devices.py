@@ -2,7 +2,7 @@
 Device related management endpoints
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Query, BackgroundTasks
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, BackgroundTasks
 from datetime import datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List, Optional, cast
@@ -62,6 +62,7 @@ from pub.contract.devices import (
     DeviceInstCreate,
     DeviceInstUpdate,
     DeviceInstResponse,
+    DeviceDiagnosisTaskCreate,
     SensorMonitoringCreate,
     SensorMonitoringUpdate,
     SensorMonitoringResponse,
@@ -528,14 +529,27 @@ async def update_bearing(
         raise HTTPException(status_code=404, detail="Bearing model not found")
 
     update_data = item.model_dump(exclude_unset=True)
+    geometry_keys = {
+        "rows",
+        "rolling_element_count",
+        "rolling_element_diameter_mm",
+        "pitch_diameter_mm",
+        "contact_angle_deg",
+    }
+    geometry_changed = any(key in update_data for key in geometry_keys)
     merged = {
         "brand": obj.brand,
         "model": obj.model,
         "bearing_type": obj.bearing_type,
+        "rows": getattr(obj, "rows", 1) or 1,
         "rolling_element_count": obj.rolling_element_count,
         "rolling_element_diameter_mm": obj.rolling_element_diameter_mm,
         "pitch_diameter_mm": obj.pitch_diameter_mm,
         "contact_angle_deg": obj.contact_angle_deg,
+        "bpfo": None if geometry_changed else getattr(obj, "bpfo", None),
+        "bpfi": None if geometry_changed else getattr(obj, "bpfi", None),
+        "bsf": None if geometry_changed else getattr(obj, "bsf", None),
+        "ftf": None if geometry_changed else getattr(obj, "ftf", None),
         "description": obj.description,
         "active": obj.active,
         **update_data,
@@ -545,7 +559,10 @@ async def update_bearing(
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     normalized = validated.model_dump()
-    update_data = {key: normalized[key] for key in update_data}
+    keys_to_update = set(update_data.keys())
+    if geometry_changed:
+        keys_to_update.update({"bpfo", "bpfi", "bsf", "ftf"})
+    update_data = {key: normalized[key] for key in keys_to_update}
 
     duplicate = await BearingService.find_duplicate(
         session,
@@ -1106,7 +1123,29 @@ async def list_device_insts(
         sort_by=sort_by,
         sort_order=sort_order or "ascend",
     )
+    await DeviceInstService.attach_diagnosis_task_summary(session, items)
     return success({"items": items, "total": total})
+
+
+@router.post("/devices/{device_id}/diagnosis-tasks")
+async def create_device_diagnosis_tasks(
+    device_id: UUID,
+    item: Optional[DeviceDiagnosisTaskCreate] = Body(default=None),
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    tenant_id = cast(UUID, current_account.tenant_id)
+    await _require_tenant_device(session, tenant_id, device_id)
+    location_ids = item.resolved_location_ids() if item is not None else []
+    try:
+        result = await DeviceInstService.create_diagnosis_tasks(
+            session=session,
+            device_id=device_id,
+            location_ids=location_ids,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return success(result)
 
 
 @router.get("/wx-mini-app/health-archive/devices")

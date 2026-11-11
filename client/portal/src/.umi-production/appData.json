@@ -31,7 +31,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -44,7 +44,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -57,7 +57,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -74,7 +74,7 @@
             0
           ]
         },
-        "register": 3
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -88,10 +88,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            2
+            1
           ]
         },
-        "register": 3
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -135,10 +135,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            31
+            32
           ]
         },
-        "register": 13
+        "register": 12
       },
       "enableBy": "register"
     },
@@ -151,7 +151,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -188,7 +188,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -201,7 +201,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -218,7 +218,7 @@
             0
           ]
         },
-        "register": 5
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -1070,7 +1070,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1087,7 +1087,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1113,7 +1113,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 50
+        "register": 52
       },
       "enableBy": "register"
     },
@@ -1126,7 +1126,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 27
+        "register": 16
       },
       "enableBy": "config"
     },
@@ -1139,7 +1139,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 10
+        "register": 5
       },
       "enableBy": "config"
     },
@@ -1153,7 +1153,7 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            1
+            0
           ]
         },
         "register": 0
@@ -1169,7 +1169,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1195,7 +1195,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 21
+        "register": 18
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
@@ -1245,7 +1245,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1259,7 +1259,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            1
+            0
           ]
         },
         "register": 1
@@ -1313,7 +1313,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1326,7 +1326,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1365,7 +1365,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
@@ -1403,7 +1403,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1442,7 +1442,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
@@ -1454,7 +1454,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 13
+        "register": 12
       },
       "enableBy": "config"
     },
@@ -1479,7 +1479,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy": {
@@ -1491,7 +1491,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1504,7 +1504,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1517,7 +1517,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
@@ -1583,7 +1583,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
@@ -1607,7 +1607,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1633,7 +1633,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1646,7 +1646,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 26
+        "register": 23
       },
       "enableBy": "register"
     },
@@ -1659,7 +1659,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 20
+        "register": 10
       }
     },
     "./node_modules/@umijs/preset-umi/dist/commands/help": {
@@ -1684,7 +1684,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1710,7 +1710,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1723,7 +1723,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1749,7 +1749,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1775,7 +1775,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1866,7 +1866,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1918,7 +1918,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1931,7 +1931,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1959,7 +1959,7 @@
       },
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/plugins/dist/antd": {
@@ -1972,7 +1972,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            3
+            1
           ],
           "modifyAppData": [
             0
@@ -1981,7 +1981,7 @@
             0
           ]
         },
-        "register": 6
+        "register": 5
       }
     },
     "./node_modules/@umijs/plugins/dist/dva": {
@@ -1993,7 +1993,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 7
+        "register": 3
       },
       "enableBy": "config"
     },
@@ -2006,7 +2006,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2031,7 +2031,7 @@
             0
           ]
         },
-        "register": 2
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -2070,7 +2070,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2096,7 +2096,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -2133,7 +2133,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2146,7 +2146,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -2159,7 +2159,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2172,7 +2172,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2202,7 +2202,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -2219,7 +2219,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -2462,6 +2462,11 @@
             "path": "/monitoring/threshold",
             "name": "阀值定义",
             "component": "@/pages/Monitoring/Threshold"
+          },
+          {
+            "path": "/monitoring/tasks",
+            "name": "任务列表",
+            "component": "@/pages/Monitoring/Tasks"
           },
           {
             "path": "/monitoring",
@@ -2745,6 +2750,11 @@
             "path": "/monitoring/threshold",
             "name": "阀值定义",
             "component": "@/pages/Monitoring/Threshold"
+          },
+          {
+            "path": "/monitoring/tasks",
+            "name": "任务列表",
+            "component": "@/pages/Monitoring/Tasks"
           },
           {
             "path": "/monitoring",
@@ -3916,7 +3926,7 @@
       "parentId": "19",
       "id": "21",
       "absPath": "/device/bearings",
-      "__content": "import { useRef, useState } from 'react';\nimport {\n  ActionType,\n  ModalForm,\n  PageContainer,\n  ProColumns,\n  ProFormDigit,\n  ProFormSelect,\n  ProFormSwitch,\n  ProFormText,\n  ProTable,\n} from '@ant-design/pro-components';\nimport { Button, Popconfirm, Space, Tag, message } from 'antd';\nimport {\n  BearingModel,\n  BearingModelPayload,\n  BEARING_TYPE_OPTIONS,\n  createBearing,\n  deleteBearing,\n  getBearingTypeLabel,\n  queryBearings,\n  updateBearing,\n} from '@/services/bearing';\nimport { OPERATION_COL_WIDTH, renderRefSafeTableOptions } from '@/utils/proTableOptions';\n\ntype BearingFormValues = BearingModelPayload;\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | { data?: { detail?: string }; info?: { errorMessage?: string }; message?: string }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst BearingPage = () => {\n  const actionRef = useRef<ActionType>();\n  const [saving, setSaving] = useState(false);\n  const [modalOpen, setModalOpen] = useState(false);\n  const [editing, setEditing] = useState<BearingModel | null>(null);\n\n  const columns: ProColumns<BearingModel>[] = [\n    { title: '序号', valueType: 'indexBorder', width: 68, hideInSearch: true, fixed: 'left' },\n    {\n      title: '轴承类型',\n      dataIndex: 'bearing_type',\n      width: 140,\n      valueType: 'select',\n      valueEnum: Object.fromEntries(BEARING_TYPE_OPTIONS.map((option) => [option.value, { text: option.label }])),\n      render: (_, row) => getBearingTypeLabel(row.bearing_type),\n    },\n    { title: '品牌', dataIndex: 'brand', width: 140, sorter: true },\n    { title: '型号', dataIndex: 'model', width: 160, sorter: true },\n    { title: '滚动体数量', dataIndex: 'rolling_element_count', width: 110, hideInSearch: true },\n    { title: '滚动体直径(mm)', dataIndex: 'rolling_element_diameter_mm', width: 140, hideInSearch: true },\n    { title: '节圆直径(mm)', dataIndex: 'pitch_diameter_mm', width: 130, hideInSearch: true },\n    { title: '接触角(°)', dataIndex: 'contact_angle_deg', width: 100, hideInSearch: true },\n    {\n      title: '状态',\n      dataIndex: 'active',\n      width: 90,\n      valueType: 'select',\n      valueEnum: {\n        true: { text: '启用' },\n        false: { text: '停用' },\n      },\n      render: (_, row) => (row.active ? <Tag color=\"success\">启用</Tag> : <Tag>停用</Tag>),\n    },\n    { title: '备注', dataIndex: 'description', ellipsis: true, hideInSearch: true, render: (_, row) => row.description || '-' },\n    {\n      title: '操作',\n      valueType: 'option',\n      width: OPERATION_COL_WIDTH,\n      fixed: 'right',\n      align: 'center',\n      render: (_, row) => (\n        <Space size=\"middle\">\n          <a\n            onClick={() => {\n              setEditing(row);\n              setModalOpen(true);\n            }}\n          >\n            编辑\n          </a>\n          <Popconfirm\n            title=\"确认删除该轴承型号吗？\"\n            onConfirm={async () => {\n              try {\n                await deleteBearing(row.id);\n                message.success('删除成功');\n                actionRef.current?.reload();\n              } catch (error) {\n                message.error(toErrorMessage(error));\n              }\n            }}\n          >\n            <a style={{ color: '#ff4d4f' }}>删除</a>\n          </Popconfirm>\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"轴承型号\">\n      <ProTable<BearingModel>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        request={queryBearings}\n        scroll={{ x: 'max-content' }}\n        search={{ labelWidth: 'auto' }}\n        pagination={{ defaultPageSize: 20, showSizeChanger: true }}\n        optionsRender={renderRefSafeTableOptions}\n        toolBarRender={() => [\n          <Button\n            key=\"create\"\n            type=\"primary\"\n            onClick={() => {\n              setEditing(null);\n              setModalOpen(true);\n            }}\n          >\n            新建轴承型号\n          </Button>,\n        ]}\n      />\n\n      <ModalForm<BearingFormValues>\n        title={editing ? '编辑轴承型号' : '新建轴承型号'}\n        open={modalOpen}\n        modalProps={{\n          destroyOnHidden: true,\n          onCancel: () => {\n            setModalOpen(false);\n            setEditing(null);\n          },\n        }}\n        submitter={{\n          submitButtonProps: { loading: saving },\n          searchConfig: { submitText: '保存' },\n        }}\n        initialValues={\n          editing\n            ? {\n                brand: editing.brand,\n                model: editing.model,\n                bearing_type: editing.bearing_type,\n                rolling_element_count: editing.rolling_element_count,\n                rolling_element_diameter_mm: editing.rolling_element_diameter_mm,\n                pitch_diameter_mm: editing.pitch_diameter_mm,\n                contact_angle_deg: editing.contact_angle_deg,\n                description: editing.description || undefined,\n                active: editing.active,\n              }\n            : { contact_angle_deg: 0, active: true }\n        }\n        onFinish={async (values) => {\n          if (values.rolling_element_diameter_mm >= values.pitch_diameter_mm) {\n            message.error('滚动体直径必须小于节圆直径');\n            return false;\n          }\n          const payload: BearingModelPayload = {\n            brand: values.brand.trim(),\n            model: values.model.trim(),\n            bearing_type: values.bearing_type || null,\n            rolling_element_count: values.rolling_element_count,\n            rolling_element_diameter_mm: values.rolling_element_diameter_mm,\n            pitch_diameter_mm: values.pitch_diameter_mm,\n            contact_angle_deg: values.contact_angle_deg,\n            description: values.description?.trim() || undefined,\n            active: values.active ?? true,\n          };\n          setSaving(true);\n          try {\n            if (editing) {\n              await updateBearing(editing.id, payload);\n            } else {\n              await createBearing(payload);\n            }\n            message.success('保存成功');\n            setModalOpen(false);\n            setEditing(null);\n            actionRef.current?.reload();\n            return true;\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return false;\n          } finally {\n            setSaving(false);\n          }\n        }}\n      >\n        <ProFormSelect name=\"bearing_type\" label=\"轴承类型\" options={BEARING_TYPE_OPTIONS as any} rules={[{ required: true, message: '请选择轴承类型' }]} />\n        <ProFormText name=\"brand\" label=\"品牌\" rules={[{ required: true, message: '请输入品牌' }]} />\n        <ProFormText name=\"model\" label=\"型号\" rules={[{ required: true, message: '请输入型号' }]} />\n        <ProFormDigit name=\"rolling_element_count\" label=\"滚动体数量\" min={1} fieldProps={{ precision: 0 }} rules={[{ required: true, message: '请输入滚动体数量' }]} />\n        <ProFormDigit name=\"rolling_element_diameter_mm\" label=\"滚动体直径(mm)\" min={0.0001} fieldProps={{ precision: 4 }} rules={[{ required: true, message: '请输入滚动体直径' }]} />\n        <ProFormDigit name=\"pitch_diameter_mm\" label=\"节圆直径(mm)\" min={0.0001} fieldProps={{ precision: 4 }} rules={[{ required: true, message: '请输入节圆直径' }]} />\n        <ProFormDigit name=\"contact_angle_deg\" label=\"接触角(°)\" min={0} max={89.9999} fieldProps={{ precision: 4 }} rules={[{ required: true, message: '请输入接触角' }]} />\n        <ProFormText name=\"description\" label=\"备注\" />\n        <ProFormSwitch name=\"active\" label=\"启用状态\" />\n      </ModalForm>\n    </PageContainer>\n  );\n};\n\nexport default BearingPage;\n",
+      "__content": "import { useRef, useState } from 'react';\nimport {\n  ActionType,\n  ModalForm,\n  PageContainer,\n  ProColumns,\n  ProFormDigit,\n  ProFormInstance,\n  ProFormSelect,\n  ProFormSwitch,\n  ProFormText,\n  ProTable,\n} from '@ant-design/pro-components';\nimport { Button, Col, Divider, Popconfirm, Row, Space, Tag, Typography, message } from 'antd';\nimport {\n  BearingModel,\n  BearingModelPayload,\n  BEARING_TYPE_OPTIONS,\n  calculateBearingOrders,\n  createBearing,\n  deleteBearing,\n  getBearingTypeLabel,\n  queryBearings,\n  updateBearing,\n} from '@/services/bearing';\nimport { OPERATION_COL_WIDTH, renderRefSafeTableOptions } from '@/utils/proTableOptions';\n\ntype BearingFormValues = BearingModelPayload;\n\nconst GEOMETRY_FIELD_KEYS = [\n  'rows',\n  'rolling_element_count',\n  'rolling_element_diameter_mm',\n  'pitch_diameter_mm',\n  'contact_angle_deg',\n] as const;\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | { data?: { detail?: string }; info?: { errorMessage?: string }; message?: string }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst BearingPage = () => {\n  const actionRef = useRef<ActionType>();\n  const formRef = useRef<ProFormInstance<BearingFormValues>>();\n  const [saving, setSaving] = useState(false);\n  const [modalOpen, setModalOpen] = useState(false);\n  const [editing, setEditing] = useState<BearingModel | null>(null);\n  const [manualOrderEdit, setManualOrderEdit] = useState(false);\n\n  const columns: ProColumns<BearingModel>[] = [\n    { title: '序号', valueType: 'indexBorder', width: 68, hideInSearch: true, fixed: 'left' },\n    {\n      title: '轴承类型',\n      dataIndex: 'bearing_type',\n      width: 140,\n      valueType: 'select',\n      valueEnum: Object.fromEntries(BEARING_TYPE_OPTIONS.map((option) => [option.value, { text: option.label }])),\n      render: (_, row) => getBearingTypeLabel(row.bearing_type),\n    },\n    { title: '品牌', dataIndex: 'brand', width: 140, sorter: true },\n    { title: '型号', dataIndex: 'model', width: 160, sorter: true },\n    {\n      title: '列数',\n      dataIndex: 'rows',\n      width: 80,\n      hideInSearch: true,\n      render: (_, row) => row.rows ?? 1,\n    },\n    { title: '滚动体总数(Z)', dataIndex: 'rolling_element_count', width: 120, hideInSearch: true },\n    { title: '滚动体直径(mm)', dataIndex: 'rolling_element_diameter_mm', width: 140, hideInSearch: true },\n    { title: '节圆直径(mm)', dataIndex: 'pitch_diameter_mm', width: 130, hideInSearch: true },\n    { title: '接触角(°)', dataIndex: 'contact_angle_deg', width: 100, hideInSearch: true },\n    { title: 'BPFO', dataIndex: 'bpfo', width: 100, hideInSearch: true },\n    { title: 'BPFI', dataIndex: 'bpfi', width: 100, hideInSearch: true },\n    { title: 'BSF', dataIndex: 'bsf', width: 100, hideInSearch: true },\n    { title: 'FTF', dataIndex: 'ftf', width: 100, hideInSearch: true },\n    {\n      title: '状态',\n      dataIndex: 'active',\n      width: 90,\n      valueType: 'select',\n      valueEnum: {\n        true: { text: '启用' },\n        false: { text: '停用' },\n      },\n      render: (_, row) => (row.active ? <Tag color=\"success\">启用</Tag> : <Tag>停用</Tag>),\n    },\n    { title: '备注', dataIndex: 'description', ellipsis: true, hideInSearch: true, render: (_, row) => row.description || '-' },\n    {\n      title: '操作',\n      valueType: 'option',\n      width: OPERATION_COL_WIDTH,\n      fixed: 'right',\n      align: 'center',\n      render: (_, row) => (\n        <Space size=\"middle\">\n          <a\n            onClick={() => {\n              setEditing(row);\n              setManualOrderEdit(false);\n              setModalOpen(true);\n            }}\n          >\n            编辑\n          </a>\n          <Popconfirm\n            title=\"确认删除该轴承型号吗？\"\n            onConfirm={async () => {\n              try {\n                await deleteBearing(row.id);\n                message.success('删除成功');\n                actionRef.current?.reload();\n              } catch (error) {\n                message.error(toErrorMessage(error));\n              }\n            }}\n          >\n            <a style={{ color: '#ff4d4f' }}>删除</a>\n          </Popconfirm>\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"轴承型号\">\n      <ProTable<BearingModel>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        request={queryBearings}\n        scroll={{ x: 'max-content' }}\n        search={{ labelWidth: 'auto' }}\n        pagination={{ defaultPageSize: 20, showSizeChanger: true }}\n        optionsRender={renderRefSafeTableOptions}\n        toolBarRender={() => [\n          <Button\n            key=\"create\"\n            type=\"primary\"\n            onClick={() => {\n              setEditing(null);\n              setManualOrderEdit(false);\n              setModalOpen(true);\n            }}\n          >\n            新建轴承型号\n          </Button>,\n        ]}\n      />\n\n      <ModalForm<BearingFormValues>\n        title={editing ? '编辑轴承型号' : '新建轴承型号'}\n        formRef={formRef}\n        open={modalOpen}\n        modalProps={{\n          destroyOnHidden: true,\n          onCancel: () => {\n            setModalOpen(false);\n            setEditing(null);\n            setManualOrderEdit(false);\n          },\n        }}\n        submitter={{\n          submitButtonProps: { loading: saving },\n          searchConfig: { submitText: '保存' },\n        }}\n        initialValues={\n          editing\n            ? {\n                brand: editing.brand,\n                model: editing.model,\n                bearing_type: editing.bearing_type,\n                rows: editing.rows ?? 1,\n                rolling_element_count: editing.rolling_element_count,\n                rolling_element_diameter_mm: editing.rolling_element_diameter_mm,\n                pitch_diameter_mm: editing.pitch_diameter_mm,\n                contact_angle_deg: editing.contact_angle_deg,\n                bpfo: editing.bpfo,\n                bpfi: editing.bpfi,\n                bsf: editing.bsf,\n                ftf: editing.ftf,\n                description: editing.description || undefined,\n                active: editing.active,\n              }\n            : { rows: 1, contact_angle_deg: 0, active: true }\n        }\n        onValuesChange={(changedValues, allValues) => {\n          if (manualOrderEdit) {\n            return;\n          }\n          const hasGeometryChange = GEOMETRY_FIELD_KEYS.some((key) => key in changedValues);\n          if (!hasGeometryChange) {\n            return;\n          }\n          const computed = calculateBearingOrders(allValues);\n          if (computed) {\n            formRef.current?.setFieldsValue(computed);\n          } else {\n            formRef.current?.setFieldsValue({\n              bpfo: undefined,\n              bpfi: undefined,\n              bsf: undefined,\n              ftf: undefined,\n            });\n          }\n        }}\n        onFinish={async (values) => {\n          if (values.rolling_element_diameter_mm >= values.pitch_diameter_mm) {\n            message.error('滚动体直径必须小于节圆直径');\n            return false;\n          }\n          const computed = calculateBearingOrders(values);\n          if (!computed) {\n            message.error('轴承几何参数无效，无法计算特征频率阶次');\n            return false;\n          }\n          const payload: BearingModelPayload = {\n            brand: values.brand.trim(),\n            model: values.model.trim(),\n            bearing_type: values.bearing_type || null,\n            rows: values.rows ?? 1,\n            rolling_element_count: values.rolling_element_count,\n            rolling_element_diameter_mm: values.rolling_element_diameter_mm,\n            pitch_diameter_mm: values.pitch_diameter_mm,\n            contact_angle_deg: values.contact_angle_deg,\n            bpfo: values.bpfo ?? computed.bpfo,\n            bpfi: values.bpfi ?? computed.bpfi,\n            bsf: values.bsf ?? computed.bsf,\n            ftf: values.ftf ?? computed.ftf,\n            description: values.description?.trim() || undefined,\n            active: values.active ?? true,\n          };\n          setSaving(true);\n          try {\n            if (editing) {\n              await updateBearing(editing.id, payload);\n            } else {\n              await createBearing(payload);\n            }\n            message.success('保存成功');\n            setModalOpen(false);\n            setEditing(null);\n            setManualOrderEdit(false);\n            actionRef.current?.reload();\n            return true;\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return false;\n          } finally {\n            setSaving(false);\n          }\n        }}\n      >\n        <ProFormSelect name=\"bearing_type\" label=\"轴承类型\" options={BEARING_TYPE_OPTIONS as any} rules={[{ required: true, message: '请选择轴承类型' }]} />\n        <ProFormText name=\"brand\" label=\"品牌\" rules={[{ required: true, message: '请输入品牌' }]} />\n        <ProFormText name=\"model\" label=\"型号\" rules={[{ required: true, message: '请输入型号' }]} />\n        <Row gutter={16}>\n          <Col span={12}>\n            <ProFormDigit\n              name=\"rows\"\n              label=\"列数(rows)\"\n              min={1}\n              max={100}\n              fieldProps={{ precision: 0 }}\n              extra=\"单列轴承填 1，双列填 2\"\n              rules={[{ required: true, message: '请输入轴承列数' }]}\n            />\n          </Col>\n          <Col span={12}>\n            <ProFormDigit\n              name=\"rolling_element_count\"\n              label=\"滚动体总数(Z)\"\n              min={3}\n              max={1000}\n              fieldProps={{ precision: 0 }}\n              extra=\"填写所有列的滚动体总数量（单列数 = 总数 ÷ 列数）\"\n              rules={[{ required: true, message: '请输入滚动体总数' }]}\n            />\n          </Col>\n        </Row>\n        <Row gutter={16}>\n          <Col span={8}>\n            <ProFormDigit name=\"rolling_element_diameter_mm\" label=\"滚动体直径(mm)\" min={0.0001} fieldProps={{ precision: 4 }} rules={[{ required: true, message: '请输入滚动体直径' }]} />\n          </Col>\n          <Col span={8}>\n            <ProFormDigit name=\"pitch_diameter_mm\" label=\"节圆直径(mm)\" min={0.0001} fieldProps={{ precision: 4 }} rules={[{ required: true, message: '请输入节圆直径' }]} />\n          </Col>\n          <Col span={8}>\n            <ProFormDigit name=\"contact_angle_deg\" label=\"接触角(°)\" min={0} max={90} fieldProps={{ precision: 4 }} rules={[{ required: true, message: '请输入接触角' }]} />\n          </Col>\n        </Row>\n\n        <Divider style={{ margin: '8px 0 16px' }} />\n        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>\n          <Space size={8}>\n            <Typography.Text strong>故障特征阶次 (倍频系数)</Typography.Text>\n            <Typography.Text type=\"secondary\" style={{ fontSize: 12 }}>\n              {manualOrderEdit ? '当前为手动编辑模式' : '默认根据几何参数与列数自动计算'}\n            </Typography.Text>\n          </Space>\n          <Button\n            size=\"small\"\n            type={manualOrderEdit ? 'default' : 'dashed'}\n            onClick={() => {\n              if (manualOrderEdit) {\n                setManualOrderEdit(false);\n                const currentValues = formRef.current?.getFieldsValue();\n                const computed = currentValues ? calculateBearingOrders(currentValues) : null;\n                if (computed) {\n                  formRef.current?.setFieldsValue(computed);\n                }\n              } else {\n                setManualOrderEdit(true);\n              }\n            }}\n          >\n            {manualOrderEdit ? '恢复自动计算' : '手动修改特征值'}\n          </Button>\n        </div>\n        <Row gutter={16}>\n          <Col span={6}>\n            <ProFormDigit\n              name=\"bpfo\"\n              label=\"BPFO (外圈)\"\n              min={0.0001}\n              disabled={!manualOrderEdit}\n              fieldProps={{ precision: 4 }}\n              rules={[{ required: true, message: '请填写或计算 BPFO' }]}\n            />\n          </Col>\n          <Col span={6}>\n            <ProFormDigit\n              name=\"bpfi\"\n              label=\"BPFI (内圈)\"\n              min={0.0001}\n              disabled={!manualOrderEdit}\n              fieldProps={{ precision: 4 }}\n              rules={[{ required: true, message: '请填写或计算 BPFI' }]}\n            />\n          </Col>\n          <Col span={6}>\n            <ProFormDigit\n              name=\"bsf\"\n              label=\"BSF (滚动体)\"\n              min={0.0001}\n              disabled={!manualOrderEdit}\n              fieldProps={{ precision: 4 }}\n              rules={[{ required: true, message: '请填写或计算 BSF' }]}\n            />\n          </Col>\n          <Col span={6}>\n            <ProFormDigit\n              name=\"ftf\"\n              label=\"FTF (保持架)\"\n              min={0.0001}\n              disabled={!manualOrderEdit}\n              fieldProps={{ precision: 4 }}\n              rules={[{ required: true, message: '请填写或计算 FTF' }]}\n            />\n          </Col>\n        </Row>\n\n        <ProFormText name=\"description\" label=\"备注\" />\n        <ProFormSwitch name=\"active\" label=\"启用状态\" />\n      </ModalForm>\n    </PageContainer>\n  );\n};\n\nexport default BearingPage;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Device/Bearing/index.tsx"
     },
@@ -3961,7 +3971,7 @@
       "parentId": "19",
       "id": "25",
       "absPath": "/device/list",
-      "__content": "import { useRef, useState } from 'react';\nimport {\n  ModalForm,\n  PageContainer,\n  ProColumns,\n  ProForm,\n  ProFormDatePicker,\n  ProFormDigit,\n  ProFormSelect,\n  ProFormText,\n  ProTable,\n} from '@ant-design/pro-components';\nimport type { ActionType } from '@ant-design/pro-components';\nimport { Button, Popconfirm, Space, Tag, message } from 'antd';\nimport type { ColumnsType } from 'antd/es/table';\nimport dayjs, { type Dayjs } from 'dayjs';\nimport { useNavigate } from 'react-router-dom';\n\nimport EntityPicker from '@/components/EntityPicker';\nimport {\n  createDeviceInst,\n  deleteDeviceInst,\n  DeviceInst,\n  DeviceInstPayload,\n  updateDeviceInst,\n} from '@/services/deviceInst';\nimport { DeviceSpec, queryDeviceSpecs } from '@/services/deviceSpec';\nimport { OPERATION_COL_WIDTH, renderRefSafeTableOptions } from '@/utils/proTableOptions';\nimport { requestPagedList } from '@/utils/proTableRequest';\n\ntype DeviceInstFormValues = {\n  name: string;\n  device_spec_id: string;\n  code: string;\n  purchase_date?: string | Dayjs;\n  life_span: number;\n  desc?: string;\n  status: number;\n  active: number;\n  available: number;\n};\n\ntype DeviceInstRecord = DeviceInst & {\n  sensor_monitorings?: Array<{\n    id?: string;\n    location?: { name?: string };\n    sensor?: { sn?: string };\n  }>;\n};\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | {\n        data?: { detail?: string };\n        info?: { errorMessage?: string };\n        message?: string;\n      }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst toApiDate = (value?: string | Dayjs): string | null => {\n  if (!value) {\n    return null;\n  }\n  if (typeof value === 'string') {\n    return value.trim() || null;\n  }\n  return value.format('YYYY-MM-DD');\n};\n\nconst DeviceListPage = () => {\n  const actionRef = useRef<ActionType>();\n  const navigate = useNavigate();\n  const [modalOpen, setModalOpen] = useState(false);\n  const [saving, setSaving] = useState(false);\n  const [editing, setEditing] = useState<DeviceInstRecord | null>(null);\n  const [copyMode, setCopyMode] = useState(false);\n\n  const specPickerColumns: ColumnsType<DeviceSpec> = [\n    { title: '名称', dataIndex: 'name' },\n    { title: '型号', dataIndex: 'model' },\n    { title: '品牌', dataIndex: 'brand' },\n    { title: '电压(V)', dataIndex: 'voltage' },\n    {\n      title: '转速(RPM)',\n      dataIndex: 'rpm',\n      render: (_, row) => (row.rpm !== undefined && row.rpm < 0 ? '变频(未定速)' : row.rpm),\n    },\n  ];\n\n  const columns: ProColumns<DeviceInstRecord>[] = [\n    {\n      title: '序号',\n      valueType: 'indexBorder',\n      width: 68,\n      hideInSearch: true,\n      fixed: 'left',\n    },\n    {\n      title: '编号',\n      dataIndex: 'code',\n      width: 180,\n      sorter: true,\n    },\n    {\n      title: '名称',\n      dataIndex: 'name',\n      width: 120,\n      ellipsis: true,\n      sorter: true,\n    },\n    {\n      title: '设备规格',\n      dataIndex: 'device_spec_id',\n      width: 160,\n      ellipsis: true,\n      hideInSearch: true,\n      render: (_, row) => {\n        const spec = row.device_spec;\n        return spec ? `${spec.name} / ${spec.model}${spec.brand ? ` / ${spec.brand}` : ''}` : '-';\n      },\n    },\n    {\n      title: '服役日期',\n      dataIndex: 'purchase_date',\n      width: 100,\n      align: 'center',\n      valueType: 'date',\n      hideInSearch: true,\n      sorter: true,\n    },\n    {\n      title: '年限(月)',\n      dataIndex: 'life_span',\n      width: 100,\n      align: 'center',\n      valueType: 'digit',\n      hideInSearch: true,\n      sorter: true,\n    },\n    {\n      title: '测点',\n      width: 220,\n      hideInSearch: true,\n      render: (_, row) => {\n        const monitorings = row.sensor_monitorings || [];\n        if (!monitorings.length) {\n          return '-';\n        }\n        return (\n          <Space size={[0, 2]} wrap>\n            {monitorings.map((monitoring, index) => {\n              const sn = monitoring.sensor?.sn || '未知SN';\n              const locationName = monitoring.location?.name || '未知测点';\n              return (\n                <Tag\n                  color=\"blue\"\n                  key={monitoring.id || index}\n                  style={{ cursor: sn !== '未知SN' ? 'pointer' : 'default' }}\n                  onClick={() => {\n                    if (sn !== '未知SN') {\n                      navigate(\n                        `/monitoring/sensors/${sn}/history?location=${encodeURIComponent(locationName)}`,\n                      );\n                    }\n                  }}\n                >\n                  {locationName}\n                </Tag>\n              );\n            })}\n          </Space>\n        );\n      },\n    },\n    {\n      title: '状态',\n      dataIndex: 'status',\n      width: 80,\n      valueType: 'select',\n      valueEnum: {\n        1: { text: '启用' },\n        0: { text: '停用' },\n      },\n      render: (_, row) => (Number(row.status) === 1 ? '启用' : '停用'),\n      sorter: true,\n    },\n    {\n      title: '描述',\n      dataIndex: 'desc',\n      width: 180,\n      ellipsis: true,\n      hideInSearch: true,\n      render: (_, row) => row.desc || '-',\n    },\n    {\n      title: '操作',\n      valueType: 'option',\n      width: 180,\n      fixed: 'right',\n      align: 'center',\n      render: (_, row) => (\n        <Space size=\"small\">\n          <a key=\"health-archive\" onClick={() => navigate(`/device/${row.id}/health-archive`)}>\n            档案\n          </a>\n          <a\n            key=\"edit\"\n            onClick={() => {\n              setEditing(row);\n              setCopyMode(false);\n              setModalOpen(true);\n            }}\n          >\n            编辑\n          </a>\n          <a\n            key=\"copy\"\n            onClick={() => {\n              setEditing(row);\n              setCopyMode(true);\n              setModalOpen(true);\n            }}\n          >\n            复制\n          </a>\n          <Popconfirm\n            key=\"delete\"\n            title=\"确认删除该设备实例吗？\"\n            onConfirm={async () => {\n              try {\n                await deleteDeviceInst(row.id);\n                message.success('删除成功');\n                actionRef.current?.reload();\n              } catch (error) {\n                message.error(toErrorMessage(error));\n              }\n            }}\n          >\n            <a style={{ color: '#ff4d4f' }}>删除</a>\n          </Popconfirm>\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"设备列表\">\n      <ProTable<DeviceInstRecord>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        scroll={{ x: 'max-content' }}\n        request={(params, sort) =>\n          requestPagedList<DeviceInstRecord>('/api/v1/device-insts', {\n            params,\n            sort: sort as any,\n            defaultPageSize: 20,\n          })\n        }\n        search={{ labelWidth: 'auto' }}\n        pagination={{ defaultPageSize: 20, showSizeChanger: true }}\n        options={{ reload: () => actionRef.current?.reload() }}\n        optionsRender={renderRefSafeTableOptions}\n        toolBarRender={() => [\n          <Button\n            key=\"create\"\n            type=\"primary\"\n            onClick={() => {\n              setEditing(null);\n              setCopyMode(false);\n              setModalOpen(true);\n            }}\n          >\n            新建设备实例\n          </Button>,\n        ]}\n      />\n\n      <ModalForm<DeviceInstFormValues>\n        title={copyMode ? '复制设备实例' : editing ? '编辑设备实例' : '新建设备实例'}\n        open={modalOpen}\n        modalProps={{\n          destroyOnHidden: true,\n          onCancel: () => {\n            setModalOpen(false);\n            setEditing(null);\n            setCopyMode(false);\n          },\n        }}\n        submitter={{\n          submitButtonProps: { loading: saving },\n          searchConfig: { submitText: '保存' },\n        }}\n        initialValues={\n          editing && !copyMode\n            ? {\n                name: editing.name,\n                device_spec_id: editing.device_spec_id,\n                code: editing.code,\n                purchase_date: editing.purchase_date ? dayjs(editing.purchase_date) : undefined,\n                life_span: editing.life_span,\n                desc: editing.desc || undefined,\n                status: Number(editing.status),\n                active: Number(editing.active),\n                available: Number(editing.available),\n              }\n            : editing && copyMode\n              ? {\n                  name: '',\n                  device_spec_id: editing.device_spec_id,\n                  code: editing.code,\n                  purchase_date: editing.purchase_date ? dayjs(editing.purchase_date) : undefined,\n                  life_span: editing.life_span,\n                  desc: editing.desc || undefined,\n                  status: Number(editing.status),\n                  active: Number(editing.active),\n                  available: Number(editing.available),\n                }\n              : {\n                  life_span: 0,\n                  status: 1,\n                  active: 1,\n                  available: 1,\n                }\n        }\n        onFinish={async (values) => {\n          setSaving(true);\n          try {\n            const payload: DeviceInstPayload = {\n              name: values.name.trim(),\n              device_spec_id: values.device_spec_id,\n              code: values.code.trim(),\n              purchase_date: toApiDate(values.purchase_date),\n              life_span: Number(values.life_span ?? 0),\n              desc: values.desc?.trim() || null,\n              status: Number(values.status ?? 1),\n              active: Number(values.active ?? 1),\n              available: Number(values.available ?? 1),\n            };\n\n            if (editing && !copyMode) {\n              await updateDeviceInst(editing.id, payload);\n              message.success('更新成功');\n            } else {\n              await createDeviceInst(payload);\n              message.success('创建成功');\n            }\n            setModalOpen(false);\n            setEditing(null);\n            setCopyMode(false);\n            actionRef.current?.reload();\n            return true;\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return false;\n          } finally {\n            setSaving(false);\n          }\n        }}\n      >\n        <ProFormText\n          name=\"code\"\n          label=\"编号\"\n          rules={[\n            { required: true, message: '请输入设备编号' },\n            { max: 36, message: '设备编号最多36个字符' },\n          ]}\n        />\n        <ProFormText\n          name=\"name\"\n          label=\"名称\"\n          rules={[\n            { required: true, message: '请输入设备名称' },\n            { max: 128, message: '设备名称最多128个字符' },\n          ]}\n        />\n        <ProForm.Item\n          name=\"device_spec_id\"\n          label=\"设备规格\"\n          rules={[{ required: true, message: '请选择设备规格' }]}\n        >\n          <EntityPicker<DeviceSpec>\n            modalTitle=\"选择设备规格\"\n            triggerText=\"选择规格\"\n            placeholder=\"请选择设备规格\"\n            valueLabel={\n              editing?.device_spec\n                ? `${editing.device_spec.name} / ${editing.device_spec.model}${\n                    editing.device_spec.brand ? ` / ${editing.device_spec.brand}` : ''\n                  }`\n                : undefined\n            }\n            fetcher={async (query) => {\n              const result = await queryDeviceSpecs(query);\n              return {\n                items: result.items || result.data,\n                total: result.total,\n              };\n            }}\n            columns={specPickerColumns}\n            getRecordLabel={(row) => `${row.name} / ${row.model} / ${row.brand}`}\n          />\n        </ProForm.Item>\n        <ProFormDatePicker\n          name=\"purchase_date\"\n          label=\"服役日期\"\n          fieldProps={{ format: 'YYYY-MM-DD' }}\n        />\n        <ProFormDigit\n          name=\"life_span\"\n          label=\"可用年限(月)\"\n          min={0}\n          fieldProps={{ precision: 0 }}\n        />\n        <ProFormSelect\n          name=\"status\"\n          label=\"状态\"\n          options={[\n            { label: '启用', value: 1 },\n            { label: '停用', value: 0 },\n          ]}\n          rules={[{ required: true, message: '请选择状态' }]}\n        />\n        <ProFormText\n          name=\"desc\"\n          label=\"描述\"\n          rules={[{ max: 128, message: '描述最多128个字符' }]}\n        />\n      </ModalForm>\n    </PageContainer>\n  );\n};\n\nexport default DeviceListPage;\n",
+      "__content": "import { useRef, useState } from 'react';\nimport {\n  ModalForm,\n  PageContainer,\n  ProColumns,\n  ProForm,\n  ProFormDatePicker,\n  ProFormDigit,\n  ProFormSelect,\n  ProFormText,\n  ProTable,\n} from '@ant-design/pro-components';\nimport type { ActionType } from '@ant-design/pro-components';\nimport { Button, Checkbox, Modal, Popconfirm, Space, Tag, Typography, message } from 'antd';\nimport type { ColumnsType } from 'antd/es/table';\nimport dayjs, { type Dayjs } from 'dayjs';\nimport { useNavigate } from 'react-router-dom';\n\nimport EntityPicker from '@/components/EntityPicker';\nimport {\n  createDeviceDiagnosisTasks,\n  createDeviceInst,\n  deleteDeviceInst,\n  DeviceInst,\n  DeviceInstPayload,\n  updateDeviceInst,\n} from '@/services/deviceInst';\nimport { DeviceSpec, queryDeviceSpecs } from '@/services/deviceSpec';\nimport { OPERATION_COL_WIDTH, renderRefSafeTableOptions } from '@/utils/proTableOptions';\nimport { requestPagedList } from '@/utils/proTableRequest';\n\ntype DeviceInstFormValues = {\n  name: string;\n  device_spec_id: string;\n  code: string;\n  purchase_date?: string | Dayjs;\n  life_span: number;\n  desc?: string;\n  status: number;\n  active: number;\n  available: number;\n};\n\ntype DeviceInstRecord = DeviceInst & {\n  sensor_monitorings?: Array<{\n    id?: string;\n    location_id?: string | null;\n    location?: { id?: string; name?: string } | null;\n    sensor?: { id?: string; sn?: string } | null;\n  }>;\n};\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | {\n        data?: { detail?: string };\n        info?: { errorMessage?: string };\n        message?: string;\n      }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst toApiDate = (value?: string | Dayjs): string | null => {\n  if (!value) {\n    return null;\n  }\n  if (typeof value === 'string') {\n    return value.trim() || null;\n  }\n  return value.format('YYYY-MM-DD');\n};\n\nconst DeviceListPage = () => {\n  const actionRef = useRef<ActionType>();\n  const navigate = useNavigate();\n  const [modalOpen, setModalOpen] = useState(false);\n  const [saving, setSaving] = useState(false);\n  const [editing, setEditing] = useState<DeviceInstRecord | null>(null);\n  const [copyMode, setCopyMode] = useState(false);\n  const [diagnoseModalOpen, setDiagnoseModalOpen] = useState(false);\n  const [diagnosingDevice, setDiagnosingDevice] = useState<DeviceInstRecord | null>(null);\n  const [selectedPointIds, setSelectedPointIds] = useState<string[]>([]);\n  const [diagnosing, setDiagnosing] = useState(false);\n\n  const getPointOptionId = (monitoring: {\n    id?: string;\n    location_id?: string | null;\n    location?: { id?: string; name?: string } | null;\n  }) => monitoring.location?.id || monitoring.location_id || monitoring.id || '';\n\n  const handleDiagnoseClick = async (row: DeviceInstRecord) => {\n    const validMonitorings = (row.sensor_monitorings || []).filter(\n      (m) => Boolean(m.sensor?.sn) && Boolean(getPointOptionId(m)),\n    );\n    if (validMonitorings.length === 0) {\n      message.warning('该设备暂未绑定有效测点传感器');\n      return;\n    }\n    if (validMonitorings.length === 1) {\n      try {\n        await createDeviceDiagnosisTasks(row.id);\n        message.success('已生成FFT特征采集任务');\n        actionRef.current?.reload();\n      } catch (error) {\n        message.error(toErrorMessage(error));\n      }\n      return;\n    }\n    setDiagnosingDevice(row);\n    setSelectedPointIds([getPointOptionId(validMonitorings[0])]);\n    setDiagnoseModalOpen(true);\n  };\n\n  const specPickerColumns: ColumnsType<DeviceSpec> = [\n    { title: '名称', dataIndex: 'name' },\n    { title: '型号', dataIndex: 'model' },\n    { title: '品牌', dataIndex: 'brand' },\n    { title: '电压(V)', dataIndex: 'voltage' },\n    {\n      title: '转速(RPM)',\n      dataIndex: 'rpm',\n      render: (_, row) => (row.rpm !== undefined && row.rpm < 0 ? '变频(未定速)' : row.rpm),\n    },\n  ];\n\n  const columns: ProColumns<DeviceInstRecord>[] = [\n    {\n      title: '序号',\n      valueType: 'indexBorder',\n      width: 68,\n      hideInSearch: true,\n      fixed: 'left',\n    },\n    {\n      title: '编号',\n      dataIndex: 'code',\n      width: 180,\n      sorter: true,\n    },\n    {\n      title: '名称',\n      dataIndex: 'name',\n      width: 120,\n      ellipsis: true,\n      sorter: true,\n    },\n    {\n      title: '设备规格',\n      dataIndex: 'device_spec_id',\n      width: 160,\n      ellipsis: true,\n      hideInSearch: true,\n      render: (_, row) => {\n        const spec = row.device_spec;\n        return spec ? `${spec.name} / ${spec.model}${spec.brand ? ` / ${spec.brand}` : ''}` : '-';\n      },\n    },\n    {\n      title: '服役日期',\n      dataIndex: 'purchase_date',\n      width: 100,\n      align: 'center',\n      valueType: 'date',\n      hideInSearch: true,\n      sorter: true,\n    },\n    {\n      title: '年限(月)',\n      dataIndex: 'life_span',\n      width: 100,\n      align: 'center',\n      valueType: 'digit',\n      hideInSearch: true,\n      sorter: true,\n    },\n    {\n      title: '测点',\n      width: 220,\n      hideInSearch: true,\n      render: (_, row) => {\n        const monitorings = row.sensor_monitorings || [];\n        if (!monitorings.length) {\n          return '-';\n        }\n        return (\n          <Space size={[0, 2]} wrap>\n            {monitorings.map((monitoring, index) => {\n              const sn = monitoring.sensor?.sn || '未知SN';\n              const locationName = monitoring.location?.name || '未知测点';\n              return (\n                <Tag\n                  color=\"blue\"\n                  key={monitoring.id || index}\n                  style={{ cursor: sn !== '未知SN' ? 'pointer' : 'default' }}\n                  onClick={() => {\n                    if (sn !== '未知SN') {\n                      navigate(\n                        `/monitoring/sensors/${sn}/history?location=${encodeURIComponent(locationName)}`,\n                      );\n                    }\n                  }}\n                >\n                  {locationName}\n                </Tag>\n              );\n            })}\n          </Space>\n        );\n      },\n    },\n    {\n      title: '诊断任务',\n      dataIndex: 'diagnosis_task_total',\n      width: 100,\n      align: 'center',\n      hideInSearch: true,\n      render: (_, row) => {\n        const completed = Number(row.diagnosis_task_completed ?? 0);\n        const total = Number(row.diagnosis_task_total ?? 0);\n        return `${completed}/${total}`;\n      },\n    },\n    {\n      title: '状态',\n      dataIndex: 'status',\n      width: 80,\n      valueType: 'select',\n      valueEnum: {\n        1: { text: '启用' },\n        0: { text: '停用' },\n      },\n      render: (_, row) => (Number(row.status) === 1 ? '启用' : '停用'),\n      sorter: true,\n    },\n    {\n      title: '描述',\n      dataIndex: 'desc',\n      width: 180,\n      ellipsis: true,\n      hideInSearch: true,\n      render: (_, row) => row.desc || '-',\n    },\n    {\n      title: '操作',\n      valueType: 'option',\n      width: 210,\n      fixed: 'right',\n      align: 'center',\n      render: (_, row) => (\n        <Space size=\"small\">\n          <a key=\"diagnose\" onClick={() => void handleDiagnoseClick(row)}>\n            诊断\n          </a>\n          <a key=\"health-archive\" onClick={() => navigate(`/device/${row.id}/health-archive`)}>\n            档案\n          </a>\n          <a\n            key=\"edit\"\n            onClick={() => {\n              setEditing(row);\n              setCopyMode(false);\n              setModalOpen(true);\n            }}\n          >\n            编辑\n          </a>\n          <a\n            key=\"copy\"\n            onClick={() => {\n              setEditing(row);\n              setCopyMode(true);\n              setModalOpen(true);\n            }}\n          >\n            复制\n          </a>\n          <Popconfirm\n            key=\"delete\"\n            title=\"确认删除该设备实例吗？\"\n            onConfirm={async () => {\n              try {\n                await deleteDeviceInst(row.id);\n                message.success('删除成功');\n                actionRef.current?.reload();\n              } catch (error) {\n                message.error(toErrorMessage(error));\n              }\n            }}\n          >\n            <a style={{ color: '#ff4d4f' }}>删除</a>\n          </Popconfirm>\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"设备列表\">\n      <ProTable<DeviceInstRecord>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        scroll={{ x: 'max-content' }}\n        request={(params, sort) =>\n          requestPagedList<DeviceInstRecord>('/api/v1/device-insts', {\n            params,\n            sort: sort as any,\n            defaultPageSize: 20,\n          })\n        }\n        search={{ labelWidth: 'auto' }}\n        pagination={{ defaultPageSize: 20, showSizeChanger: true }}\n        options={{ reload: () => actionRef.current?.reload() }}\n        optionsRender={renderRefSafeTableOptions}\n        toolBarRender={() => [\n          <Button\n            key=\"create\"\n            type=\"primary\"\n            onClick={() => {\n              setEditing(null);\n              setCopyMode(false);\n              setModalOpen(true);\n            }}\n          >\n            新建设备实例\n          </Button>,\n        ]}\n      />\n\n      <ModalForm<DeviceInstFormValues>\n        title={copyMode ? '复制设备实例' : editing ? '编辑设备实例' : '新建设备实例'}\n        open={modalOpen}\n        modalProps={{\n          destroyOnHidden: true,\n          onCancel: () => {\n            setModalOpen(false);\n            setEditing(null);\n            setCopyMode(false);\n          },\n        }}\n        submitter={{\n          submitButtonProps: { loading: saving },\n          searchConfig: { submitText: '保存' },\n        }}\n        initialValues={\n          editing && !copyMode\n            ? {\n                name: editing.name,\n                device_spec_id: editing.device_spec_id,\n                code: editing.code,\n                purchase_date: editing.purchase_date ? dayjs(editing.purchase_date) : undefined,\n                life_span: editing.life_span,\n                desc: editing.desc || undefined,\n                status: Number(editing.status),\n                active: Number(editing.active),\n                available: Number(editing.available),\n              }\n            : editing && copyMode\n              ? {\n                  name: '',\n                  device_spec_id: editing.device_spec_id,\n                  code: editing.code,\n                  purchase_date: editing.purchase_date ? dayjs(editing.purchase_date) : undefined,\n                  life_span: editing.life_span,\n                  desc: editing.desc || undefined,\n                  status: Number(editing.status),\n                  active: Number(editing.active),\n                  available: Number(editing.available),\n                }\n              : {\n                  life_span: 0,\n                  status: 1,\n                  active: 1,\n                  available: 1,\n                }\n        }\n        onFinish={async (values) => {\n          setSaving(true);\n          try {\n            const payload: DeviceInstPayload = {\n              name: values.name.trim(),\n              device_spec_id: values.device_spec_id,\n              code: values.code.trim(),\n              purchase_date: toApiDate(values.purchase_date),\n              life_span: Number(values.life_span ?? 0),\n              desc: values.desc?.trim() || null,\n              status: Number(values.status ?? 1),\n              active: Number(values.active ?? 1),\n              available: Number(values.available ?? 1),\n            };\n\n            if (editing && !copyMode) {\n              await updateDeviceInst(editing.id, payload);\n              message.success('更新成功');\n            } else {\n              await createDeviceInst(payload);\n              message.success('创建成功');\n            }\n            setModalOpen(false);\n            setEditing(null);\n            setCopyMode(false);\n            actionRef.current?.reload();\n            return true;\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return false;\n          } finally {\n            setSaving(false);\n          }\n        }}\n      >\n        <ProFormText\n          name=\"code\"\n          label=\"编号\"\n          rules={[\n            { required: true, message: '请输入设备编号' },\n            { max: 36, message: '设备编号最多36个字符' },\n          ]}\n        />\n        <ProFormText\n          name=\"name\"\n          label=\"名称\"\n          rules={[\n            { required: true, message: '请输入设备名称' },\n            { max: 128, message: '设备名称最多128个字符' },\n          ]}\n        />\n        <ProForm.Item\n          name=\"device_spec_id\"\n          label=\"设备规格\"\n          rules={[{ required: true, message: '请选择设备规格' }]}\n        >\n          <EntityPicker<DeviceSpec>\n            modalTitle=\"选择设备规格\"\n            triggerText=\"选择规格\"\n            placeholder=\"请选择设备规格\"\n            valueLabel={\n              editing?.device_spec\n                ? `${editing.device_spec.name} / ${editing.device_spec.model}${\n                    editing.device_spec.brand ? ` / ${editing.device_spec.brand}` : ''\n                  }`\n                : undefined\n            }\n            fetcher={async (query) => {\n              const result = await queryDeviceSpecs(query);\n              return {\n                items: result.items || result.data,\n                total: result.total,\n              };\n            }}\n            columns={specPickerColumns}\n            getRecordLabel={(row) => `${row.name} / ${row.model} / ${row.brand}`}\n          />\n        </ProForm.Item>\n        <ProFormDatePicker\n          name=\"purchase_date\"\n          label=\"服役日期\"\n          fieldProps={{ format: 'YYYY-MM-DD' }}\n        />\n        <ProFormDigit\n          name=\"life_span\"\n          label=\"可用年限(月)\"\n          min={0}\n          fieldProps={{ precision: 0 }}\n        />\n        <ProFormSelect\n          name=\"status\"\n          label=\"状态\"\n          options={[\n            { label: '启用', value: 1 },\n            { label: '停用', value: 0 },\n          ]}\n          rules={[{ required: true, message: '请选择状态' }]}\n        />\n        <ProFormText\n          name=\"desc\"\n          label=\"描述\"\n          rules={[{ max: 128, message: '描述最多128个字符' }]}\n        />\n      </ModalForm>\n\n      <Modal\n        title={diagnosingDevice ? `选择诊断测点 · ${diagnosingDevice.name}` : '选择诊断测点'}\n        open={diagnoseModalOpen}\n        confirmLoading={diagnosing}\n        destroyOnHidden\n        onCancel={() => {\n          setDiagnoseModalOpen(false);\n          setDiagnosingDevice(null);\n          setSelectedPointIds([]);\n        }}\n        onOk={async () => {\n          if (!diagnosingDevice) return;\n          if (!selectedPointIds.length) {\n            message.warning('请至少选择一个测点');\n            return;\n          }\n          setDiagnosing(true);\n          try {\n            await createDeviceDiagnosisTasks(diagnosingDevice.id, {\n              location_ids: selectedPointIds,\n            });\n            message.success('已生成FFT特征采集任务');\n            setDiagnoseModalOpen(false);\n            setDiagnosingDevice(null);\n            setSelectedPointIds([]);\n            actionRef.current?.reload();\n          } catch (error) {\n            message.error(toErrorMessage(error));\n          } finally {\n            setDiagnosing(false);\n          }\n        }}\n      >\n        <div style={{ marginBottom: 12 }}>\n          <Typography.Text type=\"secondary\">\n            该设备包含多个测点，请选择需要下发三轴FFT特征采集任务的测点：\n          </Typography.Text>\n        </div>\n        <Checkbox.Group\n          style={{ width: '100%' }}\n          value={selectedPointIds}\n          onChange={(values) => setSelectedPointIds(values as string[])}\n        >\n          <Space direction=\"vertical\" style={{ width: '100%' }}>\n            {(diagnosingDevice?.sensor_monitorings || [])\n              .filter((m) => Boolean(m.sensor?.sn) && Boolean(getPointOptionId(m)))\n              .map((monitoring) => {\n                const pointId = getPointOptionId(monitoring);\n                const locationName = monitoring.location?.name || '未知测点';\n                const sn = monitoring.sensor?.sn || '';\n                return (\n                  <Checkbox key={pointId} value={pointId}>\n                    {`${locationName}（传感器：${sn}）`}\n                  </Checkbox>\n                );\n              })}\n          </Space>\n        </Checkbox.Group>\n      </Modal>\n    </PageContainer>\n  );\n};\n\nexport default DeviceListPage;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Device/List/index.tsx"
     },
@@ -4060,98 +4070,109 @@
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Monitoring/Threshold/index.tsx"
     },
     "35": {
+      "path": "/monitoring/tasks",
+      "name": "任务列表",
+      "file": "@/pages/Monitoring/Tasks/index.tsx",
+      "parentId": "28",
+      "id": "35",
+      "absPath": "/monitoring/tasks",
+      "__content": "import { useRef } from 'react';\nimport {\n  ActionType,\n  PageContainer,\n  ProColumns,\n  ProTable,\n} from '@ant-design/pro-components';\nimport { message } from 'antd';\n\nimport {\n  SensorTask,\n  listSensorTasks,\n} from '@/services/sensorTask';\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | { data?: { detail?: string }; info?: { errorMessage?: string }; message?: string }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst statusValueEnum = {\n  0: { text: '待下发', status: 'Default' },\n  2: { text: '执行中', status: 'Processing' },\n  1: { text: '已完成', status: 'Success' },\n  3: { text: '执行失败', status: 'Error' },\n};\n\nconst taskTypeValueEnum = {\n  firmware_upgrade: { text: '固件升级' },\n  config_update: { text: '配置更新' },\n  status_report: { text: '状态上报' },\n  update_binding: { text: '绑定更新' },\n  dense_collection: { text: '密集采集' },\n  resampling: { text: '振动复采' },\n  fft_collection: { text: 'FFT 诊断采集' },\n};\n\nconst formatActionTaskType = (action: number): string => {\n  if (action === 0) return '固件升级';\n  if (action === 1) return '配置更新';\n  if (action === 2) return '状态上报';\n  if (action === 3) return '绑定更新';\n  if (action === 53) return '振动复采';\n  if (action === 99) return 'FFT 诊断采集';\n  if (action >= 11 && action <= 98) return '密集采集';\n  return `未知(${action})`;\n};\n\nconst MonitoringTasksPage = () => {\n  const actionRef = useRef<ActionType>();\n\n  const columns: ProColumns<SensorTask>[] = [\n    {\n      title: '序号',\n      valueType: 'indexBorder',\n      width: 68,\n      hideInSearch: true,\n      fixed: 'left',\n    },\n    {\n      title: '任务名称 / 传感器',\n      dataIndex: 'keyword',\n      hideInTable: true,\n      ellipsis: true,\n      width: 80,\n    },\n    {\n      title: '任务名称',\n      dataIndex: 'name',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 120,\n    },\n    {\n      title: '任务类型',\n      dataIndex: 'task_type',\n      valueType: 'select',\n      width: 110,\n      valueEnum: taskTypeValueEnum,\n      render: (_, row) => formatActionTaskType(row.action),\n    },\n    {\n      title: 'SN',\n      dataIndex: 'sn',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 120,\n    },\n    {\n      title: '创建时间',\n      dataIndex: 'create_time',\n      valueType: 'dateTime',\n      ellipsis: true,\n      hideInSearch: true,\n      width: 160,\n    },\n    {\n      title: '下发时间',\n      dataIndex: 'dispatched_at',\n      valueType: 'dateTime',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 160,\n      render: (_, row) => row.dispatched_at || '-',\n    },\n    {\n      title: '完成时间',\n      dataIndex: 'complete_time',\n      valueType: 'dateTime',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 160,\n      render: (_, row) => row.complete_time || '-',\n    },\n    {\n      title: '动作',\n      dataIndex: 'action',\n      width: 60,\n      hideInSearch: true,\n    },\n    {\n      title: '次数',\n      dataIndex: 'val',\n      width: 60,\n      hideInSearch: true,\n    },\n    {\n      title: '状态',\n      dataIndex: 'status',\n      valueType: 'select',\n      width: 80,\n      valueEnum: statusValueEnum,\n    },\n    {\n      title: '任务说明',\n      dataIndex: 'remark',\n      hideInSearch: true,\n      ellipsis: true,\n      render: (_, row) => row.remark || '-',\n    },\n  ];\n\n  return (\n    <PageContainer title=\"任务列表\" subTitle=\"查看传感器任务的下发与执行状态\">\n      <ProTable<SensorTask>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        search={{ labelWidth: 'auto' }}\n        request={async (params) => {\n          try {\n            const result = await listSensorTasks({\n              current: params.current,\n              pageSize: params.pageSize,\n              keyword: params.keyword,\n              status: params.status === undefined ? undefined : Number(params.status),\n              task_type: params.task_type || undefined,\n            });\n            return { data: result.items, total: result.total, success: true };\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return { data: [], total: 0, success: false };\n          }\n        }}\n      />\n    </PageContainer>\n  );\n};\n\nexport default MonitoringTasksPage;\n",
+      "__isJSFile": true,
+      "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Monitoring/Tasks/index.tsx"
+    },
+    "36": {
       "path": "/monitoring",
       "redirect": "/monitoring/sensors",
       "parentId": "28",
-      "id": "35",
+      "id": "36",
       "absPath": "/monitoring"
     },
-    "36": {
+    "37": {
       "path": "/org",
       "name": "组织机构",
       "icon": "TeamOutlined",
       "parentId": "ant-design-pro-layout",
-      "id": "36",
+      "id": "37",
       "absPath": "/org"
     },
-    "37": {
+    "38": {
       "path": "/org/tenant",
       "name": "公司信息",
       "file": "@/pages/Org/Tenant/index.tsx",
-      "parentId": "36",
-      "id": "37",
+      "parentId": "37",
+      "id": "38",
       "absPath": "/org/tenant",
       "__content": "import { PageContainer, ProCard, ProForm, ProFormText } from '@ant-design/pro-components';\nimport { Button, Descriptions, message, Space } from 'antd';\nimport { EditOutlined } from '@ant-design/icons';\nimport { useEffect, useState } from 'react';\n\nimport {\n  getCurrentTenant,\n  updateCurrentTenant,\n  type TenantInfo,\n} from '@/services/tenant';\n\nconst TenantPage = () => {\n  const [tenant, setTenant] = useState<TenantInfo | null>(null);\n  const [loading, setLoading] = useState(false);\n  const [isEdit, setIsEdit] = useState(false);\n\n  const fetchTenant = async () => {\n    setLoading(true);\n    try {\n      const data = await getCurrentTenant();\n      setTenant(data);\n    } catch (error: any) {\n      const detail = error?.data?.detail || '获取公司信息失败';\n      message.error(String(detail));\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  useEffect(() => {\n    fetchTenant();\n  }, []);\n\n  const handleFinish = async (values: any) => {\n    try {\n      await updateCurrentTenant({\n        name: values.name,\n        mqtt_server: values.mqtt_server,\n        api_server: values.api_server,\n      });\n      message.success('公司信息更新成功');\n      setIsEdit(false);\n      fetchTenant();\n      return true;\n    } catch (error: any) {\n      if (error?.errorFields) return false;\n      const detail = error?.data?.detail || '更新公司信息失败';\n      message.error(String(detail));\n      return false;\n    }\n  };\n\n  return (\n    <PageContainer title=\"公司信息\" ghost>\n      <ProCard \n        loading={loading}\n        title={!isEdit && \"基本资料\"}\n        extra={\n          !isEdit && (\n            <Button type=\"primary\" icon={<EditOutlined />} onClick={() => setIsEdit(true)}>\n              编辑信息\n            </Button>\n          )\n        }\n      >\n        {tenant && !isEdit && (\n          <Descriptions column={1} bordered>\n            <Descriptions.Item label=\"公司编码\">{tenant.code}</Descriptions.Item>\n            <Descriptions.Item label=\"公司名称\">{tenant.name}</Descriptions.Item>\n            <Descriptions.Item label=\"MQTT 服务器\">{tenant.mqtt_server || '-'}</Descriptions.Item>\n            <Descriptions.Item label=\"API 服务器\">{tenant.api_server || '-'}</Descriptions.Item>\n          </Descriptions>\n        )}\n\n        {tenant && isEdit && (\n          <ProForm\n            onFinish={handleFinish}\n            initialValues={tenant}\n            submitter={{\n              render: (props, dom) => (\n                <Space>\n                  {dom[1]}\n                  <Button onClick={() => setIsEdit(false)}>取消</Button>\n                </Space>\n              ),\n              searchConfig: {\n                submitText: '保存修改',\n              },\n            }}\n            layout=\"vertical\"\n          >\n            <ProFormText\n              name=\"code\"\n              label=\"公司编码\"\n              disabled\n              tooltip=\"公司编码系统自动生成，不可修改\"\n            />\n            \n            <ProFormText\n              name=\"name\"\n              label=\"公司名称\"\n              rules={[{ required: true, message: '请输入公司名称' }]}\n            />\n            \n            <ProFormText\n              name=\"mqtt_server\"\n              label=\"MQTT 服务器\"\n              placeholder=\"例如: tcp://mqtt.example.com:1883\"\n            />\n\n            <ProFormText\n              name=\"api_server\"\n              label=\"API 服务器\"\n              placeholder=\"例如: https://api.example.com\"\n            />\n          </ProForm>\n        )}\n      </ProCard>\n    </PageContainer>\n  );\n};\n\nexport default TenantPage;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Org/Tenant/index.tsx"
     },
-    "38": {
+    "39": {
       "path": "/org/departments",
       "name": "部门资料",
       "file": "@/pages/Org/Departments/index.tsx",
-      "parentId": "36",
-      "id": "38",
+      "parentId": "37",
+      "id": "39",
       "absPath": "/org/departments",
       "__content": "import React, { useEffect, useState } from 'react';\nimport { PlusOutlined, SearchOutlined, ReloadOutlined } from '@ant-design/icons';\nimport { ProCard, PageContainer, ProTable } from '@ant-design/pro-components';\nimport { Button, Form, Input, Modal, Space, Table, Tag, message, Popconfirm, TreeSelect, Tree, Transfer } from 'antd';\nimport { DepartmentInfo, listDepartments, createDepartment, updateDepartment, deleteDepartment, listEmployees, EmployeeInfo, updateDepartmentMembers } from '@/services/org';\n\nconst Departments: React.FC = () => {\n  const [departments, setDepartments] = useState<DepartmentInfo[]>([]);\n  const [employees, setEmployees] = useState<EmployeeInfo[]>([]);\n  const [loading, setLoading] = useState(false);\n\n  const [modalOpen, setModalOpen] = useState(false);\n  const [submitting, setSubmitting] = useState(false);\n  const [editId, setEditId] = useState<string | null>(null);\n\n  // Employee Selection Modal State\n  const [employeeModalOpen, setEmployeeModalOpen] = useState(false);\n\n  // Member Management Modal State\n  const [memberModalOpen, setMemberModalOpen] = useState(false);\n  const [memberSubmitting, setMemberSubmitting] = useState(false);\n  const [currentDeptId, setCurrentDeptId] = useState<string | null>(null);\n  const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>([]);\n\n  const [form] = Form.useForm();\n\n  const [tableParams, setTableParams] = useState<any>({});\n\n  const fetchDepartments = async (params: any = {}) => {\n    setLoading(true);\n    try {\n      const data = await listDepartments(params);\n      setDepartments(data);\n    } catch (error: any) {\n      message.error(error?.message || '获取部门列表失败');\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const fetchEmployees = async () => {\n    try {\n      const data = await listEmployees();\n      setEmployees(data);\n    } catch (e) {\n      console.error(e);\n    }\n  };\n\n  useEffect(() => {\n    fetchDepartments(tableParams);\n    fetchEmployees();\n  }, [tableParams]);\n\n  const handleTableChange = (pagination: any, filters: any, sorter: any) => {\n    setTableParams({\n      sort_by: sorter.field || undefined,\n      sort_order: sorter.order || undefined,\n    });\n  };\n\n  const handleCreate = (parentId?: string) => {\n    setEditId(null);\n    form.resetFields();\n    if (parentId) {\n      form.setFieldsValue({ parent_id: parentId });\n    }\n    setModalOpen(true);\n  };\n\n  const handleEdit = (record: DepartmentInfo) => {\n    setEditId(record.id);\n    form.setFieldsValue({\n      code: record.code,\n      name: record.name,\n      description: record.description,\n      leader_id: record.leader_id,\n      parent_id: record.parent_id,\n      leader_name: record.leader_name,\n    });\n    setModalOpen(true);\n  };\n\n  const handleDelete = async (id: string) => {\n    try {\n      await deleteDepartment(id);\n      message.success('部门已删除');\n      fetchDepartments();\n    } catch (error: any) {\n      message.error(error?.message || '删除失败');\n    }\n  };\n\n  const handleOpenMembers = (record: DepartmentInfo) => {\n    setCurrentDeptId(record.id);\n    // Find all employees that belong to this department\n    const members = employees.filter(e => e.department_ids?.includes(record.id)).map(e => e.id);\n    setSelectedMemberIds(members);\n    setMemberModalOpen(true);\n  };\n\n  const handleMemberSubmit = async () => {\n    if (!currentDeptId) return;\n    try {\n      setMemberSubmitting(true);\n      await updateDepartmentMembers(currentDeptId, selectedMemberIds);\n      message.success('成员更新成功');\n      setMemberModalOpen(false);\n      fetchEmployees(); // Refresh employees to reflect new department assignments\n    } catch (error: any) {\n      message.error(error?.message || '成员更新失败');\n    } finally {\n      setMemberSubmitting(false);\n    }\n  };\n\n  const handleSubmit = async () => {\n    try {\n      const values = await form.validateFields();\n      setSubmitting(true);\n\n      const payload = {\n        code: values.code,\n        name: values.name,\n        description: values.description,\n        leader_id: values.leader_id || null,\n        parent_id: values.parent_id || null,\n      };\n\n      if (editId) {\n        await updateDepartment(editId, payload);\n        message.success('部门已更新');\n      } else {\n        await createDepartment(payload);\n        message.success('部门创建成功');\n      }\n\n      setModalOpen(false);\n      fetchDepartments();\n    } catch (error: any) {\n      if (error?.errorFields) return;\n      message.error(error?.message || '操作失败');\n    } finally {\n      setSubmitting(false);\n    }\n  };\n\n  // Convert departments to tree data\n  const buildTree = (parentId?: string): any[] => {\n    return departments\n      .filter(d => (parentId ? d.parent_id === parentId : !d.parent_id))\n      .map(d => ({\n        ...d,\n        key: d.id,\n        children: buildTree(d.id),\n      }));\n  };\n  const treeData = buildTree();\n\n  const columns = [\n    {\n      title: '部门名称',\n      dataIndex: 'name',\n      key: 'name',\n      width: 200,\n      sorter: true,\n    },\n    {\n      title: '部门编号',\n      dataIndex: 'code',\n      key: 'code',\n      width: 150,\n      sorter: true,\n    },\n    {\n      title: '负责人',\n      dataIndex: 'leader_name',\n      key: 'leader_name',\n      width: 150,\n      render: (text: string | null) => text || '-',\n    },\n    {\n      title: '成员数',\n      key: 'member_count',\n      width: 100,\n      render: (_: any, record: DepartmentInfo) => {\n        const getAllDescendantIds = (deptId: string): string[] => {\n          const children = departments.filter(d => d.parent_id === deptId).map(d => d.id);\n          const descendants = children.flatMap(childId => getAllDescendantIds(childId));\n          return [deptId, ...descendants];\n        };\n        const targetDeptIds = getAllDescendantIds(record.id);\n        const count = employees.filter(e => e.department_ids?.some(id => targetDeptIds.includes(id))).length;\n        \n        return <Tag color=\"blue\">{count} 人</Tag>;\n      }\n    },\n    {\n      title: '描述',\n      dataIndex: 'description',\n      key: 'description',\n    },\n    {\n      title: '状态',\n      dataIndex: 'active',\n      key: 'active',\n      width: 100,\n      render: (active: boolean) => (\n        <Tag color={active ? 'success' : 'error'}>{active ? '启用' : '停用'}</Tag>\n      ),\n    },\n    {\n      title: '操作',\n      key: 'action',\n      width: 220,\n      render: (_: any, record: DepartmentInfo) => (\n        <Space>\n          <a onClick={() => handleCreate(record.id)}>新增子部门</a>\n          <a onClick={() => handleEdit(record)}>编辑</a>\n          <a onClick={() => handleOpenMembers(record)}>成员管理</a>\n          <Popconfirm\n            title=\"确认删除\"\n            description={`确定要删除部门 \"${record.name}\" 吗？`}\n            onConfirm={() => handleDelete(record.id)}\n            okText=\"确认\"\n            cancelText=\"取消\"\n          >\n            <a style={{ color: '#ff4d4f' }}>删除</a>\n          </Popconfirm>\n        </Space>\n      ),\n    },\n  ];\n\n  // Employee Selection columns\n  const employeeColumns = [\n    { title: '工号', dataIndex: 'code', key: 'code' },\n    { title: '姓名', dataIndex: 'name', key: 'name' },\n    {\n      title: '操作',\n      key: 'action',\n      render: (_: any, record: EmployeeInfo) => (\n        <Button\n          type=\"link\"\n          size=\"small\"\n          onClick={(e) => {\n            e.preventDefault();\n            e.stopPropagation();\n            form.setFieldsValue({\n              leader_id: record.id,\n              leader_name: record.name,\n            });\n            setEmployeeModalOpen(false);\n          }}\n        >\n          选择\n        </Button>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"部门资料\" ghost>\n      <ProTable<DepartmentInfo>\n        headerTitle=\"部门列表\"\n        dataSource={treeData}\n        columns={columns as any}\n        rowKey=\"id\"\n        loading={loading}\n        pagination={false}\n        size=\"small\"\n        search={false}\n        onChange={handleTableChange}\n        options={{\n          reload: () => { fetchDepartments(tableParams); fetchEmployees(); },\n          setting: true,\n          density: true,\n        }}\n        toolBarRender={() => [\n          <Button key=\"create\" type=\"primary\" icon={<PlusOutlined />} onClick={() => handleCreate()}>\n            新增部门\n          </Button>\n        ]}\n      />\n\n      {/* Member Management Modal */}\n      <Modal\n        title=\"成员管理\"\n        open={memberModalOpen}\n        onOk={handleMemberSubmit}\n        onCancel={() => setMemberModalOpen(false)}\n        confirmLoading={memberSubmitting}\n        width={700}\n        destroyOnClose\n      >\n        <Transfer\n          dataSource={employees.map(e => ({ key: e.id, title: e.name, description: e.mobile || '' }))}\n          showSearch\n          filterOption={(inputValue, option) => option.title.indexOf(inputValue) > -1 || option.description.indexOf(inputValue) > -1}\n          targetKeys={selectedMemberIds}\n          onChange={(newTargetKeys) => setSelectedMemberIds(newTargetKeys as string[])}\n          render={item => `${item.title} ${item.description ? `(${item.description})` : ''}`}\n          listStyle={{\n            width: 300,\n            height: 400,\n          }}\n          titles={['可选成员', '已选成员']}\n        />\n      </Modal>\n\n      {/* Department Edit Modal */}\n      <Modal\n        title={editId ? \"编辑部门\" : \"新增部门\"}\n        open={modalOpen}\n        onOk={handleSubmit}\n        onCancel={() => setModalOpen(false)}\n        confirmLoading={submitting}\n        destroyOnClose\n      >\n        <Form form={form} layout=\"vertical\" style={{ marginTop: 16 }}>\n          <Form.Item\n            name=\"code\"\n            label=\"部门编号\"\n            rules={[{ required: true, message: '请输入部门编号' }]}\n          >\n            <Input placeholder=\"请输入部门编号\" />\n          </Form.Item>\n\n          <Form.Item\n            name=\"name\"\n            label=\"部门名称\"\n            rules={[{ required: true, message: '请输入部门名称' }]}\n          >\n            <Input placeholder=\"请输入部门名称\" />\n          </Form.Item>\n\n          <Form.Item label=\"负责人\">\n            <Space.Compact style={{ width: '100%' }}>\n              <Form.Item name=\"leader_name\" noStyle>\n                <Input placeholder=\"请选择负责人\" readOnly />\n              </Form.Item>\n              <Form.Item name=\"leader_id\" noStyle>\n                <Input type=\"hidden\" />\n              </Form.Item>\n              <Button icon={<SearchOutlined />} onClick={() => setEmployeeModalOpen(true)}>选择</Button>\n            </Space.Compact>\n          </Form.Item>\n\n          <Form.Item\n            name=\"parent_id\"\n            label=\"上级部门\"\n          >\n            <TreeSelect\n              treeData={treeData.map(t => ({ title: t.name, value: t.id, children: t.children?.map((c: any) => ({ title: c.name, value: c.id })) }))}\n              placeholder=\"请选择上级部门（可选）\"\n              allowClear\n            />\n          </Form.Item>\n\n          <Form.Item\n            name=\"description\"\n            label=\"描述\"\n          >\n            <Input.TextArea placeholder=\"请输入描述\" />\n          </Form.Item>\n        </Form>\n      </Modal>\n\n      <Modal\n        title=\"选择负责人\"\n        open={employeeModalOpen}\n        onCancel={() => setEmployeeModalOpen(false)}\n        footer={null}\n      >\n        <Table\n          dataSource={employees}\n          columns={employeeColumns}\n          rowKey=\"id\"\n          size=\"small\"\n          pagination={{ pageSize: 5 }}\n        />\n      </Modal>\n    </PageContainer>\n  );\n};\n\nexport default Departments;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Org/Departments/index.tsx"
     },
-    "39": {
+    "40": {
       "path": "/org/employees",
       "name": "员工资料",
       "file": "@/pages/Org/Employees/index.tsx",
-      "parentId": "36",
-      "id": "39",
+      "parentId": "37",
+      "id": "40",
       "absPath": "/org/employees",
       "__content": "import React, { useEffect, useState } from 'react';\nimport { PlusOutlined, ReloadOutlined } from '@ant-design/icons';\nimport { ProCard, PageContainer, ProTable } from '@ant-design/pro-components';\nimport { Button, Form, Input, Modal, Space, Table, Tag, message, Popconfirm, TreeSelect } from 'antd';\nimport { QRCodeCanvas } from 'qrcode.react';\nimport { EmployeeInfo, listEmployees, createEmployee, updateEmployee, deleteEmployee, listDepartments, DepartmentInfo, unbindEmployeeWx, getEmpBindQrCode, getEmpBindStatus } from '@/services/org';\nimport { listTenantAccounts, AccountInfo } from '@/services/tenant';\n\nconst Employees: React.FC = () => {\n  const [employees, setEmployees] = useState<EmployeeInfo[]>([]);\n  const [departments, setDepartments] = useState<DepartmentInfo[]>([]);\n  const [accounts, setAccounts] = useState<AccountInfo[]>([]);\n  const [loading, setLoading] = useState(false);\n  \n  const [modalOpen, setModalOpen] = useState(false);\n  const [submitting, setSubmitting] = useState(false);\n  const [editId, setEditId] = useState<string | null>(null);\n  \n  const [form] = Form.useForm();\n  \n  const [tableParams, setTableParams] = useState<any>({});\n\n  // WeChat Binding State\n  const [bindModalOpen, setBindModalOpen] = useState(false);\n  const [bindUser, setBindUser] = useState<EmployeeInfo | null>(null);\n  const [qrUrl, setQrUrl] = useState('');\n  const [sceneStr, setSceneStr] = useState('');\n  const [polling, setPolling] = useState(false);\n\n  const fetchEmployees = async (params: any = {}) => {\n    setLoading(true);\n    try {\n      const data = await listEmployees(params);\n      setEmployees(data);\n    } catch (error: any) {\n      message.error(error?.message || '获取员工列表失败');\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const fetchDependencies = async () => {\n    try {\n      const [deptData, accData] = await Promise.all([\n        listDepartments(),\n        listTenantAccounts()\n      ]);\n      setDepartments(deptData);\n      setAccounts(accData);\n    } catch (e) {\n      console.error(e);\n    }\n  };\n\n  useEffect(() => {\n    fetchEmployees(tableParams);\n    fetchDependencies();\n  }, [tableParams]);\n\n  const handleTableChange = (pagination: any, filters: any, sorter: any) => {\n    setTableParams({\n      sort_by: sorter.field || undefined,\n      sort_order: sorter.order || undefined,\n    });\n  };\n\n  const handleCreate = () => {\n    setEditId(null);\n    form.resetFields();\n    setModalOpen(true);\n  };\n\n  const handleEdit = (record: EmployeeInfo) => {\n    setEditId(record.id);\n    form.setFieldsValue({\n      code: record.code,\n      name: record.name,\n      mobile: record.mobile,\n      department_ids: record.department_ids,\n    });\n    setModalOpen(true);\n  };\n\n  // Poll WeChat binding status\n  useEffect(() => {\n    let timer: any;\n    if (bindModalOpen && sceneStr && polling) {\n      timer = setInterval(async () => {\n        try {\n          const res = await getEmpBindStatus(sceneStr);\n          if (res?.code === 200) {\n            message.success('微信绑定成功');\n            setBindModalOpen(false);\n            setSceneStr('');\n            setPolling(false);\n            fetchEmployees();\n          }\n        } catch (error) {\n          // Keep polling unless it's a hard error\n        }\n      }, 3000);\n    }\n    return () => clearInterval(timer);\n  }, [bindModalOpen, sceneStr, polling]);\n\n  const handleBindWx = async (record: EmployeeInfo) => {\n    try {\n      const res = await getEmpBindQrCode(record.id);\n      if (res?.data) {\n        setQrUrl(res.data.url);\n        setSceneStr(res.data.scene_str);\n        setBindUser(record);\n        setBindModalOpen(true);\n        setPolling(true);\n      }\n    } catch (error: any) {\n      message.error(error?.message || '获取绑定二维码失败');\n    }\n  };\n\n  const handleUnbindWx = async (record: EmployeeInfo) => {\n    try {\n      await unbindEmployeeWx(record.id);\n      message.success('微信解绑成功');\n      fetchEmployees();\n    } catch (error: any) {\n      message.error(error?.message || '微信解绑失败');\n    }\n  };\n\n  const handleDelete = async (id: string) => {\n    try {\n      await deleteEmployee(id);\n      message.success('员工已删除');\n      fetchEmployees();\n    } catch (error: any) {\n      message.error(error?.message || '删除失败');\n    }\n  };\n\n  const handleSubmit = async () => {\n    try {\n      const values = await form.validateFields();\n      setSubmitting(true);\n      const payload = {\n        ...values,\n        department_ids: values.department_ids || [],\n      };\n\n      if (editId) {\n        await updateEmployee(editId, payload);\n        message.success('员工已更新');\n      } else {\n        await createEmployee(payload);\n        message.success('员工创建成功');\n      }\n      \n      setModalOpen(false);\n      fetchEmployees();\n    } catch (error: any) {\n      if (error?.errorFields) return;\n      message.error(error?.message || '操作失败');\n    } finally {\n      setSubmitting(false);\n    }\n  };\n\n  // Convert departments to tree data for TreeSelect\n  const buildTree = (parentId?: string): any[] => {\n    return departments\n      .filter(d => (parentId ? d.parent_id === parentId : !d.parent_id))\n      .map(d => ({\n        title: d.name,\n        value: d.id,\n        key: d.id,\n        children: buildTree(d.id),\n      }));\n  };\n  const treeData = buildTree();\n\n  const columns = [\n    {\n      title: '员工编号',\n      dataIndex: 'code',\n      key: 'code',\n      width: 150,\n      sorter: true,\n    },\n    {\n      title: '姓名',\n      dataIndex: 'name',\n      key: 'name',\n      width: 150,\n      sorter: true,\n    },\n    {\n      title: '联系电话',\n      dataIndex: 'mobile',\n      key: 'mobile',\n      width: 150,\n    },\n    {\n      title: '所属部门',\n      key: 'departments',\n      render: (_: any, record: EmployeeInfo) => {\n        if (!record.department_ids || record.department_ids.length === 0) return '-';\n        \n        // Only show the highest level departments among the selected ones\n        const topLevelIds = record.department_ids.filter(id => {\n          const dept = departments.find(d => d.id === id);\n          if (!dept || !dept.parent_id) return true;\n          // If parent is also in the selected list, this is not a top-level selection\n          return !record.department_ids!.includes(dept.parent_id);\n        });\n\n        return topLevelIds.map(id => {\n          const dept = departments.find(d => d.id === id);\n          return dept ? <Tag key={id}>{dept.name}</Tag> : null;\n        });\n      },\n    },\n    {\n      title: '状态',\n      dataIndex: 'active',\n      key: 'active',\n      width: 100,\n      render: (active: boolean) => (\n        <Tag color={active ? 'success' : 'error'}>{active ? '在职' : '离职'}</Tag>\n      ),\n    },\n    {\n      title: '微信绑定',\n      key: 'wx_bind',\n      width: 100,\n      render: (_: any, record: EmployeeInfo) => (\n        record.wx_user_id ? (\n          <Tag color=\"success\">已绑定</Tag>\n        ) : (\n          <Tag color=\"default\">未绑定</Tag>\n        )\n      ),\n    },\n    {\n      title: '操作',\n      key: 'action',\n      width: 250,\n      render: (_: any, record: EmployeeInfo) => (\n        <Space>\n          <a onClick={() => handleEdit(record)}>编辑</a>\n          {record.wx_user_id ? (\n            <Popconfirm\n              title=\"确认解绑\"\n              description={`确定要解绑员工 \"${record.name}\" 的微信吗？`}\n              onConfirm={() => handleUnbindWx(record)}\n              okText=\"确认\"\n              cancelText=\"取消\"\n            >\n              <a style={{ color: '#ff4d4f' }}>解绑微信</a>\n            </Popconfirm>\n          ) : (\n            <a onClick={() => handleBindWx(record)}>绑定微信</a>\n          )}\n          <Popconfirm\n            title=\"确认删除\"\n            description={`确定要删除员工 \"${record.name}\" 吗？`}\n            onConfirm={() => handleDelete(record.id)}\n            okText=\"确认\"\n            cancelText=\"取消\"\n          >\n            <a style={{ color: '#ff4d4f' }}>删除</a>\n          </Popconfirm>\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"员工资料\" ghost>\n      <ProTable<EmployeeInfo>\n        headerTitle=\"员工列表\"\n        dataSource={employees}\n        columns={columns as any}\n        rowKey=\"id\"\n        loading={loading}\n        pagination={{ pageSize: 10 }}\n        size=\"small\"\n        search={false}\n        onChange={handleTableChange}\n        options={{\n          reload: () => { fetchEmployees(tableParams); fetchDependencies(); },\n          setting: true,\n          density: true,\n        }}\n        toolBarRender={() => [\n          <Button key=\"create\" type=\"primary\" icon={<PlusOutlined />} onClick={handleCreate}>\n            新增员工\n          </Button>\n        ]}\n      />\n\n      {/* 微信绑定弹窗 */}\n      <Modal\n        title=\"绑定微信\"\n        open={bindModalOpen}\n        onCancel={() => {\n          setBindModalOpen(false);\n          setSceneStr('');\n          setBindUser(null);\n          setPolling(false);\n        }}\n        footer={null}\n        width={400}\n      >\n        <div style={{ textAlign: 'center', padding: '20px 0' }}>\n          {qrUrl ? (\n            <>\n              <QRCodeCanvas value={qrUrl} size={200} />\n              <div style={{ marginTop: 16, color: '#666' }}>\n                请使用微信扫一扫绑定此员工\n                <br />\n                {bindUser?.name}\n              </div>\n            </>\n          ) : (\n            <div>二维码加载中...</div>\n          )}\n        </div>\n      </Modal>\n\n      <Modal\n        title={editId ? \"编辑员工\" : \"新增员工\"}\n        open={modalOpen}\n        onOk={handleSubmit}\n        onCancel={() => setModalOpen(false)}\n        confirmLoading={submitting}\n        destroyOnClose\n      >\n        <Form form={form} layout=\"vertical\" style={{ marginTop: 16 }}>\n          <Form.Item\n            name=\"code\"\n            label=\"员工编号\"\n            rules={[{ required: true, message: '请输入员工编号' }]}\n          >\n            <Input placeholder=\"请输入员工编号\" />\n          </Form.Item>\n          \n          <Form.Item\n            name=\"name\"\n            label=\"姓名\"\n            rules={[{ required: true, message: '请输入姓名' }]}\n          >\n            <Input placeholder=\"请输入姓名\" />\n          </Form.Item>\n\n          <Form.Item\n            name=\"mobile\"\n            label=\"联系电话\"\n          >\n            <Input placeholder=\"请输入联系电话\" />\n          </Form.Item>\n\n          <Form.Item\n            name=\"department_ids\"\n            label=\"所属部门\"\n          >\n            <TreeSelect\n              treeData={treeData}\n              treeCheckable={true}\n              showCheckedStrategy={TreeSelect.SHOW_PARENT}\n              placeholder=\"请选择所属部门\"\n              style={{ width: '100%' }}\n            />\n          </Form.Item>\n        </Form>\n      </Modal>\n    </PageContainer>\n  );\n};\n\nexport default Employees;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Org/Employees/index.tsx"
     },
-    "40": {
+    "41": {
       "path": "/org/users",
       "name": "系统用户",
       "file": "@/pages/Org/SystemUsers/index.tsx",
-      "parentId": "36",
-      "id": "40",
+      "parentId": "37",
+      "id": "41",
       "absPath": "/org/users",
       "__content": "import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';\nimport { PageContainer, ProCard, ProTable } from '@ant-design/pro-components';\nimport { QRCodeCanvas } from 'qrcode.react';\nimport {\n  Button,\n  Form,\n  Input,\n  message,\n  Modal,\n  Popconfirm,\n  Space,\n  Table,\n  Tag,\n  Select,\n} from 'antd';\nimport { useEffect, useState } from 'react';\nimport {\n  createTenantAccount,\n  deleteTenantAccount,\n  listTenantAccounts,\n  updateTenantAccount,\n  updateTenantAccountPassword,\n  getWxBindQrCode,\n  checkWxBindStatus,\n  unbindTenantAccountWx,\n  type AccountInfo,\n} from '@/services/tenant';\n\nconst USER_FLAG_MAP: Record<number, string> = {\n  1: '邮箱',\n  2: '手机号',\n};\n\nconst SystemUsers = () => {\n  const [accounts, setAccounts] = useState<AccountInfo[]>([]);\n  const [accountsLoading, setAccountsLoading] = useState(false);\n  const [employees, setEmployees] = useState<any[]>([]);\n  const [createModalOpen, setCreateModalOpen] = useState(false);\n  const [createSubmitting, setCreateSubmitting] = useState(false);\n  const [bindModalOpen, setBindModalOpen] = useState(false);\n  const [qrUrl, setQrUrl] = useState('');\n  const [sceneStr, setSceneStr] = useState('');\n  const [bindUser, setBindUser] = useState<AccountInfo | null>(null);\n  const [createForm] = Form.useForm();\n  \n  // 修改密码状态\n  const [passwordModalOpen, setPasswordModalOpen] = useState(false);\n  const [passwordSubmitting, setPasswordSubmitting] = useState(false);\n  const [currentAccount, setCurrentAccount] = useState<AccountInfo | null>(null);\n  const [passwordForm] = Form.useForm();\n\n  const fetchAccounts = async () => {\n    setAccountsLoading(true);\n    try {\n      const [accData, empData] = await Promise.all([\n        listTenantAccounts(),\n        import('@/services/org').then(m => m.listEmployees())\n      ]);\n      setAccounts(accData);\n      setEmployees(empData);\n    } catch (error: any) {\n      const detail = error?.data?.detail || '获取数据失败';\n      message.error(String(detail));\n    } finally {\n      setAccountsLoading(false);\n    }\n  };\n\n  useEffect(() => {\n    fetchAccounts();\n  }, []);\n\n  useEffect(() => {\n    let timer: NodeJS.Timeout;\n    if (bindModalOpen && sceneStr) {\n      timer = setInterval(async () => {\n        try {\n          const res = await checkWxBindStatus(sceneStr);\n          if (res.code === 200) {\n            message.success('微信绑定成功');\n            setBindModalOpen(false);\n            setSceneStr('');\n            fetchAccounts();\n          }\n        } catch (e) {}\n      }, 2000);\n    }\n    return () => clearInterval(timer);\n  }, [bindModalOpen, sceneStr]);\n\n  const handleBindWx = async (record: AccountInfo) => {\n    try {\n      const res = await getWxBindQrCode(record.id);\n      setQrUrl(res.data.qr_url);\n      setSceneStr(res.data.scene_str);\n      setBindUser(record);\n      setBindModalOpen(true);\n    } catch (error: any) {\n      const detail = error?.data?.detail || '获取绑定二维码失败';\n      message.error(String(detail));\n    }\n  };\n\n  const handleUnbindWx = async (record: AccountInfo) => {\n    try {\n      await unbindTenantAccountWx(record.id);\n      message.success('微信已解绑');\n      fetchAccounts();\n    } catch (error: any) {\n      const detail = error?.data?.detail || '解绑微信失败';\n      message.error(String(detail));\n    }\n  };\n\n  const handleToggleActive = async (record: AccountInfo) => {\n    try {\n      await updateTenantAccount(record.id, { active: !record.active });\n      message.success(record.active ? '用户已禁用' : '用户已启用');\n      fetchAccounts();\n    } catch (error: any) {\n      const detail = error?.data?.detail || '更新状态失败';\n      message.error(String(detail));\n    }\n  };\n\n  const handleDelete = async (record: AccountInfo) => {\n    try {\n      await deleteTenantAccount(record.id);\n      message.success('用户已删除');\n      fetchAccounts();\n    } catch (error: any) {\n      const detail = error?.data?.detail || '删除失败';\n      message.error(String(detail));\n    }\n  };\n\n  const detectFlag = (username: string): number => {\n    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n    if (emailRegex.test(username)) {\n      return 1;\n    }\n    return 2;\n  };\n\n  const handleCreate = async () => {\n    try {\n      const values = await createForm.validateFields();\n      const flag = detectFlag(values.username);\n      setCreateSubmitting(true);\n      await createTenantAccount({\n        contact_name: values.contact_name,\n        username: values.username,\n        password: values.password,\n        employee_id: values.employee_id,\n        flag,\n        active: true,\n      });\n      message.success('账号创建成功');\n      setCreateModalOpen(false);\n      createForm.resetFields();\n      fetchAccounts();\n    } catch (error: any) {\n      if (error?.errorFields) return;\n      const detail = error?.data?.detail || '创建账号失败';\n      message.error(String(detail));\n    } finally {\n      setCreateSubmitting(false);\n    }\n  };\n\n  const handleChangePassword = async () => {\n    if (!currentAccount) return;\n    try {\n      const values = await passwordForm.validateFields();\n      setPasswordSubmitting(true);\n      await updateTenantAccountPassword(currentAccount.id, {\n        password: values.password,\n      });\n      message.success('密码修改成功');\n      setPasswordModalOpen(false);\n      passwordForm.resetFields();\n    } catch (error: any) {\n      if (error?.errorFields) return;\n      const detail = error?.data?.detail || '修改密码失败';\n      message.error(String(detail));\n    } finally {\n      setPasswordSubmitting(false);\n    }\n  };\n\n  const columns = [\n    {\n      title: '姓名',\n      dataIndex: 'contact_name',\n      key: 'contact_name',\n      width: 150,\n    },\n    {\n      title: '登录账号',\n      dataIndex: 'username',\n      key: 'username',\n      width: 220,\n      sorter: (a: any, b: any) => (a.username || '').localeCompare(b.username || '', 'zh-CN'),\n    },\n    {\n      title: '关联员工',\n      key: 'employee_id',\n      width: 120,\n      render: (_: any, record: AccountInfo) => {\n        const emp = employees.find(e => e.id === record.employee_id);\n        return emp ? <Tag color=\"blue\">{emp.name}</Tag> : <Tag color=\"default\">未关联</Tag>;\n      }\n    },\n    {\n      title: '类型',\n      dataIndex: 'flag',\n      key: 'flag',\n      width: 100,\n      render: (flag: number) => USER_FLAG_MAP[flag] || '未知',\n    },\n    {\n      title: '是否主账户',\n      dataIndex: 'admin',\n      key: 'admin',\n      width: 100,\n      render: (admin: boolean) => (\n        <Tag color={admin ? 'gold' : 'default'}>{admin ? '主账户' : '子账户'}</Tag>\n      ),\n    },\n    {\n      title: '状态',\n      dataIndex: 'active',\n      key: 'active',\n      width: 100,\n      render: (active: boolean) => (\n        <Tag color={active ? 'success' : 'error'}>{active ? '启用' : '禁用'}</Tag>\n      ),\n    },\n    {\n      title: '微信绑定',\n      key: 'wx_bind',\n      width: 100,\n      render: (_: any, record: AccountInfo) => (\n        record.wx_user_id ? (\n          <Tag color=\"success\">已绑定</Tag>\n        ) : (\n          <Tag color=\"default\">未绑定</Tag>\n        )\n      ),\n    },\n    {\n      title: '操作',\n      key: 'action',\n      width: 320,\n      render: (_: any, record: AccountInfo) => (\n        <Space>\n          {record.wx_user_id ? (\n            <Popconfirm\n              title=\"确认解绑\"\n              description=\"确定要解除该账号与微信的绑定吗？\"\n              onConfirm={() => handleUnbindWx(record)}\n              okText=\"确认\"\n              cancelText=\"取消\"\n            >\n              <a>解绑微信</a>\n            </Popconfirm>\n          ) : (\n            <a onClick={() => handleBindWx(record)}>绑定微信</a>\n          )}\n          <a\n            onClick={() => {\n              setCurrentAccount(record);\n              setPasswordModalOpen(true);\n            }}\n          >\n            修改密码\n          </a>\n          {!record.admin && (\n            <>\n              <Popconfirm\n                title={`确认${record.active ? '禁用' : '启用'}`}\n                description={`确定要${record.active ? '禁用' : '启用'}此账号吗？`}\n                onConfirm={() => handleToggleActive(record)}\n                okText=\"确认\"\n                cancelText=\"取消\"\n              >\n                <a>{record.active ? '禁用' : '启用'}</a>\n              </Popconfirm>\n              <Popconfirm\n                title=\"确认删除\"\n                description=\"确定要删除此账号吗？此操作不可恢复。\"\n                onConfirm={() => handleDelete(record)}\n                okText=\"确认\"\n                cancelText=\"取消\"\n              >\n                <a style={{ color: '#ff4d4f' }}>删除</a>\n              </Popconfirm>\n            </>\n          )}\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <PageContainer title=\"系统用户\" ghost>\n      <ProTable<AccountInfo>\n        headerTitle=\"系统用户\"\n        dataSource={accounts}\n        columns={columns as any}\n        rowKey=\"id\"\n        loading={accountsLoading}\n        pagination={false}\n        size=\"small\"\n        search={false}\n        options={{\n          reload: () => fetchAccounts(),\n          setting: true,\n          density: true,\n        }}\n        toolBarRender={() => [\n          <Button key=\"create\" type=\"primary\" icon={<PlusOutlined />} onClick={() => setCreateModalOpen(true)}>\n            新增账号\n          </Button>\n        ]}\n      />\n\n      {/* 修改密码弹窗 */}\n      <Modal\n        title={`修改密码 - ${currentAccount?.username}`}\n        open={passwordModalOpen}\n        onOk={handleChangePassword}\n        onCancel={() => {\n          setPasswordModalOpen(false);\n          passwordForm.resetFields();\n          setCurrentAccount(null);\n        }}\n        confirmLoading={passwordSubmitting}\n        okText=\"确认\"\n        cancelText=\"取消\"\n      >\n        <Form form={passwordForm} layout=\"vertical\" style={{ marginTop: 16 }}>\n          <Form.Item\n            name=\"password\"\n            label=\"新密码\"\n            rules={[\n              { required: true, message: '请输入新密码' },\n              { min: 6, message: '密码长度不能少于6位' },\n            ]}\n          >\n            <Input.Password placeholder=\"请输入新密码\" />\n          </Form.Item>\n          <Form.Item\n            name=\"confirm_password\"\n            label=\"确认密码\"\n            dependencies={['password']}\n            rules={[\n              { required: true, message: '请确认新密码' },\n              ({ getFieldValue }) => ({\n                validator(_, value) {\n                  if (!value || getFieldValue('password') === value) {\n                    return Promise.resolve();\n                  }\n                  return Promise.reject(new Error('两次输入的密码不一致'));\n                },\n              }),\n            ]}\n          >\n            <Input.Password placeholder=\"请再次输入新密码\" />\n          </Form.Item>\n        </Form>\n      </Modal>\n\n      {/* 新增账号弹窗 */}\n      <Modal\n        title=\"新增账号\"\n        open={createModalOpen}\n        onOk={handleCreate}\n        onCancel={() => {\n          setCreateModalOpen(false);\n          createForm.resetFields();\n        }}\n        confirmLoading={createSubmitting}\n        okText=\"创建\"\n        cancelText=\"取消\"\n      >\n        <Form form={createForm} layout=\"vertical\" style={{ marginTop: 16 }}>\n          <Form.Item\n            name=\"contact_name\"\n            label=\"姓名\"\n            rules={[{ required: true, message: '请输入姓名' }]}\n          >\n            <Input placeholder=\"请输入姓名\" />\n          </Form.Item>\n\n          <Form.Item\n            name=\"username\"\n            label=\"用户名\"\n            rules={[{ required: true, message: '请输入用户名' }]}\n            help=\"支持邮箱或手机号，系统会自动识别类型\"\n          >\n            <Input placeholder=\"请输入邮箱或手机号\" />\n          </Form.Item>\n\n          <Form.Item\n            name=\"password\"\n            label=\"密码\"\n            rules={[\n              { required: true, message: '请输入密码' },\n              { min: 6, message: '密码长度不能少于6位' },\n            ]}\n          >\n            <Input.Password placeholder=\"请输入密码\" />\n          </Form.Item>\n\n          <Form.Item\n            name=\"employee_id\"\n            label=\"关联员工\"\n            help=\"（可选）将此账号与系统中的员工关联\"\n          >\n            <Select\n              placeholder=\"请选择员工\"\n              allowClear\n              showSearch\n              optionFilterProp=\"children\"\n              options={employees.map(e => ({ label: e.name, value: e.id }))}\n            />\n          </Form.Item>\n        </Form>\n      </Modal>\n\n      {/* 微信绑定弹窗 */}\n      <Modal\n        title=\"绑定微信\"\n        open={bindModalOpen}\n        onCancel={() => {\n          setBindModalOpen(false);\n          setSceneStr('');\n          setBindUser(null);\n        }}\n        footer={null}\n        width={400}\n      >\n        <div style={{ textAlign: 'center', padding: '20px 0' }}>\n          {qrUrl ? (\n            <>\n              <QRCodeCanvas value={qrUrl} size={200} />\n              <div style={{ marginTop: 16, color: '#666' }}>\n                请使用微信扫一扫绑定此账号\n                <br />\n                {bindUser?.username}\n              </div>\n            </>\n          ) : (\n            <div>加载二维码中...</div>\n          )}\n        </div>\n      </Modal>\n    </PageContainer>\n  );\n};\n\nexport default SystemUsers;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Org/SystemUsers/index.tsx"
     },
-    "41": {
+    "42": {
       "path": "/org",
       "redirect": "/org/tenant",
-      "parentId": "36",
-      "id": "41",
+      "parentId": "37",
+      "id": "42",
       "absPath": "/org"
     },
-    "42": {
+    "43": {
       "path": "/profile",
       "hideInMenu": true,
       "file": "@/pages/Profile/index.tsx",
       "parentId": "ant-design-pro-layout",
-      "id": "42",
+      "id": "43",
       "absPath": "/profile",
       "__content": "import { PageContainer, ProCard } from '@ant-design/pro-components';\nimport { Descriptions, Empty, Typography } from 'antd';\n\nimport { getSession } from '@/utils/session';\n\nconst ProfilePage = () => {\n  const session = getSession();\n\n  return (\n    <PageContainer title=\"个人信息\" subTitle=\"当前登录用户信息\">\n      <ProCard>\n        {session ? (\n          <Descriptions column={1} bordered>\n            <Descriptions.Item label=\"联系人姓名\">\n              {session.contact_name || '-'}\n            </Descriptions.Item>\n            <Descriptions.Item label=\"登录用户名\">{session.username}</Descriptions.Item>\n            <Descriptions.Item label=\"租户公司\">{session.tenant_name || '-'}</Descriptions.Item>\n            <Descriptions.Item label=\"账号ID\">{session.account_id}</Descriptions.Item>\n            <Descriptions.Item label=\"用户名类型\">\n              {session.flag === 1 ? '邮箱' : '手机号'}\n            </Descriptions.Item>\n          </Descriptions>\n        ) : (\n          <Empty description=\"未登录\" />\n        )}\n        <Typography.Paragraph type=\"secondary\" style={{ marginTop: 16 }}>\n          如需修改密码，请使用右上角菜单中的“更改密码”。\n        </Typography.Paragraph>\n      </ProCard>\n    </PageContainer>\n  );\n};\n\nexport default ProfilePage;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/Profile/index.tsx"
     },
-    "43": {
+    "44": {
       "path": "/change-password",
       "hideInMenu": true,
       "file": "@/pages/ChangePassword/index.tsx",
       "parentId": "ant-design-pro-layout",
-      "id": "43",
+      "id": "44",
       "absPath": "/change-password",
       "__content": "import { history } from '@umijs/max';\nimport { PageContainer, ProCard, ProForm, ProFormText } from '@ant-design/pro-components';\nimport { message } from 'antd';\n\nimport { changePassword } from '@/services/auth';\nimport { getSession } from '@/utils/session';\n\ntype PasswordFormValues = {\n  current_password: string;\n  new_password: string;\n  confirm_password: string;\n};\n\nconst ChangePasswordPage = () => {\n  return (\n    <PageContainer title=\"更改密码\">\n      <ProCard colSpan={12} style={{ maxWidth: 560, margin: '0 auto' }}>\n        <ProForm<PasswordFormValues>\n          submitter={{\n            searchConfig: {\n              submitText: '保存新密码',\n            },\n          }}\n          onFinish={async (values) => {\n            const session = getSession();\n            if (!session) {\n              message.error('登录已失效，请重新登录');\n              history.push('/login');\n              return false;\n            }\n            if (values.new_password !== values.confirm_password) {\n              message.error('两次输入的新密码不一致');\n              return false;\n            }\n            await changePassword({\n              current_password: values.current_password,\n              new_password: values.new_password,\n            });\n            message.success('密码修改成功，请使用新密码登录');\n            history.push('/profile');\n            return true;\n          }}\n        >\n          <ProFormText.Password\n            name=\"current_password\"\n            label=\"当前密码\"\n            rules={[{ required: true, message: '请输入当前密码' }]}\n          />\n          <ProFormText.Password\n            name=\"new_password\"\n            label=\"新密码\"\n            rules={[\n              { required: true, message: '请输入新密码' },\n              { min: 6, message: '新密码至少 6 位' },\n            ]}\n          />\n          <ProFormText.Password\n            name=\"confirm_password\"\n            label=\"确认新密码\"\n            rules={[{ required: true, message: '请再次输入新密码' }]}\n          />\n        </ProForm>\n      </ProCard>\n    </PageContainer>\n  );\n};\n\nexport default ChangePasswordPage;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/portal/src/pages/ChangePassword/index.tsx"
     },
-    "44": {
+    "45": {
       "path": "/",
       "redirect": "/dashboard/health",
       "parentId": "ant-design-pro-layout",
-      "id": "44",
+      "id": "45",
       "absPath": "/"
     },
     "ant-design-pro-layout": {

@@ -5,23 +5,116 @@ Sensor service - business logic for sensor operations
 import logging
 import asyncio
 from datetime import datetime, timedelta, timezone
+from math import isfinite
 from typing import List, Optional, Sequence
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
-from sqlalchemy import or_
+from sqlalchemy import and_, or_
 from influxdb_client.client.write_api import SYNCHRONOUS
 from influxdb_client.client.query_api import QueryApi
 
 from pub.manager.database import influxdb_manager, db_manager
 from fastapi import BackgroundTasks
 from pub.models.sensor import SensorType, Sensor, SensorBatch, SensorThreshold, SensorMonitoring, SimCard
-from pub.models.device import DeviceInst, DeviceSpec, DeviceCategory, ProcessDeviceItem, ProcessDevice
+from pub.models.device import (
+    BearingModel,
+    DeviceCategory,
+    DeviceInst,
+    DeviceSpec,
+    DeviceSpecBearing,
+    ProcessDeviceItem,
+    ProcessDevice,
+)
 from pub.models.customer import Tenant, Area, HealthCheckFreq, IsoStandard, Region
 from pub.exceptions.domain_exception import DomainException
 from pub.utils.sorting import apply_sorting
 logger = logging.getLogger(__name__)
+
+
+def active_sensor_monitoring_join():
+    return and_(
+        Sensor.id == SensorMonitoring.sensor_id,
+        SensorMonitoring.status == 1,
+        SensorMonitoring.unbound_at.is_(None),
+    )
+
+
+def select_active_binding_by_sn(sn: str):
+    """Select current binding fields, retaining a row for a known unbound SN."""
+    return (
+        select(
+            SensorMonitoring.id.label("monitoring_id"),
+            SensorMonitoring.device_inst_id,
+            SensorMonitoring.location_id,
+            DeviceSpec.rpm,
+            DeviceSpecBearing.id.label("binding_id"),
+            BearingModel.id.label("bearing_id"),
+            DeviceSpecBearing.shaft_speed_ratio,
+            BearingModel.brand,
+            BearingModel.model,
+            BearingModel.bearing_type,
+            BearingModel.bpfo,
+            BearingModel.bpfi,
+            BearingModel.bsf,
+            BearingModel.ftf,
+        )
+        .select_from(Sensor)
+        .outerjoin(SensorMonitoring, active_sensor_monitoring_join())
+        .outerjoin(DeviceInst, SensorMonitoring.device_inst_id == DeviceInst.id)
+        .outerjoin(DeviceSpec, DeviceInst.device_spec_id == DeviceSpec.id)
+        .outerjoin(
+            DeviceSpecBearing,
+            and_(
+                DeviceSpecBearing.device_spec_id == DeviceSpec.id,
+                DeviceSpecBearing.location_id == SensorMonitoring.location_id,
+                DeviceSpecBearing.enabled.is_(True),
+            ),
+        )
+        .outerjoin(
+            BearingModel,
+            and_(
+                BearingModel.id == DeviceSpecBearing.bearing_id,
+                BearingModel.active.is_(True),
+            ),
+        )
+        .where(Sensor.sn == sn)
+    )
+
+
+def binding_data_from_row(row) -> dict:
+    bearing = None
+    if row.binding_id is not None and row.bearing_id is not None:
+        speed_ratio = float(row.shaft_speed_ratio)
+        fault_orders = {
+            "bpfo": float(row.bpfo),
+            "bpfi": float(row.bpfi),
+            "bsf": float(row.bsf),
+            "ftf": float(row.ftf),
+        }
+        shaft_rpm = row.rpm * speed_ratio if row.rpm is not None and row.rpm > 0 else None
+        if all(isfinite(value) for value in (speed_ratio, *fault_orders.values())) and (
+            shaft_rpm is None or isfinite(shaft_rpm)
+        ):
+            bearing = {
+                "binding_id": row.binding_id,
+                "bearing_id": row.bearing_id,
+                "brand": row.brand,
+                "model": row.model,
+                "bearing_type": row.bearing_type,
+                "shaft_speed_ratio": speed_ratio,
+                "shaft_rpm": shaft_rpm,
+                "fault_orders": fault_orders,
+            }
+
+    return {
+        "device_id": row.device_inst_id,
+        "location_id": row.location_id,
+        "rpm": row.rpm,
+        "bearing": bearing,
+    }
+
 
 class SensorDbService:
     @staticmethod
@@ -60,96 +153,14 @@ class SensorDbService:
 
     @staticmethod
     async def get_binding_by_sn(session: AsyncSession, sn: str) -> Optional[dict]:
-        from pub.models.sensor import SensorMonitoring
-        from pub.models.device import (
-            BearingModel,
-            DeviceInst,
-            DeviceSpec,
-            DeviceSpecBearing,
-        )
-        from pub.services.diagnosis.bearing_frequency import calculate_bearing_orders
-        from sqlalchemy import and_
         stmt = (
-            select(
-                SensorMonitoring.device_inst_id,
-                SensorMonitoring.location_id,
-                DeviceSpec.rpm,
-                DeviceSpecBearing.id.label("binding_id"),
-                DeviceSpecBearing.bearing_id,
-                DeviceSpecBearing.shaft_speed_ratio,
-                BearingModel.brand,
-                BearingModel.model,
-                BearingModel.bearing_type,
-                BearingModel.rolling_element_count,
-                BearingModel.rolling_element_diameter_mm,
-                BearingModel.pitch_diameter_mm,
-                BearingModel.contact_angle_deg,
-            )
-            .join(Sensor, Sensor.id == SensorMonitoring.sensor_id)
-            .outerjoin(DeviceInst, SensorMonitoring.device_inst_id == DeviceInst.id)
-            .outerjoin(DeviceSpec, DeviceInst.device_spec_id == DeviceSpec.id)
-            .outerjoin(
-                DeviceSpecBearing,
-                and_(
-                    DeviceSpecBearing.device_spec_id == DeviceSpec.id,
-                    DeviceSpecBearing.location_id == SensorMonitoring.location_id,
-                    DeviceSpecBearing.enabled.is_(True),
-                ),
-            )
-            .outerjoin(
-                BearingModel,
-                and_(
-                    BearingModel.id == DeviceSpecBearing.bearing_id,
-                    BearingModel.active.is_(True),
-                ),
-            )
-            .where(
-                and_(
-                    Sensor.sn == sn,
-                    SensorMonitoring.status == 1
-                )
-            )
-            .order_by(SensorMonitoring.ts.desc())
+            select_active_binding_by_sn(sn)
+            .where(SensorMonitoring.id.is_not(None))
+            .order_by(SensorMonitoring.bound_at.desc(), SensorMonitoring.id.desc())
             .limit(1)
         )
-        result = await session.execute(stmt)
-        row = result.first()
-        if not row:
-            return None
-        bearing = None
-        if row.binding_id is not None and row.bearing_id is not None:
-            orders = calculate_bearing_orders(
-                rolling_element_count=row.rolling_element_count,
-                rolling_element_diameter_mm=row.rolling_element_diameter_mm,
-                pitch_diameter_mm=row.pitch_diameter_mm,
-                contact_angle_deg=row.contact_angle_deg,
-            )
-            speed_ratio = float(row.shaft_speed_ratio)
-            bearing = {
-                "binding_id": row.binding_id,
-                "bearing_id": row.bearing_id,
-                "brand": row.brand,
-                "model": row.model,
-                "bearing_type": row.bearing_type,
-                "shaft_speed_ratio": speed_ratio,
-                "shaft_rpm": (
-                    float(row.rpm) * speed_ratio
-                    if row.rpm is not None and row.rpm > 0
-                    else None
-                ),
-                "fault_orders": {
-                    "bpfo": orders["BPFO"],
-                    "bpfi": orders["BPFI"],
-                    "bsf": orders["BSF"],
-                    "ftf": orders["FTF"],
-                },
-            }
-        return {
-            "device_id": row.device_inst_id,
-            "location_id": row.location_id,
-            "rpm": row.rpm,
-            "bearing": bearing,
-        }
+        row = (await session.execute(stmt)).first()
+        return binding_data_from_row(row) if row is not None else None
 
     @staticmethod
     async def get_sensor_metadata_for_cache(

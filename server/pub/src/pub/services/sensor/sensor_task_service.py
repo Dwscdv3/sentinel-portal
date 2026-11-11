@@ -30,9 +30,13 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from pub.models.customer import TenantSensor
+from pub.models.device import DeviceCategory, DeviceInst, DeviceSpec
 from pub.models.diagnosis import DiagnosisRecord
 from pub.models.sensor import (
     Sensor,
+    SensorBatch,
+    SensorMonitoring,
     SensorStatus,
     SensorTask,
     SensorTaskReport,
@@ -68,14 +72,17 @@ DEFAULT_DENSE_FOCUS_LABELS = {
 }
 RESAMPLING_ACTION = 53
 RESAMPLING_REPEAT_COUNT = 3
+FFT_COLLECTION_ACTION = 99
 
 TASK_PURPOSE_RESAMPLING = "RESAMPLING"
+TASK_PURPOSE_FFT_DIAGNOSIS = "FFT_DIAGNOSIS"
 
 MIN_REPEAT_COUNT = 1
 
 TaskKind = Literal[
     "default_dense_collection",
     "resampling",
+    "fft_collection",
 ]
 
 
@@ -115,6 +122,19 @@ def build_default_dense_collection_spec(
     )
 
 
+def build_fft_collection_spec() -> SensorTaskSpec:
+    """Build the parameter-free FFT collection command understood by devices."""
+    return SensorTaskSpec(
+        action=FFT_COLLECTION_ACTION,
+        val=0,
+        kind="fft_collection",
+        description=(
+            "FFT 采集：设备根据转速和至少 20 圈采样要求自动决定点数，"
+            "并根据削峰情况自动选择量程"
+        ),
+    )
+
+
 def build_resampling_spec() -> SensorTaskSpec:
     """Build the fixed three-pass vibration confirmation task."""
     return SensorTaskSpec(
@@ -127,10 +147,12 @@ def build_resampling_spec() -> SensorTaskSpec:
 
 def describe_collection_action(action: int, val: int) -> str:
     """Return a human-readable description for a collection task action."""
+    if action == FFT_COLLECTION_ACTION:
+        return build_fft_collection_spec().description
     if action == RESAMPLING_ACTION and val == RESAMPLING_REPEAT_COUNT:
         return build_resampling_spec().description
 
-    if 10 < action < 99:
+    if 10 < action < FFT_COLLECTION_ACTION:
         focus_type = action // 10
         interval = action % 10
         focus_label = DEFAULT_DENSE_FOCUS_LABELS.get(focus_type, f"未知重点({focus_type})")
@@ -223,9 +245,35 @@ async def list_sensor_tasks(
     page_size: int,
     keyword: str | None = None,
     status: int | None = None,
+    task_type: str | None = None,
+    tenant_id: UUID | None = None,
 ) -> tuple[list[SensorTask], int]:
-    """List tasks for administration without changing delivery state."""
+    """List tasks for administration or tenant viewing without changing delivery state."""
     stmt = select(SensorTask)
+    if tenant_id is not None:
+        batch_sn_stmt = (
+            select(Sensor.sn)
+            .join(SensorBatch, Sensor.sensor_batch_id == SensorBatch.id)
+            .where(SensorBatch.tenant_id == tenant_id)
+        )
+        tenant_sensor_sn_stmt = (
+            select(Sensor.sn)
+            .join(TenantSensor, Sensor.id == TenantSensor.sensor_id)
+            .where(TenantSensor.tenant_id == tenant_id)
+        )
+        monitoring_sn_stmt = (
+            select(Sensor.sn)
+            .join(SensorMonitoring, Sensor.id == SensorMonitoring.sensor_id)
+            .join(DeviceInst, SensorMonitoring.device_inst_id == DeviceInst.id)
+            .join(DeviceSpec, DeviceInst.device_spec_id == DeviceSpec.id)
+            .join(DeviceCategory, DeviceSpec.device_category_id == DeviceCategory.id)
+            .where(DeviceCategory.tenant_id == tenant_id)
+        )
+        stmt = stmt.where(
+            SensorTask.sn.in_(batch_sn_stmt)
+            | SensorTask.sn.in_(tenant_sensor_sn_stmt)
+            | SensorTask.sn.in_(monitoring_sn_stmt)
+        )
     if keyword:
         pattern = f"%{keyword.strip()}%"
         stmt = stmt.where(
@@ -233,6 +281,25 @@ async def list_sensor_tasks(
         )
     if status is not None:
         stmt = stmt.where(SensorTask.status == status)
+    if task_type:
+        if task_type == "firmware_upgrade":
+            stmt = stmt.where(SensorTask.action == SYSTEM_ACTION_FIRMWARE_UPGRADE)
+        elif task_type == "config_update":
+            stmt = stmt.where(SensorTask.action == SYSTEM_ACTION_CONFIG_UPDATE)
+        elif task_type == "status_report":
+            stmt = stmt.where(SensorTask.action == SYSTEM_ACTION_STATUS_REPORT)
+        elif task_type == "update_binding":
+            stmt = stmt.where(SensorTask.action == SYSTEM_ACTION_UPDATE_BINDING)
+        elif task_type == "dense_collection":
+            stmt = stmt.where(
+                SensorTask.action >= 11,
+                SensorTask.action <= 98,
+                SensorTask.action != RESAMPLING_ACTION,
+            )
+        elif task_type == "resampling":
+            stmt = stmt.where(SensorTask.action == RESAMPLING_ACTION)
+        elif task_type == "fft_collection":
+            stmt = stmt.where(SensorTask.action == FFT_COLLECTION_ACTION)
 
     count_stmt = select(func.count()).select_from(stmt.subquery())
     total = int((await session.execute(count_stmt)).scalar_one() or 0)
@@ -379,6 +446,26 @@ async def create_resampling_task(
     )
 
 
+async def create_fft_collection_task(
+    *,
+    session: AsyncSession,
+    sn: str,
+    reason: str,
+    task_purpose: str = TASK_PURPOSE_FFT_DIAGNOSIS,
+    commit: bool = True,
+) -> SensorTask:
+    """Create or reuse an active device-managed FFT collection task."""
+    return await create_collection_task(
+        session=session,
+        sn=sn,
+        spec=build_fft_collection_spec(),
+        reason=reason,
+        name="fft_collection",
+        task_purpose=task_purpose,
+        commit=commit,
+    )
+
+
 async def find_open_resampling_task(
     session: AsyncSession,
     sn: str,
@@ -428,23 +515,33 @@ async def sensor_task_to_device_payload(session: AsyncSession, task: SensorTask)
     return payload
 
 
-async def list_pending_sensor_tasks(session: AsyncSession, sn: str) -> list[SensorTask]:
+async def list_pending_sensor_tasks(
+    session: AsyncSession, sn: str, *, include_legacy_config_tasks: bool = True
+) -> list[SensorTask]:
     """Return pending tasks for one sensor in the same order sent to ESP32."""
     stmt = (
         select(SensorTask)
         .where(SensorTask.sn == sn, SensorTask.status == SENSOR_TASK_STATUS_PENDING)
         .order_by(SensorTask.create_time.desc())
     )
+    if not include_legacy_config_tasks:
+        stmt = stmt.where(
+            SensorTask.action.not_in((SYSTEM_ACTION_CONFIG_UPDATE, SYSTEM_ACTION_UPDATE_BINDING))
+        )
     return list((await session.execute(stmt)).scalars().all())
 
 
-async def dispatch_pending_sensor_tasks(session: AsyncSession, sn: str) -> list[dict]:
+async def dispatch_pending_sensor_tasks(
+    session: AsyncSession, sn: str, *, include_legacy_config_tasks: bool = True
+) -> list[dict]:
     """Return pending tasks and mark them dispatched.
 
-    This is the single delivery path for ESP32 tasks. It includes system tasks
-    and quick-diagnosis tasks because both are keyed by SN.
+    Keep legacy config tasks pending for devices using the monitoring snapshot,
+    so they remain available if the device returns to legacy firmware.
     """
-    tasks = await list_pending_sensor_tasks(session, sn)
+    tasks = await list_pending_sensor_tasks(
+        session, sn, include_legacy_config_tasks=include_legacy_config_tasks
+    )
     if not tasks:
         return []
         
@@ -637,6 +734,8 @@ def _automatic_task_dedupe_key(
 ) -> str | None:
     if spec.kind == "resampling":
         purpose = TASK_PURPOSE_RESAMPLING
+    elif spec.kind == "fft_collection":
+        purpose = TASK_PURPOSE_FFT_DIAGNOSIS
     else:
         return None
     return hashlib.sha256(f"{sn}:{purpose}".encode("utf-8")).hexdigest()
@@ -746,7 +845,7 @@ def _task_remark(*, spec: SensorTaskSpec, reason: str) -> str:
         f"编码: action={spec.action}, val={spec.val}; "
         "编码规则: 11..98 表示默认参数密集采集, action=T I, "
         "T=重点类型(1综合/2温度/3RMS/4冲击频谱), I=间隔分钟, "
-        "val=重复次数"
+        "val=重复次数; action=99 表示设备自主参数的 FFT 采集"
     )
 
 

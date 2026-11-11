@@ -11,13 +11,14 @@ import {
   ProTable,
 } from '@ant-design/pro-components';
 import type { ActionType } from '@ant-design/pro-components';
-import { Button, Popconfirm, Space, Tag, message } from 'antd';
+import { Button, Checkbox, Modal, Popconfirm, Space, Tag, Typography, message } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useNavigate } from 'react-router-dom';
 
 import EntityPicker from '@/components/EntityPicker';
 import {
+  createDeviceDiagnosisTasks,
   createDeviceInst,
   deleteDeviceInst,
   DeviceInst,
@@ -43,8 +44,9 @@ type DeviceInstFormValues = {
 type DeviceInstRecord = DeviceInst & {
   sensor_monitorings?: Array<{
     id?: string;
-    location?: { name?: string };
-    sensor?: { sn?: string };
+    location_id?: string | null;
+    location?: { id?: string; name?: string } | null;
+    sensor?: { id?: string; sn?: string } | null;
   }>;
 };
 
@@ -76,6 +78,39 @@ const DeviceListPage = () => {
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState<DeviceInstRecord | null>(null);
   const [copyMode, setCopyMode] = useState(false);
+  const [diagnoseModalOpen, setDiagnoseModalOpen] = useState(false);
+  const [diagnosingDevice, setDiagnosingDevice] = useState<DeviceInstRecord | null>(null);
+  const [selectedPointIds, setSelectedPointIds] = useState<string[]>([]);
+  const [diagnosing, setDiagnosing] = useState(false);
+
+  const getPointOptionId = (monitoring: {
+    id?: string;
+    location_id?: string | null;
+    location?: { id?: string; name?: string } | null;
+  }) => monitoring.location?.id || monitoring.location_id || monitoring.id || '';
+
+  const handleDiagnoseClick = async (row: DeviceInstRecord) => {
+    const validMonitorings = (row.sensor_monitorings || []).filter(
+      (m) => Boolean(m.sensor?.sn) && Boolean(getPointOptionId(m)),
+    );
+    if (validMonitorings.length === 0) {
+      message.warning('该设备暂未绑定有效测点传感器');
+      return;
+    }
+    if (validMonitorings.length === 1) {
+      try {
+        await createDeviceDiagnosisTasks(row.id);
+        message.success('已生成FFT特征采集任务');
+        actionRef.current?.reload();
+      } catch (error) {
+        message.error(toErrorMessage(error));
+      }
+      return;
+    }
+    setDiagnosingDevice(row);
+    setSelectedPointIds([getPointOptionId(validMonitorings[0])]);
+    setDiagnoseModalOpen(true);
+  };
 
   const specPickerColumns: ColumnsType<DeviceSpec> = [
     { title: '名称', dataIndex: 'name' },
@@ -175,6 +210,18 @@ const DeviceListPage = () => {
       },
     },
     {
+      title: '诊断任务',
+      dataIndex: 'diagnosis_task_total',
+      width: 100,
+      align: 'center',
+      hideInSearch: true,
+      render: (_, row) => {
+        const completed = Number(row.diagnosis_task_completed ?? 0);
+        const total = Number(row.diagnosis_task_total ?? 0);
+        return `${completed}/${total}`;
+      },
+    },
+    {
       title: '状态',
       dataIndex: 'status',
       width: 80,
@@ -197,11 +244,14 @@ const DeviceListPage = () => {
     {
       title: '操作',
       valueType: 'option',
-      width: 180,
+      width: 210,
       fixed: 'right',
       align: 'center',
       render: (_, row) => (
         <Space size="small">
+          <a key="diagnose" onClick={() => void handleDiagnoseClick(row)}>
+            诊断
+          </a>
           <a key="health-archive" onClick={() => navigate(`/device/${row.id}/health-archive`)}>
             档案
           </a>
@@ -429,6 +479,66 @@ const DeviceListPage = () => {
           rules={[{ max: 128, message: '描述最多128个字符' }]}
         />
       </ModalForm>
+
+      <Modal
+        title={diagnosingDevice ? `选择诊断测点 · ${diagnosingDevice.name}` : '选择诊断测点'}
+        open={diagnoseModalOpen}
+        confirmLoading={diagnosing}
+        destroyOnHidden
+        onCancel={() => {
+          setDiagnoseModalOpen(false);
+          setDiagnosingDevice(null);
+          setSelectedPointIds([]);
+        }}
+        onOk={async () => {
+          if (!diagnosingDevice) return;
+          if (!selectedPointIds.length) {
+            message.warning('请至少选择一个测点');
+            return;
+          }
+          setDiagnosing(true);
+          try {
+            await createDeviceDiagnosisTasks(diagnosingDevice.id, {
+              location_ids: selectedPointIds,
+            });
+            message.success('已生成FFT特征采集任务');
+            setDiagnoseModalOpen(false);
+            setDiagnosingDevice(null);
+            setSelectedPointIds([]);
+            actionRef.current?.reload();
+          } catch (error) {
+            message.error(toErrorMessage(error));
+          } finally {
+            setDiagnosing(false);
+          }
+        }}
+      >
+        <div style={{ marginBottom: 12 }}>
+          <Typography.Text type="secondary">
+            该设备包含多个测点，请选择需要下发三轴FFT特征采集任务的测点：
+          </Typography.Text>
+        </div>
+        <Checkbox.Group
+          style={{ width: '100%' }}
+          value={selectedPointIds}
+          onChange={(values) => setSelectedPointIds(values as string[])}
+        >
+          <Space direction="vertical" style={{ width: '100%' }}>
+            {(diagnosingDevice?.sensor_monitorings || [])
+              .filter((m) => Boolean(m.sensor?.sn) && Boolean(getPointOptionId(m)))
+              .map((monitoring) => {
+                const pointId = getPointOptionId(monitoring);
+                const locationName = monitoring.location?.name || '未知测点';
+                const sn = monitoring.sensor?.sn || '';
+                return (
+                  <Checkbox key={pointId} value={pointId}>
+                    {`${locationName}（传感器：${sn}）`}
+                  </Checkbox>
+                );
+              })}
+          </Space>
+        </Checkbox.Group>
+      </Modal>
     </PageContainer>
   );
 };

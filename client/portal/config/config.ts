@@ -208,6 +208,11 @@ export default defineConfig({
           component: '@/pages/Monitoring/Threshold',
         },
         {
+          path: '/monitoring/tasks',
+          name: '任务列表',
+          component: '@/pages/Monitoring/Tasks',
+        },
+        {
           path: '/monitoring',
           redirect: '/monitoring/sensors',
         },

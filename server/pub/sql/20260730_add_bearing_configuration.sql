@@ -10,15 +10,22 @@ BEGIN
         brand VARCHAR(64) NOT NULL,
         model VARCHAR(64) NOT NULL,
         bearing_type VARCHAR(64) NULL,
+        `rows` INT NOT NULL DEFAULT 1,
         rolling_element_count INT NOT NULL,
         rolling_element_diameter_mm DOUBLE NOT NULL,
         pitch_diameter_mm DOUBLE NOT NULL,
         contact_angle_deg DOUBLE NOT NULL DEFAULT 0,
+        bpfo DOUBLE NOT NULL DEFAULT 0,
+        bpfi DOUBLE NOT NULL DEFAULT 0,
+        bsf DOUBLE NOT NULL DEFAULT 0,
+        ftf DOUBLE NOT NULL DEFAULT 0,
         description VARCHAR(255) NULL,
         active TINYINT(1) NOT NULL DEFAULT 1,
         PRIMARY KEY (id),
         KEY ix_bearing_model_tenant_id (tenant_id),
         UNIQUE KEY uq_bearing_model_tenant_brand_model (tenant_id, brand, model),
+        CONSTRAINT chk_bearing_rows
+            CHECK (`rows` >= 1),
         CONSTRAINT chk_bearing_rolling_element_count
             CHECK (rolling_element_count >= 3),
         CONSTRAINT chk_bearing_element_diameter
@@ -26,7 +33,7 @@ BEGIN
         CONSTRAINT chk_bearing_pitch_diameter
             CHECK (pitch_diameter_mm > rolling_element_diameter_mm),
         CONSTRAINT chk_bearing_contact_angle
-            CHECK (contact_angle_deg >= 0 AND contact_angle_deg < 90),
+            CHECK (contact_angle_deg >= 0 AND contact_angle_deg <= 90),
         CONSTRAINT chk_bearing_type
             CHECK (
                 bearing_type IS NULL OR bearing_type IN (

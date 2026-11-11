@@ -41,6 +41,37 @@ def test_calculate_bearing_orders_do_not_depend_on_device_rpm():
     )
 
 
+def test_calculate_bearing_orders_respects_rows_and_manual_override():
+    orders_two_rows = calculate_bearing_orders(
+        rolling_element_count=16,
+        rolling_element_diameter_mm=10,
+        pitch_diameter_mm=50,
+        contact_angle_deg=0,
+        rows=2,
+    )
+    assert orders_two_rows == pytest.approx(
+        {"BPFO": 3.2, "BPFI": 4.8, "BSF": 2.4, "FTF": 0.4}
+    )
+
+    overridden = calculate_bearing_frequencies(
+        rpm=600,
+        rolling_element_count=16,
+        rolling_element_diameter_mm=10,
+        pitch_diameter_mm=50,
+        contact_angle_deg=0,
+        rows=2,
+        shaft_speed_ratio=1.0,
+        bpfo=3.5,
+        bpfi=5.1,
+        bsf=2.6,
+        ftf=0.42,
+    )
+    assert overridden["BPFO"] == pytest.approx(35.0)
+    assert overridden["BPFI"] == pytest.approx(51.0)
+    assert overridden["BSF"] == pytest.approx(26.0)
+    assert overridden["FTF"] == pytest.approx(4.2)
+
+
 @pytest.mark.parametrize(
     ("override", "message"),
     [
@@ -53,7 +84,7 @@ def test_calculate_bearing_orders_do_not_depend_on_device_rpm():
             {"rolling_element_diameter_mm": 50},
             "rolling_element_diameter_mm must be smaller",
         ),
-        ({"contact_angle_deg": 90}, "contact_angle_deg must be in the range"),
+        ({"contact_angle_deg": 91}, "contact_angle_deg must be in the range"),
         ({"shaft_speed_ratio": 0}, "shaft_speed_ratio must be greater than zero"),
     ],
 )

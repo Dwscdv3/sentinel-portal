@@ -29,7 +29,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -42,7 +42,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -55,7 +55,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -89,7 +89,7 @@
             1
           ]
         },
-        "register": 4
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -106,7 +106,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -199,7 +199,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -216,7 +216,7 @@
             0
           ]
         },
-        "register": 5
+        "register": 6
       },
       "enableBy": "register"
     },
@@ -1068,7 +1068,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1085,7 +1085,7 @@
             1
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1111,7 +1111,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 47
+        "register": 53
       },
       "enableBy": "register"
     },
@@ -1124,7 +1124,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 29
+        "register": 27
       },
       "enableBy": "config"
     },
@@ -1137,7 +1137,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 9
+        "register": 7
       },
       "enableBy": "config"
     },
@@ -1154,7 +1154,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1167,7 +1167,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1180,7 +1180,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1218,7 +1218,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides": {
@@ -1257,7 +1257,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            1
+            0
           ]
         },
         "register": 1
@@ -1272,7 +1272,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1285,7 +1285,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1298,7 +1298,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1311,7 +1311,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1337,7 +1337,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -1363,7 +1363,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
@@ -1388,7 +1388,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1427,7 +1427,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1452,7 +1452,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 16
+        "register": 14
       },
       "enableBy": "config"
     },
@@ -1489,7 +1489,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1502,7 +1502,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1515,7 +1515,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
@@ -1531,7 +1531,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1569,7 +1569,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
@@ -1581,7 +1581,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
@@ -1605,7 +1605,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1618,7 +1618,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1631,7 +1631,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1644,7 +1644,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 24
+        "register": 26
       },
       "enableBy": "register"
     },
@@ -1657,7 +1657,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 23
+        "register": 19
       }
     },
     "./node_modules/@umijs/preset-umi/dist/commands/help": {
@@ -1734,7 +1734,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1747,7 +1747,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1773,7 +1773,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1786,7 +1786,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1812,7 +1812,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1825,7 +1825,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1851,7 +1851,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1864,7 +1864,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1877,7 +1877,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1903,7 +1903,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 15
+        "register": 14
       },
       "enableBy": "register"
     },
@@ -1916,7 +1916,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1929,7 +1929,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1957,7 +1957,7 @@
       },
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/plugins/dist/antd": {
@@ -1970,7 +1970,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            3
+            2
           ],
           "modifyAppData": [
             0
@@ -1979,7 +1979,7 @@
             0
           ]
         },
-        "register": 7
+        "register": 6
       }
     },
     "./node_modules/@umijs/plugins/dist/dva": {
@@ -1991,7 +1991,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 6
+        "register": 4
       },
       "enableBy": "config"
     },
@@ -2004,7 +2004,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2055,7 +2055,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -2068,7 +2068,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -2081,7 +2081,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2131,7 +2131,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -2144,7 +2144,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -2234,7 +2234,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -2247,7 +2247,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     }
@@ -3557,7 +3557,7 @@
       "parentId": "11",
       "id": "14",
       "absPath": "/maintainance/task",
-      "__content": "import { useRef, useState } from 'react';\nimport {\n  ActionType,\n  ModalForm,\n  PageContainer,\n  ProColumns,\n  ProFormDigit,\n  ProFormSelect,\n  ProFormText,\n  ProFormTextArea,\n  ProTable,\n} from '@ant-design/pro-components';\nimport { Button, message } from 'antd';\n\nimport { listSensors } from '@/services/sensor';\nimport {\n  SensorTask,\n  SensorTaskPayload,\n  createSensorTask,\n  listSensorTasks,\n} from '@/services/sensorTask';\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | { data?: { detail?: string }; info?: { errorMessage?: string }; message?: string }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst statusValueEnum = {\n  0: { text: '待下发', status: 'Default' },\n  2: { text: '执行中', status: 'Processing' },\n  1: { text: '已完成', status: 'Success' },\n};\n\nconst SensorTaskPage = () => {\n  const actionRef = useRef<ActionType>();\n  const [modalOpen, setModalOpen] = useState(false);\n  const [saving, setSaving] = useState(false);\n\n  const columns: ProColumns<SensorTask>[] = [\n    {\n      title: '序号',\n      valueType: 'indexBorder',\n      width: 68,\n      hideInSearch: true,\n      fixed: 'left',\n    },\n    {\n      title: '任务名称 / 传感器',\n      dataIndex: 'keyword',\n      hideInTable: true,\n      ellipsis: true,\n      width: 80,\n    },\n    {\n      title: '任务名称',\n      dataIndex: 'name',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 100,\n    },\n    {\n      title: 'SN',\n      dataIndex: 'sn',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 100,\n    },\n\n    {\n      title: '创建时间',\n      dataIndex: 'create_time',\n      valueType: 'dateTime',\n      ellipsis: true,\n      hideInSearch: true,\n      width: 160,\n    },\n    {\n      title: '下发时间',\n      dataIndex: 'dispatched_at',\n      valueType: 'dateTime',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 160,\n      render: (_, row) => row.dispatched_at || '-',\n    },\n    {\n      title: '完成时间',\n      dataIndex: 'complete_time',\n      valueType: 'dateTime',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 160,\n      render: (_, row) => row.complete_time || '-',\n    },\n    {\n      title: '动作',\n      dataIndex: 'action',\n      width: 60,\n      hideInSearch: true,\n    },\n    {\n      title: '次数',\n      dataIndex: 'val',\n      width: 60,\n      hideInSearch: true,\n    },\n    {\n      title: '状态',\n      dataIndex: 'status',\n      valueType: 'select',\n      width: 80,\n      valueEnum: statusValueEnum,\n    },\n    {\n      title: '任务说明',\n      dataIndex: 'remark',\n      hideInSearch: true,\n      ellipsis: true,\n      render: (_, row) => row.remark || '-',\n    },\n  ];\n\n  return (\n    <PageContainer title=\"传感器任务\" subTitle=\"查看任务状态并手动创建待下发任务\">\n      <ProTable<SensorTask>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        search={{ labelWidth: 'auto' }}\n        request={async (params) => {\n          try {\n            const result = await listSensorTasks({\n              current: params.current,\n              pageSize: params.pageSize,\n              keyword: params.keyword,\n              status: params.status === undefined ? undefined : Number(params.status),\n            });\n            return { data: result.items, total: result.total, success: true };\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return { data: [], total: 0, success: false };\n          }\n        }}\n        toolBarRender={() => [\n          <Button key=\"create\" type=\"primary\" onClick={() => setModalOpen(true)}>\n            新建任务\n          </Button>,\n        ]}\n      />\n\n      <ModalForm<SensorTaskPayload>\n        title=\"新建传感器任务\"\n        open={modalOpen}\n        modalProps={{\n          destroyOnHidden: true,\n          onCancel: () => setModalOpen(false),\n        }}\n        submitter={{\n          submitButtonProps: { loading: saving },\n          searchConfig: { submitText: '创建任务' },\n        }}\n        onFinish={async (values) => {\n          setSaving(true);\n          try {\n            await createSensorTask({\n              ...values,\n              name: values.name.trim(),\n              remark: values.remark?.trim() || undefined,\n            });\n            message.success('任务创建成功');\n            setModalOpen(false);\n            actionRef.current?.reload();\n            return true;\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return false;\n          } finally {\n            setSaving(false);\n          }\n        }}\n      >\n        <ProFormSelect\n          name=\"sensor_id\"\n          label=\"传感器\"\n          showSearch\n          debounceTime={300}\n          placeholder=\"输入 SN 搜索并选择传感器\"\n          request={async ({ keyWords }) => {\n            const result = await listSensors(1, 100, keyWords);\n            return result.items.map((sensor) => ({\n              label: sensor.description ? `${sensor.sn} - ${sensor.description}` : sensor.sn,\n              value: sensor.id,\n            }));\n          }}\n          rules={[{ required: true, message: '请选择传感器' }]}\n        />\n        <ProFormText\n          name=\"name\"\n          label=\"任务名称\"\n          rules={[\n            { required: true, whitespace: true, message: '请输入任务名称' },\n            { max: 255, message: '任务名称最多 255 个字符' },\n          ]}\n        />\n        <ProFormDigit\n          name=\"action\"\n          label=\"动作编码\"\n          fieldProps={{ precision: 0, min: 0, max: 98 }}\n          extra=\"0=固件升级，1=配置更新，3=状态上报；11..98 为采集任务编码\"\n          rules={[\n            { required: true, message: '请输入动作编码' },\n            {\n              validator: async (_, value) => {\n                const valid = value === 0 || value === 1 || value === 3\n                  || (value >= 11 && value <= 98);\n                if (!valid) {\n                  throw new Error('动作编码必须为 0、1、3 或 11..98');\n                }\n              },\n            },\n          ]}\n        />\n        <ProFormDigit\n          name=\"val\"\n          label=\"执行次数\"\n          initialValue={1}\n          fieldProps={{ precision: 0, min: 0, max: 32767 }}\n          extra=\"系统任务可填 0；采集任务必须至少执行 1 次\"\n          rules={[{ required: true, message: '请输入执行次数' }]}\n        />\n        <ProFormTextArea name=\"remark\" label=\"任务说明\" />\n      </ModalForm>\n    </PageContainer>\n  );\n};\n\nexport default SensorTaskPage;\n",
+      "__content": "import { useRef, useState } from 'react';\nimport {\n  ActionType,\n  ModalForm,\n  PageContainer,\n  ProColumns,\n  ProFormDigit,\n  ProFormSelect,\n  ProFormText,\n  ProFormTextArea,\n  ProTable,\n} from '@ant-design/pro-components';\nimport { Button, message } from 'antd';\n\nimport { listSensors } from '@/services/sensor';\nimport {\n  SensorTask,\n  SensorTaskPayload,\n  createSensorTask,\n  listSensorTasks,\n} from '@/services/sensorTask';\n\nconst toErrorMessage = (error: unknown): string => {\n  const e = error as\n    | { data?: { detail?: string }; info?: { errorMessage?: string }; message?: string }\n    | undefined;\n  return e?.data?.detail || e?.info?.errorMessage || e?.message || '请求失败，请稍后重试';\n};\n\nconst statusValueEnum = {\n  0: { text: '待下发', status: 'Default' },\n  2: { text: '执行中', status: 'Processing' },\n  1: { text: '已完成', status: 'Success' },\n  3: { text: '执行失败', status: 'Error' },\n};\n\nconst taskTypeValueEnum = {\n  firmware_upgrade: { text: '固件升级' },\n  config_update: { text: '配置更新' },\n  status_report: { text: '状态上报' },\n  update_binding: { text: '绑定更新' },\n  dense_collection: { text: '密集采集' },\n  resampling: { text: '振动复采' },\n  fft_collection: { text: 'FFT 诊断采集' },\n};\n\nconst formatActionTaskType = (action: number): string => {\n  if (action === 0) return '固件升级';\n  if (action === 1) return '配置更新';\n  if (action === 2) return '状态上报';\n  if (action === 3) return '绑定更新';\n  if (action === 53) return '振动复采';\n  if (action === 99) return 'FFT 诊断采集';\n  if (action >= 11 && action <= 98) return '密集采集';\n  return `未知(${action})`;\n};\n\nconst SensorTaskPage = () => {\n  const actionRef = useRef<ActionType>();\n  const [modalOpen, setModalOpen] = useState(false);\n  const [saving, setSaving] = useState(false);\n\n  const columns: ProColumns<SensorTask>[] = [\n    {\n      title: '序号',\n      valueType: 'indexBorder',\n      width: 68,\n      hideInSearch: true,\n      fixed: 'left',\n    },\n    {\n      title: '任务名称 / 传感器',\n      dataIndex: 'keyword',\n      hideInTable: true,\n      ellipsis: true,\n      width: 80,\n    },\n    {\n      title: '任务名称',\n      dataIndex: 'name',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 100,\n    },\n    {\n      title: '任务类型',\n      dataIndex: 'task_type',\n      valueType: 'select',\n      width: 110,\n      valueEnum: taskTypeValueEnum,\n      render: (_, row) => formatActionTaskType(row.action),\n    },\n    {\n      title: 'SN',\n      dataIndex: 'sn',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 100,\n    },\n\n    {\n      title: '创建时间',\n      dataIndex: 'create_time',\n      valueType: 'dateTime',\n      ellipsis: true,\n      hideInSearch: true,\n      width: 160,\n    },\n    {\n      title: '下发时间',\n      dataIndex: 'dispatched_at',\n      valueType: 'dateTime',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 160,\n      render: (_, row) => row.dispatched_at || '-',\n    },\n    {\n      title: '完成时间',\n      dataIndex: 'complete_time',\n      valueType: 'dateTime',\n      hideInSearch: true,\n      ellipsis: true,\n      width: 160,\n      render: (_, row) => row.complete_time || '-',\n    },\n    {\n      title: '动作',\n      dataIndex: 'action',\n      width: 60,\n      hideInSearch: true,\n    },\n    {\n      title: '次数',\n      dataIndex: 'val',\n      width: 60,\n      hideInSearch: true,\n    },\n    {\n      title: '状态',\n      dataIndex: 'status',\n      valueType: 'select',\n      width: 80,\n      valueEnum: statusValueEnum,\n    },\n    {\n      title: '任务说明',\n      dataIndex: 'remark',\n      hideInSearch: true,\n      ellipsis: true,\n      render: (_, row) => row.remark || '-',\n    },\n  ];\n\n  return (\n    <PageContainer title=\"传感器任务\" subTitle=\"查看任务状态并手动创建待下发任务\">\n      <ProTable<SensorTask>\n        rowKey=\"id\"\n        actionRef={actionRef}\n        columns={columns}\n        search={{ labelWidth: 'auto' }}\n        request={async (params) => {\n          try {\n            const result = await listSensorTasks({\n              current: params.current,\n              pageSize: params.pageSize,\n              keyword: params.keyword,\n              status: params.status === undefined ? undefined : Number(params.status),\n              task_type: params.task_type || undefined,\n            });\n            return { data: result.items, total: result.total, success: true };\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return { data: [], total: 0, success: false };\n          }\n        }}\n        toolBarRender={() => [\n          <Button key=\"create\" type=\"primary\" onClick={() => setModalOpen(true)}>\n            新建任务\n          </Button>,\n        ]}\n      />\n\n      <ModalForm<SensorTaskPayload>\n        title=\"新建传感器任务\"\n        open={modalOpen}\n        modalProps={{\n          destroyOnHidden: true,\n          onCancel: () => setModalOpen(false),\n        }}\n        submitter={{\n          submitButtonProps: { loading: saving },\n          searchConfig: { submitText: '创建任务' },\n        }}\n        onFinish={async (values) => {\n          setSaving(true);\n          try {\n            await createSensorTask({\n              ...values,\n              name: values.name.trim(),\n              remark: values.remark?.trim() || undefined,\n            });\n            message.success('任务创建成功');\n            setModalOpen(false);\n            actionRef.current?.reload();\n            return true;\n          } catch (error) {\n            message.error(toErrorMessage(error));\n            return false;\n          } finally {\n            setSaving(false);\n          }\n        }}\n      >\n        <ProFormSelect\n          name=\"sensor_id\"\n          label=\"传感器\"\n          showSearch\n          debounceTime={300}\n          placeholder=\"输入 SN 搜索并选择传感器\"\n          request={async ({ keyWords }) => {\n            const result = await listSensors(1, 100, keyWords);\n            return result.items.map((sensor) => ({\n              label: sensor.description ? `${sensor.sn} - ${sensor.description}` : sensor.sn,\n              value: sensor.id,\n            }));\n          }}\n          rules={[{ required: true, message: '请选择传感器' }]}\n        />\n        <ProFormText\n          name=\"name\"\n          label=\"任务名称\"\n          rules={[\n            { required: true, whitespace: true, message: '请输入任务名称' },\n            { max: 255, message: '任务名称最多 255 个字符' },\n          ]}\n        />\n        <ProFormDigit\n          name=\"action\"\n          label=\"动作编码\"\n          fieldProps={{ precision: 0, min: 0, max: 98 }}\n          extra=\"0=固件升级，1=配置更新，3=状态上报；11..98 为采集任务编码\"\n          rules={[\n            { required: true, message: '请输入动作编码' },\n            {\n              validator: async (_, value) => {\n                const valid = value === 0 || value === 1 || value === 3\n                  || (value >= 11 && value <= 98);\n                if (!valid) {\n                  throw new Error('动作编码必须为 0、1、3 或 11..98');\n                }\n              },\n            },\n          ]}\n        />\n        <ProFormDigit\n          name=\"val\"\n          label=\"执行次数\"\n          initialValue={1}\n          fieldProps={{ precision: 0, min: 0, max: 32767 }}\n          extra=\"系统任务可填 0；采集任务必须至少执行 1 次\"\n          rules={[{ required: true, message: '请输入执行次数' }]}\n        />\n        <ProFormTextArea name=\"remark\" label=\"任务说明\" />\n      </ModalForm>\n    </PageContainer>\n  );\n};\n\nexport default SensorTaskPage;\n",
       "__isJSFile": true,
       "__absFile": "/Users/tju/Langhu/Codes/Platform/client/admin/src/pages/Sensor/Task/index.tsx"
     },

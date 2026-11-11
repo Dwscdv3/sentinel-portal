@@ -3,7 +3,7 @@ Device API contracts
 """
 
 from datetime import date, datetime
-from typing import List, Literal, Optional
+from typing import Any, List, Literal, Optional
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -373,17 +373,27 @@ class BearingModelCreate(BaseModel):
     brand: str = Field(min_length=1, max_length=64)
     model: str = Field(min_length=1, max_length=64)
     bearing_type: Optional[BearingType] = None
+    rows: int = Field(default=1, ge=1, le=100)
     rolling_element_count: int = Field(ge=3, le=1000)
     rolling_element_diameter_mm: float = Field(gt=0, allow_inf_nan=False)
     pitch_diameter_mm: float = Field(gt=0, allow_inf_nan=False)
     contact_angle_deg: float = Field(
         default=0.0,
         ge=0,
-        lt=255,
+        le=90,
         allow_inf_nan=False,
     )
+    bpfo: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    bpfi: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    bsf: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    ftf: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
     description: Optional[str] = Field(default=None, max_length=255)
     active: bool = True
+
+    @field_validator("rows", mode="before")
+    @classmethod
+    def default_rows_if_none(cls, value: Any) -> Any:
+        return 1 if value is None else value
 
     @field_validator("brand", "model", "description")
     @classmethod
@@ -395,12 +405,35 @@ class BearingModelCreate(BaseModel):
 
     @model_validator(mode="after")
     def validate_geometry(self):
+        from pub.services.diagnosis.bearing_frequency import calculate_bearing_orders
+
         if not self.brand or not self.model:
             raise ValueError("brand and model cannot be blank")
         if self.rolling_element_diameter_mm >= self.pitch_diameter_mm:
             raise ValueError(
                 "rolling_element_diameter_mm must be less than pitch_diameter_mm"
             )
+        if (
+            self.bpfo is None
+            or self.bpfi is None
+            or self.bsf is None
+            or self.ftf is None
+        ):
+            orders = calculate_bearing_orders(
+                rolling_element_count=self.rolling_element_count,
+                rolling_element_diameter_mm=self.rolling_element_diameter_mm,
+                pitch_diameter_mm=self.pitch_diameter_mm,
+                contact_angle_deg=self.contact_angle_deg,
+                rows=self.rows,
+            )
+            if self.bpfo is None:
+                self.bpfo = round(orders["BPFO"], 4)
+            if self.bpfi is None:
+                self.bpfi = round(orders["BPFI"], 4)
+            if self.bsf is None:
+                self.bsf = round(orders["BSF"], 4)
+            if self.ftf is None:
+                self.ftf = round(orders["FTF"], 4)
         return self
 
 
@@ -408,6 +441,7 @@ class BearingModelUpdate(BaseModel):
     brand: Optional[str] = Field(default=None, min_length=1, max_length=64)
     model: Optional[str] = Field(default=None, min_length=1, max_length=64)
     bearing_type: Optional[BearingType] = None
+    rows: Optional[int] = Field(default=None, ge=1, le=100)
     rolling_element_count: Optional[int] = Field(default=None, ge=3, le=1000)
     rolling_element_diameter_mm: Optional[float] = Field(
         default=None,
@@ -422,9 +456,13 @@ class BearingModelUpdate(BaseModel):
     contact_angle_deg: Optional[float] = Field(
         default=None,
         ge=0,
-        lt=90,
+        le=90,
         allow_inf_nan=False,
     )
+    bpfo: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    bpfi: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    bsf: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    ftf: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
     description: Optional[str] = Field(default=None, max_length=255)
     active: Optional[bool] = None
 
@@ -708,3 +746,18 @@ class SensorMonitoringDeviceInstOption(BaseModel):
 class PagedDeviceInstResponse(BaseModel):
     items: List[SensorMonitoringDeviceInstOption]
     total: int
+
+
+class DeviceDiagnosisTaskCreate(BaseModel):
+    location_id: Optional[UUID] = None
+    location_ids: Optional[List[UUID]] = None
+
+    def resolved_location_ids(self) -> List[UUID]:
+        ids: List[UUID] = []
+        if self.location_id is not None:
+            ids.append(self.location_id)
+        if self.location_ids:
+            for item in self.location_ids:
+                if item not in ids:
+                    ids.append(item)
+        return ids

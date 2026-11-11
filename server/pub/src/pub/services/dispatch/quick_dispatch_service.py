@@ -54,6 +54,7 @@ async def dispatch_quick_diagnosis_tasks(
     report_id: str,
     sn: str,
     payload: dict[str, Any],
+    include_legacy_config_tasks: bool = True,
 ) -> list[dict]:
     """Create quick-diagnosis tasks and return pending tasks for the upload response."""
     task_id = _payload_task_id(payload)
@@ -91,7 +92,9 @@ async def dispatch_quick_diagnosis_tasks(
             report_id,
             task_id,
         )
-        return await dispatch_pending_sensor_tasks(session, sn)
+        return await dispatch_pending_sensor_tasks(
+            session, sn, include_legacy_config_tasks=include_legacy_config_tasks
+        )
 
     last_regular = get_last_regular_snapshot(sn)
     plan = build_quick_dispatch_plan(
@@ -123,7 +126,9 @@ async def dispatch_quick_diagnosis_tasks(
             plan.skipped_reason,
         )
 
-    return await dispatch_pending_sensor_tasks(session, sn)
+    return await dispatch_pending_sensor_tasks(
+        session, sn, include_legacy_config_tasks=include_legacy_config_tasks
+    )
 
 
 def build_quick_dispatch_plan(

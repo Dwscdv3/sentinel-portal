@@ -4,9 +4,11 @@ from unittest.mock import ANY, AsyncMock, Mock
 from uuid import uuid4
 
 import pytest
-from fastapi import HTTPException
+from fastapi import FastAPI, HTTPException
+from fastapi.testclient import TestClient
 
 from app.routers import sensors
+from pub.contract.sensors import SensorMonitoringConfig
 
 
 @pytest.mark.asyncio
@@ -69,10 +71,10 @@ async def test_sensor_binding_query_matches_bearing_by_spec_and_location():
         brand="SKF",
         model="6205",
         bearing_type="DEEP_GROOVE_BALL",
-        rolling_element_count=8,
-        rolling_element_diameter_mm=10,
-        pitch_diameter_mm=50,
-        contact_angle_deg=0,
+        bpfo=3.2,
+        bpfi=4.8,
+        bsf=2.4,
+        ftf=0.4,
     )
     session = Mock()
     session.execute = AsyncMock(return_value=query_result)
@@ -81,9 +83,12 @@ async def test_sensor_binding_query_matches_bearing_by_spec_and_location():
 
     statement = str(session.execute.await_args.args[0])
     assert "device_spec_bearing.location_id = sensor_monitoring.location_id" in statement
+    assert "rolling_element_count" not in statement
     assert binding["location_id"] == location_id
     assert binding["bearing"]["shaft_rpm"] == 300
-    assert binding["bearing"]["fault_orders"]["bpfo"] == pytest.approx(3.2)
+    assert binding["bearing"]["fault_orders"] == pytest.approx(
+        {"bpfo": 3.2, "bpfi": 4.8, "bsf": 2.4, "ftf": 0.4}
+    )
 
 
 @pytest.mark.asyncio
@@ -126,6 +131,79 @@ def mock_sensor_metadata_cache(monkeypatch):
         "get_sensor_metadata_for_cache",
         AsyncMock(return_value=None),
     )
+
+
+def test_device_can_fetch_configuration_and_receive_changed_revision_on_report(monkeypatch):
+    snapshot = SensorMonitoringConfig(
+        status="ready",
+        monitoring_id=uuid4(),
+        device_id=uuid4(),
+        location_id=uuid4(),
+        rules={"patrol": 60, "diagnosis": 1440, "report": 1},
+    )
+    resolve_config = AsyncMock(return_value=snapshot)
+    dispatch = AsyncMock(return_value=[{"id": "task", "action": 2, "val": 0}])
+    monkeypatch.setattr(
+        sensors.SensorConfigService, "get_monitoring_config_by_sn", resolve_config
+    )
+    monkeypatch.setattr(sensors, "dispatch_quick_diagnosis_tasks", dispatch)
+    monkeypatch.setattr(sensors, "_process_sensor_data_background_async", AsyncMock())
+    app = FastAPI()
+    app.include_router(sensors.router, prefix="/api/v1")
+    app.dependency_overrides[sensors.get_session] = lambda: Mock()
+
+    with TestClient(app) as client:
+        get_config = client.get("/api/v1/sensors/monitoring-config/by-sn/SN-001")
+        assert get_config.status_code == 200
+        config = get_config.json()["data"]
+        assert config == snapshot.model_dump(mode="json")
+
+        report_url = "/api/v1/sensors/data"
+        for revision in (None, "a" * 64):
+            response = client.post(
+                report_url,
+                json={"sn": "SN-001", "monitoring_config_revision": revision},
+            )
+            assert response.status_code == 200
+            assert response.json()["monitoring_config"] == config
+            assert response.json()["data"] == dispatch.return_value
+            assert dispatch.await_args.kwargs["include_legacy_config_tasks"] is False
+
+        response = client.post(
+            report_url,
+            json={"sn": "SN-001", "monitoring_config_revision": config["revision"]},
+        )
+        assert response.status_code == 200
+        assert "monitoring_config" not in response.json()
+        assert dispatch.await_args.kwargs["include_legacy_config_tasks"] is False
+
+        resolve_config.reset_mock()
+        legacy = client.post(report_url, json={"sn": "SN-001"})
+        assert legacy.status_code == 200
+        assert legacy.json() == {"code": 0, "message": "ok", "data": dispatch.return_value}
+        resolve_config.assert_not_awaited()
+        assert dispatch.await_args.kwargs["include_legacy_config_tasks"] is True
+
+        invalid = client.post(
+            report_url,
+            json={"sn": "SN-001", "monitoring_config_revision": "invalid"},
+        )
+        assert invalid.status_code == 400
+        resolve_config.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_monitoring_config_returns_404_for_unknown_sensor(monkeypatch):
+    monkeypatch.setattr(
+        sensors.SensorConfigService,
+        "get_monitoring_config_by_sn",
+        AsyncMock(return_value=None),
+    )
+
+    with pytest.raises(HTTPException) as exc_info:
+        await sensors.get_sensor_monitoring_config("SN-UNKNOWN", session=Mock())
+
+    assert exc_info.value.status_code == 404
 
 
 @pytest.mark.asyncio

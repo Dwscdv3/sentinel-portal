@@ -16,6 +16,7 @@ from pub.models.customer import Location
 from pub.models.device import BearingModel, DeviceInst, DeviceSpecBearing
 from pub.models.sensor import Sensor, SensorMonitoring
 from pub.services.device.device_spec_service import DeviceSpecService
+from pub.services.diagnosis.bearing_frequency import calculate_bearing_orders
 from pub.utils.redis_keys import (
     REDIS_KEY_DIA_DEVICE_CONTEXT,
     REDIS_KEY_DIA_DIAGNOSIS_CONTEXT,
@@ -116,8 +117,8 @@ class BearingService:
         tenant_id: UUID,
         data: dict[str, Any],
     ) -> BearingModel:
-        BearingService._validate_geometry(data)
-        obj = BearingModel(tenant_id=tenant_id, **data)
+        prepared_data = BearingService._prepare_model_data(data)
+        obj = BearingModel(tenant_id=tenant_id, **prepared_data)
         session.add(obj)
         try:
             await session.commit()
@@ -136,15 +137,32 @@ class BearingService:
         data: dict[str, Any],
     ) -> BearingModel:
         affected_specs = await BearingService._spec_ids_for_bearing(session, obj.id)
+        geometry_keys = {
+            "rows",
+            "rolling_element_count",
+            "rolling_element_diameter_mm",
+            "pitch_diameter_mm",
+            "contact_angle_deg",
+        }
+        geometry_changed = any(key in data for key in geometry_keys)
         complete_data = {
+            "rows": getattr(obj, "rows", 1) or 1,
             "rolling_element_count": obj.rolling_element_count,
             "rolling_element_diameter_mm": obj.rolling_element_diameter_mm,
             "pitch_diameter_mm": obj.pitch_diameter_mm,
             "contact_angle_deg": obj.contact_angle_deg,
+            "bpfo": None if geometry_changed else getattr(obj, "bpfo", None),
+            "bpfi": None if geometry_changed else getattr(obj, "bpfi", None),
+            "bsf": None if geometry_changed else getattr(obj, "bsf", None),
+            "ftf": None if geometry_changed else getattr(obj, "ftf", None),
             **data,
         }
-        BearingService._validate_geometry(complete_data)
-        for key, value in data.items():
+        prepared = BearingService._prepare_model_data(complete_data)
+        update_fields = dict(data)
+        for key in ("rows", "bpfo", "bpfi", "bsf", "ftf"):
+            if key in data or geometry_changed or getattr(obj, key, None) is None:
+                update_fields[key] = prepared[key]
+        for key, value in update_fields.items():
             setattr(obj, key, value)
         try:
             await session.commit()
@@ -281,7 +299,8 @@ class BearingService:
         return list(set(result.scalars().all()))
 
     @staticmethod
-    def _validate_geometry(data: dict[str, Any]) -> None:
+    def _validate_geometry(data: dict[str, Any]) -> dict[str, float]:
+        rows = int(data.get("rows") or 1)
         count = int(data["rolling_element_count"])
         element_diameter = float(data["rolling_element_diameter_mm"])
         pitch_diameter = float(data["pitch_diameter_mm"])
@@ -291,14 +310,49 @@ class BearingService:
             for value in (element_diameter, pitch_diameter, angle)
         ):
             raise ValueError("bearing geometry values must be finite")
+        if not 1 <= rows <= 100:
+            raise ValueError("rows must be between 1 and 100")
         if not 3 <= count <= 1000:
             raise ValueError("rolling_element_count must be between 3 and 1000")
         if element_diameter <= 0 or pitch_diameter <= element_diameter:
             raise ValueError(
                 "rolling_element_diameter_mm must be positive and less than pitch_diameter_mm"
             )
-        if not 0 <= angle < 90:
-            raise ValueError("contact_angle_deg must be in the range [0, 90)")
+        if not 0 <= angle <= 90:
+            raise ValueError("contact_angle_deg must be in the range [0, 90]")
+        orders = calculate_bearing_orders(
+            rolling_element_count=count,
+            rolling_element_diameter_mm=element_diameter,
+            pitch_diameter_mm=pitch_diameter,
+            contact_angle_deg=angle,
+            rows=rows,
+        )
+        for code in ("bpfo", "bpfi", "bsf", "ftf"):
+            raw_val = data.get(code)
+            if raw_val is not None:
+                val = float(raw_val)
+                if not math.isfinite(val) or val <= 0:
+                    raise ValueError(f"{code} must be a positive finite number")
+        return orders
+
+    @staticmethod
+    def _prepare_model_data(data: dict[str, Any]) -> dict[str, Any]:
+        orders = BearingService._validate_geometry(data)
+        prepared = dict(data)
+        prepared["rows"] = int(prepared.get("rows") or 1)
+        for code, order_key in (
+            ("bpfo", "BPFO"),
+            ("bpfi", "BPFI"),
+            ("bsf", "BSF"),
+            ("ftf", "FTF"),
+        ):
+            raw_val = prepared.get(code)
+            prepared[code] = (
+                float(raw_val)
+                if raw_val is not None
+                else round(orders[order_key], 4)
+            )
+        return prepared
 
     @staticmethod
     def _validate_binding(binding: dict[str, Any]) -> None:

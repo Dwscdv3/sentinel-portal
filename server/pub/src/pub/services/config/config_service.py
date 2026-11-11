@@ -11,8 +11,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
 
-# 每个模型类中，值变更会影响 /sensors/config/{sn} 返回值的字段集合
+# 每个模型类中，值变更会影响诊断上下文或传感器配置的字段集合
 CONFIG_SENSITIVE_FIELDS: Dict[Type, Set[str]] = {}
+# 每个模型类中，值变更会直接影响 /sensors/config/{task_id} 返回值的字段集合
+SENSOR_CONFIG_SENSITIVE_FIELDS: Dict[Type, Set[str]] = {}
 
 
 def init_sensitive_fields():
@@ -45,10 +47,23 @@ def init_sensitive_fields():
         },
         IsoStandard:         {"version", "category", "foundation"},
         HealthCheckFreq:     {"patrol", "diagnosis", "report"},
-        Tenant:              {"mqtt_server", "api_server"},
+        Tenant:              {"api_server"},
         Area:                {"ssid", "passwd"},
         ProcessDevice:       {"area_id"},
         ProcessDeviceItem:   {"process_device_id"},
+    })
+
+    SENSOR_CONFIG_SENSITIVE_FIELDS.update({
+        SensorMonitoring:        {"device_inst_id", "sensor_id", "status"},
+        DeviceInst:              {"device_spec_id"},
+        DeviceSpec:              {"rpm", "speed_mode", "poles", "frequency_hz", "device_category_id", "operation_mode", "reference_id"},
+        DeviceOperationSchedule: {"status"},
+        DeviceCategory:          {"health_check_freq_id"},
+        HealthCheckFreq:         {"patrol", "diagnosis", "report"},
+        Tenant:                  {"api_server"},
+        Area:                    {"ssid", "passwd"},
+        ProcessDevice:           {"area_id"},
+        ProcessDeviceItem:       {"process_device_id"},
     })
 
 
@@ -321,6 +336,7 @@ async def bg_handle_config_change(
 
     init_sensitive_fields()
     sensitive = CONFIG_SENSITIVE_FIELDS.get(model_class, set())
+    sensor_sensitive = SENSOR_CONFIG_SENSITIVE_FIELDS.get(model_class, set())
 
     logger.info(f"[ConfigChange] 开始检测 {model_class.__name__}(id={obj_id}) 配置变更")
 
@@ -333,6 +349,7 @@ async def bg_handle_config_change(
 
     # Compare old vs new values
     changed = False
+    sensor_config_changed = False
     for field in sensitive:
         if field in new_values:
             old_val = old_values.get(field)
@@ -343,6 +360,8 @@ async def bg_handle_config_change(
                     f"{field}: {old_val!r} -> {new_val!r}"
                 )
                 changed = True
+                if field in sensor_sensitive:
+                    sensor_config_changed = True
 
     if not changed:
         logger.info(f"[ConfigChange] {model_class.__name__}(id={obj_id}) 核心字段无变更，跳过")
@@ -373,8 +392,9 @@ async def bg_handle_config_change(
 
                 await DiagnosisContextService.invalidate_by_sns(affected_sns)
 
-                # 5. Create tasks (DB only, no MQTT publish)
-                await create_config_tasks(session, affected_sns)
+                # 5. Create tasks (DB only, no MQTT publish) when sensor config fields changed
+                if sensor_config_changed:
+                    await create_config_tasks(session, affected_sns)
             else:
                 logger.info(
                     f"[ConfigChange] {model_class.__name__}(id={obj_id}) 核心字段变更, "

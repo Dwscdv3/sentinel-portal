@@ -3,9 +3,10 @@ Sensor API contracts
 """
 
 from datetime import datetime
-from typing import List, Optional
+from hashlib import sha256
+from typing import List, Literal, Optional
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
 
 
 # ==========================================
@@ -144,12 +145,14 @@ class SensorTaskCreate(BaseModel):
     @field_validator("action")
     @classmethod
     def validate_action(cls, value: int) -> int:
-        if value in (0, 1, 2, 3) or 11 <= value <= 98:
+        if value in (0, 1, 2, 3) or 11 <= value <= 99:
             return value
-        raise ValueError("action must be 0, 1, 2, 3, or 11..98")
+        raise ValueError("action must be 0, 1, 2, 3, or 11..99")
 
     @model_validator(mode="after")
     def validate_collection_repeat_count(self):
+        if self.action == 99 and self.val != 0:
+            raise ValueError("FFT action 99 must use val=0")
         if 11 <= self.action <= 98 and self.val < 1:
             raise ValueError("collection task val must be at least 1")
         return self
@@ -297,3 +300,26 @@ class SensorBindingResponse(BaseModel):
     location_id: Optional[UUID] = None
     rpm: Optional[int] = None
     bearing: Optional[SensorBindingBearing] = None
+
+
+class SensorMonitoringRules(BaseModel):
+    patrol: int = Field(
+        ge=0, le=1440, description="Patrol period in minutes. Zero disables patrol."
+    )
+    diagnosis: int = Field(
+        ge=0, le=32767, description="Configured diagnosis period in minutes."
+    )
+    report: int = Field(ge=1, description="Configured report batch size.")
+
+
+class SensorMonitoringConfig(SensorBindingResponse):
+    schema_version: Literal[1] = 1
+    status: Literal["unbound", "pending", "ready"]
+    monitoring_id: Optional[UUID] = None
+    rules: Optional[SensorMonitoringRules] = None
+
+    @computed_field
+    @property
+    def revision(self) -> str:
+        body = self.model_dump_json(exclude={"revision"})
+        return sha256(body.encode("utf-8")).hexdigest()

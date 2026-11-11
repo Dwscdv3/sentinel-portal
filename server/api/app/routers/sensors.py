@@ -6,6 +6,7 @@ import logging
 import json
 import io
 import math
+import re
 from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Query, Path, BackgroundTasks, Body, Request
 from sqlalchemy import select, func
@@ -14,6 +15,7 @@ from typing import Annotated, cast, List, Literal, Optional
 from uuid import UUID, uuid4
 import asyncio
 from app.config import settings
+from pub.contract.common import ApiResponse
 
 logger = logging.getLogger(__name__)
 
@@ -24,9 +26,11 @@ from pub.services import DiagnosisContextService
 from pub.services import SensorTypeService, SensorDbService, SensorBatchService, SensorConfigService
 from pub.services import dispatch_quick_diagnosis_tasks
 from pub.services import (
+    FFT_COLLECTION_ACTION,
     SensorCommunicationService,
     SYSTEM_ACTION_CONFIG_UPDATE,
     complete_device_system_task,
+    complete_sensor_task_by_id,
     create_manual_sensor_task,
     dispatch_pending_sensor_tasks,
     list_sensor_tasks,
@@ -64,10 +68,15 @@ from pub.contract.sensors import (
     SensorStatusCreate,
     SensorStatusResponse,
     SensorBindingResponse,
+    SensorMonitoringConfig,
 )
 
 router = APIRouter(prefix="/sensors", tags=["sensors"])
 device_router = APIRouter(prefix="/sensors", tags=["sensors"])
+
+
+class SensorReportWithMonitoringConfig(ApiResponse):
+    monitoring_config: SensorMonitoringConfig
 
 
 # ==========================================
@@ -273,16 +282,30 @@ async def list_sensor_tasks_for_admin(
     current: int = Query(1, ge=1),
     pageSize: int = Query(10, ge=1, le=100),
     keyword: Optional[str] = Query(None),
-    status: Optional[Literal[0, 1, 2]] = Query(None),
+    status: Optional[Literal[0, 1, 2, 3]] = Query(None),
+    task_type: Optional[
+        Literal[
+            "firmware_upgrade",
+            "config_update",
+            "status_report",
+            "update_binding",
+            "dense_collection",
+            "resampling",
+            "fft_collection",
+        ]
+    ] = Query(None),
     session: AsyncSession = Depends(get_session),
     _current_account: Account = Depends(get_current_account),
 ):
+    tenant_id = None if _current_account.admin else cast(UUID, _current_account.tenant_id)
     items, total = await list_sensor_tasks(
         session=session,
         current=current,
         page_size=pageSize,
         keyword=keyword,
         status=status,
+        task_type=task_type,
+        tenant_id=tenant_id,
     )
     return success(PagedSensorTaskResponse(items=items, total=total))
 
@@ -358,6 +381,18 @@ async def get_sensor_config_by_sn(
         raise HTTPException(status_code=404, detail="Sensor config not found")
 
     return config
+
+
+@router.get("/monitoring-config/by-sn/{sn}")
+async def get_sensor_monitoring_config(
+    sn: str,
+    session: AsyncSession = Depends(get_session),
+):
+    """Read the current monitoring configuration by SN, including unbound state."""
+    config = await SensorConfigService.get_monitoring_config_by_sn(session, sn)
+    if config is None:
+        raise HTTPException(status_code=404, detail="Sensor not found")
+    return success(config)
 
 
 @router.post("/status")
@@ -508,6 +543,17 @@ async def receive_sensor_data(
     if not sn:
         raise HTTPException(status_code=400, detail="Missing 'sn' in payload")
 
+    sync_monitoring_config = "monitoring_config_revision" in payload
+    config_revision = payload.get("monitoring_config_revision")
+    if config_revision is not None and (
+        not isinstance(config_revision, str)
+        or re.fullmatch(r"[0-9a-f]{64}", config_revision) is None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="'monitoring_config_revision' must be null or a SHA-256 revision",
+        )
+
     if payload.get("bearing_features") is not None:
         try:
             BearingFeatures.model_validate(payload["bearing_features"])
@@ -526,6 +572,16 @@ async def receive_sensor_data(
         raise HTTPException(status_code=400, detail="'delay' must be a non-negative number")
 
     try:
+        monitoring_config = None
+        if sync_monitoring_config:
+            current_config = await SensorConfigService.get_monitoring_config_by_sn(
+                session, str(sn)
+            )
+            if current_config is None:
+                raise HTTPException(status_code=404, detail="Sensor not found")
+            if current_config.revision != config_revision:
+                monitoring_config = current_config
+
         dt_utc = datetime.now(timezone.utc)
         if delay > 0:
             # Firmware reports delay as elapsed seconds based on its RTC,
@@ -594,6 +650,7 @@ async def receive_sensor_data(
                 report_id=report_id,
                 sn=str(sn),
                 payload=stored_payload,
+                include_legacy_config_tasks=not sync_monitoring_config,
             )
         except Exception as quick_err:
             logger.error(
@@ -611,9 +668,56 @@ async def receive_sensor_data(
         # Add to background tasks to execute immediately after returning response
         background_tasks.add_task(_process_sensor_data_background_async, object_name, stored_payload, report_id, total)
 
-        return success(tasks)
+        response = success(tasks)
+        if monitoring_config is not None:
+            return SensorReportWithMonitoringConfig(
+                code=response.code,
+                message=response.message,
+                data=response.data,
+                monitoring_config=monitoring_config,
+            )
+        return response
     except HTTPException:
         raise
     except Exception as e:
         logger.error(f"Error processing sensor data: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Internal server error processing data")
+
+
+@router.post("/tasks/{task_id}/fft")
+async def upload_sensor_fft_data(
+    task_id: UUID,
+    request: Request,
+    session: AsyncSession = Depends(get_session),
+):
+    task = await session.get(SensorTask, task_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail="FFT task not found")
+    if task.action != FFT_COLLECTION_ACTION:
+        raise HTTPException(status_code=409, detail="Task is not FFT action 99")
+
+    body = await request.body()
+    if not body:
+        raise HTTPException(status_code=400, detail="Empty payload")
+
+    client = minio_manager.get_client()
+    try:
+        await asyncio.to_thread(
+            client.put_object,
+            bucket_name=minio_manager.bucket_name,
+            object_name=str(task_id),
+            data=io.BytesIO(body),
+            length=len(body),
+            content_type="application/octet-stream",
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to upload to MinIO: {str(e)}")
+
+    completed_task = await complete_sensor_task_by_id(session, task_id, commit=True)
+    return success(
+        {
+            "message": "FFT data uploaded successfully",
+            "task_id": str(task_id),
+            "status": completed_task.status if completed_task else 1,
+        }
+    )

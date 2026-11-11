@@ -19,7 +19,13 @@ from pub.models.device import (
     ProcessDevice,
     ProcessDeviceItem,
 )
-from pub.models.sensor import SensorMonitoring
+from pub.models.sensor import SensorMonitoring, SensorTask
+from pub.services.sensor.sensor_task_service import (
+    FFT_COLLECTION_ACTION,
+    SENSOR_TASK_STATUS_DONE,
+    TASK_PURPOSE_FFT_DIAGNOSIS,
+    create_fft_collection_task,
+)
 from pub.utils.sorting import apply_sorting
 
 
@@ -416,6 +422,153 @@ class DeviceInstService:
     async def delete(session: AsyncSession, db_obj: DeviceInst) -> None:
         await session.delete(db_obj)
         await session.commit()
+
+    @staticmethod
+    async def attach_diagnosis_task_summary(
+        session: AsyncSession,
+        items: List[Any],
+    ) -> None:
+        """Attach diagnosis_task_completed and diagnosis_task_total to each DeviceInst."""
+        sn_by_device: dict[Any, set[str]] = {}
+        all_sns: set[str] = set()
+        for item in items:
+            monitorings = getattr(item, "sensor_monitorings", None) or []
+            device_sns = {
+                m.sensor.sn
+                for m in monitorings
+                if getattr(m, "sensor", None) is not None and getattr(m.sensor, "sn", None)
+            }
+            sn_by_device[getattr(item, "id", id(item))] = device_sns
+            all_sns.update(device_sns)
+
+        if not all_sns:
+            for item in items:
+                item.diagnosis_task_completed = 0
+                item.diagnosis_task_total = 0
+            return
+
+        stmt = (
+            select(
+                SensorTask.sn,
+                func.count(SensorTask.id).label("total"),
+                func.coalesce(
+                    func.sum(
+                        case(
+                            (SensorTask.status == SENSOR_TASK_STATUS_DONE, 1),
+                            else_=0,
+                        )
+                    ),
+                    0,
+                ).label("completed"),
+            )
+            .where(
+                SensorTask.sn.in_(all_sns),
+                SensorTask.action == FFT_COLLECTION_ACTION,
+            )
+            .group_by(SensorTask.sn)
+        )
+        rows = (await session.execute(stmt)).all()
+        counts_by_sn = {
+            row.sn: (int(row.completed or 0), int(row.total or 0))
+            for row in rows
+        }
+        for item in items:
+            device_sns = sn_by_device.get(getattr(item, "id", id(item)), set())
+            item.diagnosis_task_completed = sum(
+                counts_by_sn.get(sn, (0, 0))[0] for sn in device_sns
+            )
+            item.diagnosis_task_total = sum(
+                counts_by_sn.get(sn, (0, 0))[1] for sn in device_sns
+            )
+
+    @staticmethod
+    async def create_diagnosis_tasks(
+        session: AsyncSession,
+        device_id: UUID,
+        location_ids: Optional[List[UUID]] = None,
+    ) -> dict[str, Any]:
+        """Create FFT feature collection task(s) for a device's monitoring point(s)."""
+        stmt = (
+            select(SensorMonitoring)
+            .options(
+                selectinload(SensorMonitoring.sensor),
+                selectinload(SensorMonitoring.location),
+            )
+            .where(
+                SensorMonitoring.device_inst_id == device_id,
+                SensorMonitoring.status == 1,
+            )
+            .order_by(SensorMonitoring.bound_at.asc())
+        )
+        bindings = list((await session.execute(stmt)).scalars().all())
+        valid_bindings = [
+            b
+            for b in bindings
+            if getattr(b, "sensor", None) is not None and getattr(b.sensor, "sn", None)
+        ]
+        if not valid_bindings:
+            raise ValueError("该设备暂未绑定有效测点传感器")
+
+        requested_ids = list(dict.fromkeys(location_ids or []))
+        if requested_ids:
+            target_bindings: List[SensorMonitoring] = []
+            for req_id in requested_ids:
+                matched = next(
+                    (
+                        b
+                        for b in valid_bindings
+                        if b.location_id == req_id or b.id == req_id
+                    ),
+                    None,
+                )
+                if matched is None:
+                    raise ValueError("所选测点不存在或未绑定有效传感器")
+                if matched not in target_bindings:
+                    target_bindings.append(matched)
+        else:
+            if len(valid_bindings) == 1:
+                target_bindings = valid_bindings
+            else:
+                raise ValueError("该设备包含多个测点，请选择要诊断的测点")
+
+        created_tasks: List[SensorTask] = []
+        for binding in target_bindings:
+            location_name = (
+                binding.location.name
+                if getattr(binding, "location", None) is not None
+                and getattr(binding.location, "name", None)
+                else "默认测点"
+            )
+            task = await create_fft_collection_task(
+                session=session,
+                sn=binding.sensor.sn,
+                reason=f"手动发起设备诊断 (测点: {location_name})",
+                task_purpose=TASK_PURPOSE_FFT_DIAGNOSIS,
+            )
+            created_tasks.append(task)
+
+        dummy_device = type(
+            "_DeviceSummaryHolder",
+            (),
+            {"id": device_id, "sensor_monitorings": valid_bindings},
+        )()
+        await DeviceInstService.attach_diagnosis_task_summary(session, [dummy_device])
+
+        return {
+            "tasks": [
+                {
+                    "id": str(t.id),
+                    "sn": t.sn,
+                    "action": t.action,
+                    "val": t.val,
+                    "status": t.status,
+                    "create_time": t.create_time,
+                }
+                for t in created_tasks
+            ],
+            "diagnosis_task_completed": dummy_device.diagnosis_task_completed,
+            "diagnosis_task_total": dummy_device.diagnosis_task_total,
+        }
 
 
 def generate_standard_service(model_class):
