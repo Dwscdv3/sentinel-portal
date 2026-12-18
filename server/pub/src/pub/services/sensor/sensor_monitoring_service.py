@@ -22,8 +22,8 @@ from pub.models.device import (
     ProcessDevice,
     ProcessDeviceItem,
 )
-from pub.models.sensor import Sensor, SensorMonitoring
-from pub.models.customer import HealthCheckFreq
+from pub.models.sensor import Sensor, SensorBatch, SensorMonitoring
+from pub.models.customer import HealthCheckFreq, TenantSensor
 from pub.utils.sorting import apply_sorting
 
 logger = logging.getLogger(__name__)
@@ -42,6 +42,34 @@ def _utc_now() -> datetime:
 
 class SensorMonitoringService:
     """Service for SensorMonitoring with tenant-scoped queries."""
+
+    @staticmethod
+    def tenant_sensor_ids(tenant_id: UUID):
+        # Newly delivered sensors start with active=False. Activation is not a binding status.
+        batches = select(SensorBatch.id).where(SensorBatch.tenant_id == tenant_id)
+        inventory = select(TenantSensor.sensor_id).where(
+            TenantSensor.tenant_id == tenant_id, TenantSensor.available.is_(True)
+        )
+        return select(Sensor.id).where(
+            Sensor.sensor_batch_id.in_(batches)
+            | (Sensor.sensor_batch_id.is_(None) & Sensor.id.in_(inventory))
+        )
+
+    @classmethod
+    async def available_sensors(
+        cls, session: AsyncSession, tenant_id: UUID, skip: int, limit: int, keyword: str | None
+    ) -> dict:
+        occupied = select(SensorMonitoring.id).where(
+            SensorMonitoring.sensor_id == Sensor.id, SensorMonitoring.status == 1
+        ).exists()
+        stmt = cls.tenant_sensor_ids(tenant_id).add_columns(Sensor.sn).where(~occupied)
+        if keyword and keyword.strip():
+            stmt = stmt.where(Sensor.sn.icontains(keyword.strip(), autoescape=True))
+        total = await session.scalar(select(func.count()).select_from(stmt.subquery()))
+        records = await session.execute(
+            stmt.order_by(Sensor.sn, Sensor.id).offset(skip).limit(limit)
+        )
+        return {"items": records.mappings().all(), "total": total}
 
     @staticmethod
     async def get_all(
@@ -126,6 +154,8 @@ class SensorMonitoringService:
         session: AsyncSession,
         obj_id: UUID,
         tenant_id: UUID,
+        *,
+        for_update: bool = False,
     ):
         """Get a SensorMonitoring record by id, scoped to a tenant."""
         from pub.models.device import DeviceInst, DeviceSpec, DeviceCategory
@@ -141,6 +171,8 @@ class SensorMonitoringService:
             )
             .limit(1)
         )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
         result = await session.execute(stmt)
         return result.scalar_one_or_none()
 
@@ -298,18 +330,23 @@ class SensorMonitoringService:
         if not conflicts:
             return
 
-        statement = select(SensorMonitoring).where(
+        # Serialize contenders even if there is no previous binding row to lock.
+        await session.execute(
+            select(DeviceInst.id).where(DeviceInst.id == device_inst_id).with_for_update()
+        )
+        await session.execute(select(Sensor.id).where(Sensor.id == sensor_id).with_for_update())
+        statement = select(SensorMonitoring.sensor_id).where(
             SensorMonitoring.status == 1,
             or_(*conflicts),
-        )
+        ).with_for_update()
         if exclude_id is not None:
             statement = statement.where(SensorMonitoring.id != exclude_id)
-        existing = (await session.execute(statement)).scalars().first()
+        existing = (await session.execute(statement)).first()
         if existing is None:
             return
         if sensor_id is not None and existing.sensor_id == sensor_id:
-            raise ValueError("Sensor already has an active monitoring binding")
-        raise ValueError("Device monitoring point already has an active sensor binding")
+            raise ValueError("传感器已被占用，请刷新后重新选择")
+        raise ValueError("该设备的测点已绑定传感器，请刷新后查看")
 
     @staticmethod
     def _validate_binding_payload(payload: dict) -> None:

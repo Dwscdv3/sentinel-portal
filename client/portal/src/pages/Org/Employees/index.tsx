@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
-import { ProCard, PageContainer, ProTable } from '@ant-design/pro-components';
-import { Button, Form, Input, Modal, Space, Table, Tag, message, Popconfirm, TreeSelect } from 'antd';
+import { EditOutlined, PlusOutlined, WechatOutlined, DisconnectOutlined, DeleteOutlined } from '@ant-design/icons';
+import { useActionColumn } from '@/components/RowActions';
+import { PageContainer, ProTable } from '@ant-design/pro-components';
+import { Button, Form, Input, Modal, Tag, message, TreeSelect } from 'antd';
 import { QRCodeCanvas } from 'qrcode.react';
 import { EmployeeInfo, listEmployees, createEmployee, updateEmployee, deleteEmployee, listDepartments, DepartmentInfo, unbindEmployeeWx, getEmpBindQrCode, getEmpBindStatus } from '@/services/org';
 import { listTenantAccounts, AccountInfo } from '@/services/tenant';
@@ -178,6 +179,22 @@ const Employees: React.FC = () => {
   };
   const treeData = buildTree();
 
+  const actions = useActionColumn<EmployeeInfo>((record) => [
+    { label: '编辑', icon: <EditOutlined />, onClick: () => handleEdit(record) },
+    record.wx_user_id
+      ? {
+          label: '解绑微信', icon: <DisconnectOutlined />, more: true,
+          confirm: `确定要解绑员工“${record.name}”的微信吗？`,
+          onClick: () => handleUnbindWx(record),
+        }
+      : { label: '绑定微信', icon: <WechatOutlined />, onClick: () => handleBindWx(record) },
+    {
+      label: '删除', icon: <DeleteOutlined />, more: true, danger: true,
+      confirm: `确定要删除员工“${record.name}”吗？该员工的生产组织关联也会移除。`,
+      onClick: () => handleDelete(record.id),
+    },
+  ], 140);
+
   const columns = [
     {
       title: '员工编号',
@@ -240,38 +257,7 @@ const Employees: React.FC = () => {
         )
       ),
     },
-    {
-      title: '操作',
-      key: 'action',
-      width: 250,
-      render: (_: any, record: EmployeeInfo) => (
-        <Space>
-          <a onClick={() => handleEdit(record)}>编辑</a>
-          {record.wx_user_id ? (
-            <Popconfirm
-              title="确认解绑"
-              description={`确定要解绑员工 "${record.name}" 的微信吗？`}
-              onConfirm={() => handleUnbindWx(record)}
-              okText="确认"
-              cancelText="取消"
-            >
-              <a style={{ color: '#ff4d4f' }}>解绑微信</a>
-            </Popconfirm>
-          ) : (
-            <a onClick={() => handleBindWx(record)}>绑定微信</a>
-          )}
-          <Popconfirm
-            title="确认删除"
-            description={`确定要删除员工 "${record.name}" 吗？`}
-            onConfirm={() => handleDelete(record.id)}
-            okText="确认"
-            cancelText="取消"
-          >
-            <a style={{ color: '#ff4d4f' }}>删除</a>
-          </Popconfirm>
-        </Space>
-      ),
-    },
+    actions,
   ];
 
   return (
@@ -281,9 +267,10 @@ const Employees: React.FC = () => {
         dataSource={employees}
         columns={columns as any}
         rowKey="id"
+        scroll={{ x: 1020 }}
         loading={loading}
         pagination={{ pageSize: 10 }}
-        size="small"
+        size="middle"
         search={false}
         onChange={handleTableChange}
         options={{

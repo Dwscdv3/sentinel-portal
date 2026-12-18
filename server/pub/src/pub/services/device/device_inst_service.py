@@ -8,18 +8,20 @@ from uuid import UUID
 from sqlalchemy import case, exists, func, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import selectinload, with_expression
 
 from pub.models.customer import Location
 from pub.models.device import (
     DeviceCategory,
     DeviceInst,
     DeviceSpec,
+    DeviceTreeNode,
     Process,
     ProcessDevice,
     ProcessDeviceItem,
 )
 from pub.models.sensor import SensorMonitoring, SensorTask
+from pub.services.device.device_tree_service import DeviceTreeService, tenant_devices, with_workshop
 from pub.services.sensor.sensor_task_service import (
     FFT_COLLECTION_ACTION,
     SENSOR_TASK_STATUS_DONE,
@@ -77,8 +79,13 @@ class DeviceInstService:
         return result.scalars().all()
 
     @staticmethod
-    async def get_by_id(session: AsyncSession, obj_id: UUID) -> Optional[DeviceInst]:
-        stmt = select(DeviceInst).where(DeviceInst.id == obj_id)
+    async def get_by_id(session: AsyncSession, obj_id: UUID, tenant_id: UUID) -> Optional[DeviceInst]:
+        stmt = (
+            with_workshop(tenant_devices(tenant_id), tenant_id)
+            .where(DeviceInst.id == obj_id)
+            .options(with_expression(DeviceInst.workshop_id, DeviceTreeNode.id))
+            .execution_options(populate_existing=True)
+        )
         result = await session.execute(stmt)
         return result.scalar_one_or_none()
 
@@ -88,15 +95,8 @@ class DeviceInstService:
         tenant_id: UUID,
         device_inst_id: UUID,
     ) -> bool:
-        stmt = (
-            select(DeviceInst.id)
-            .join(DeviceSpec, DeviceInst.device_spec_id == DeviceSpec.id)
-            .join(DeviceCategory, DeviceSpec.device_category_id == DeviceCategory.id)
-            .where(
-                DeviceInst.id == device_inst_id,
-                DeviceCategory.tenant_id == tenant_id,
-            )
-            .limit(1)
+        stmt = tenant_devices(tenant_id).with_only_columns(DeviceInst.id).where(
+            DeviceInst.id == device_inst_id
         )
         result = await session.execute(stmt)
         return result.scalar_one_or_none() is not None
@@ -117,14 +117,16 @@ class DeviceInstService:
         device_spec_id: Optional[UUID] = None,
         sort_by: str | None = None,
         sort_order: str = "ascend",
+        tree_node_id: UUID | None = None,
+        device_id: UUID | None = None,
+        unassigned: bool = False,
     ) -> tuple:
         """Get paged DeviceInsts scoped to tenant, with total count."""
-        base_join = (
-            select(DeviceInst)
-            .join(DeviceSpec, DeviceInst.device_spec_id == DeviceSpec.id)
-            .join(DeviceCategory, DeviceSpec.device_category_id == DeviceCategory.id)
-            .where(DeviceCategory.tenant_id == tenant_id)
-        )
+        base_join = with_workshop(tenant_devices(tenant_id), tenant_id, tree_node_id)
+        if unassigned:
+            base_join = base_join.where(DeviceTreeNode.id.is_(None))
+        if device_id is not None:
+            base_join = base_join.where(DeviceInst.id == device_id)
         if keyword:
             like = f"%{keyword.strip()}%"
             base_join = base_join.where(
@@ -155,7 +157,8 @@ class DeviceInstService:
 
         fetch_stmt = apply_sorting(
             base_join, DeviceInst, sort_by, sort_order or "ascend"
-        ).options(
+        ).order_by(DeviceInst.id).options(
+            with_expression(DeviceInst.workshop_id, DeviceTreeNode.id),
             selectinload(DeviceInst.device_spec).selectinload(DeviceSpec.supplier),
             selectinload(DeviceInst.device_spec).selectinload(
                 DeviceSpec.device_category
@@ -403,19 +406,29 @@ class DeviceInstService:
         }
 
     @staticmethod
-    async def create(session: AsyncSession, data: dict) -> DeviceInst:
+    async def create(session: AsyncSession, tenant_id: UUID, data: dict) -> DeviceInst:
+        workshop_id = data.pop("workshop_id", None)
         db_obj = DeviceInst(**data)
         session.add(db_obj)
+        if workshop_id is not None:
+            await session.flush()
+            await DeviceTreeService.assign(session, tenant_id, [db_obj.id], workshop_id)
         await session.commit()
         await session.refresh(db_obj)
+        db_obj.workshop_id = workshop_id
         return db_obj
 
     @staticmethod
-    async def update(session: AsyncSession, db_obj: DeviceInst, data: dict) -> DeviceInst:
+    async def update(session: AsyncSession, tenant_id: UUID, db_obj: DeviceInst, data: dict) -> DeviceInst:
+        workshop_id = db_obj.workshop_id
+        if "workshop_id" in data:
+            workshop_id = data.pop("workshop_id")
+            await DeviceTreeService.assign(session, tenant_id, [db_obj.id], workshop_id)
         for key, value in data.items():
             setattr(db_obj, key, value)
         await session.commit()
         await session.refresh(db_obj)
+        db_obj.workshop_id = workshop_id
         return db_obj
 
     @staticmethod

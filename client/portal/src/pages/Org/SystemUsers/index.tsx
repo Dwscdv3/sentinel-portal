@@ -1,5 +1,9 @@
-import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
-import { PageContainer, ProCard, ProTable } from '@ant-design/pro-components';
+import {
+  DeleteOutlined, DisconnectOutlined, KeyOutlined, PlusOutlined, StopOutlined,
+  CheckCircleOutlined, WechatOutlined,
+} from '@ant-design/icons';
+import { useActionColumn } from '@/components/RowActions';
+import { PageContainer, ProTable } from '@ant-design/pro-components';
 import { QRCodeCanvas } from 'qrcode.react';
 import {
   Button,
@@ -7,9 +11,6 @@ import {
   Input,
   message,
   Modal,
-  Popconfirm,
-  Space,
-  Table,
   Tag,
   Select,
 } from 'antd';
@@ -188,6 +189,36 @@ const SystemUsers = () => {
     }
   };
 
+  const actions = useActionColumn<AccountInfo>((record) => {
+    const toggle = record.active ? '禁用' : '启用';
+    return [
+      {
+        label: '修改密码', icon: <KeyOutlined />,
+        onClick: () => {
+          setCurrentAccount(record);
+          setPasswordModalOpen(true);
+        },
+      },
+      record.wx_user_id
+        ? {
+            label: '解绑微信', icon: <DisconnectOutlined />, more: true,
+            confirm: '确定要解除该账号与微信的绑定吗？',
+            onClick: () => handleUnbindWx(record),
+          }
+        : { label: '绑定微信', icon: <WechatOutlined />, onClick: () => handleBindWx(record) },
+      ...(!record.admin ? [
+        {
+          label: toggle, icon: record.active ? <StopOutlined /> : <CheckCircleOutlined />,
+          more: true, confirm: `确定要${toggle}此账号吗？`, onClick: () => handleToggleActive(record),
+        },
+        {
+          label: '删除', icon: <DeleteOutlined />, more: true, danger: true,
+          confirm: '确定要删除此账号吗？此操作不可恢复。', onClick: () => handleDelete(record),
+        },
+      ] : []),
+    ];
+  }, 140);
+
   const columns = [
     {
       title: '姓名',
@@ -248,58 +279,7 @@ const SystemUsers = () => {
         )
       ),
     },
-    {
-      title: '操作',
-      key: 'action',
-      width: 320,
-      render: (_: any, record: AccountInfo) => (
-        <Space>
-          {record.wx_user_id ? (
-            <Popconfirm
-              title="确认解绑"
-              description="确定要解除该账号与微信的绑定吗？"
-              onConfirm={() => handleUnbindWx(record)}
-              okText="确认"
-              cancelText="取消"
-            >
-              <a>解绑微信</a>
-            </Popconfirm>
-          ) : (
-            <a onClick={() => handleBindWx(record)}>绑定微信</a>
-          )}
-          <a
-            onClick={() => {
-              setCurrentAccount(record);
-              setPasswordModalOpen(true);
-            }}
-          >
-            修改密码
-          </a>
-          {!record.admin && (
-            <>
-              <Popconfirm
-                title={`确认${record.active ? '禁用' : '启用'}`}
-                description={`确定要${record.active ? '禁用' : '启用'}此账号吗？`}
-                onConfirm={() => handleToggleActive(record)}
-                okText="确认"
-                cancelText="取消"
-              >
-                <a>{record.active ? '禁用' : '启用'}</a>
-              </Popconfirm>
-              <Popconfirm
-                title="确认删除"
-                description="确定要删除此账号吗？此操作不可恢复。"
-                onConfirm={() => handleDelete(record)}
-                okText="确认"
-                cancelText="取消"
-              >
-                <a style={{ color: '#ff4d4f' }}>删除</a>
-              </Popconfirm>
-            </>
-          )}
-        </Space>
-      ),
-    },
+    actions,
   ];
 
   return (
@@ -309,9 +289,10 @@ const SystemUsers = () => {
         dataSource={accounts}
         columns={columns as any}
         rowKey="id"
+        scroll={{ x: 1130 }}
         loading={accountsLoading}
         pagination={false}
-        size="small"
+        size="middle"
         search={false}
         options={{
           reload: () => fetchAccounts(),

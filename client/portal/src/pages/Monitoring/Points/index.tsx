@@ -17,13 +17,14 @@ import {
   createSensorMonitoring,
   disableSensorMonitoring,
   listAllSensorMonitorings,
+  queryAvailableSensors,
+  type AvailableSensor,
   querySensorMonitoringDeviceInsts,
   SensorMonitoring,
   SensorMonitoringDeviceInstOption,
   SensorMonitoringPayload,
   updateSensorMonitoring,
 } from '@/services/sensorMonitoring';
-import { querySensors, Sensor } from '@/services/tenantSensor';
 
 import { OPERATION_COL_WIDTH, renderRefSafeTableOptions } from '@/utils/proTableOptions';
 type SensorMonitoringFormValues = {
@@ -56,7 +57,7 @@ const MonitoringPointsPage = () => {
   const loadData = async (currentSort = sort) => {
     setLoading(true);
     try {
-      const monitorings = await listAllSensorMonitorings({ sort_field: currentSort.field, sort_order: currentSort.order });
+      const monitorings = await listAllSensorMonitorings({ sort_by: currentSort.field, sort_order: currentSort.order });
       setRows(monitorings || []);
     } catch (error) {
       message.error(toErrorMessage(error));
@@ -76,7 +77,7 @@ const MonitoringPointsPage = () => {
         return false;
       }
       if (query.device_inst_id) {
-        const display = deviceInstMap.get(row.device_inst_id) || row.device_inst_id;
+        const display = [row.device_inst?.code, row.device_inst?.name].join(' ');
         const hit =
           norm(display).includes(norm(query.device_inst_id)) ||
           norm(row.device_inst_id).includes(norm(query.device_inst_id));
@@ -85,14 +86,14 @@ const MonitoringPointsPage = () => {
         }
       }
       if (query.location_id) {
-        const display = row.location_id ? locationMap.get(row.location_id) || row.location_id : '';
+        const display = row.location?.name || row.location_id;
         const hit = norm(display).includes(norm(query.location_id));
         if (!hit) {
           return false;
         }
       }
       if (query.sensor_id) {
-        const display = row.sensor_id ? sensorMap.get(row.sensor_id) || row.sensor_id : '';
+        const display = row.sensor?.sn || row.sensor_id;
         const hit = norm(display).includes(norm(query.sensor_id));
         if (!hit) {
           return false;
@@ -398,11 +399,11 @@ const MonitoringPointsPage = () => {
             triggerText="选择测点"
             placeholder="请选择测点"
             valueLabel={
-              editing?.location?.name || editing?.location_id
+              editing?.location?.name || editing?.location_id || undefined
             }
             fetcher={async ({ current, pageSize, keyword }) => {
               const result = await queryLocations(current, pageSize, keyword);
-              return { items: result.items, total: result.total };
+              return { items: result.data, total: result.total };
             }}
             columns={[
               { title: '名称', dataIndex: 'name', width: 200 },
@@ -429,17 +430,14 @@ const MonitoringPointsPage = () => {
           label="传感器"
           rules={[{ required: true, message: '请选择传感器' }]}
         >
-          <EntityPicker<Sensor>
-            modalTitle="选择传感器"
+          <EntityPicker<AvailableSensor>
+            modalTitle="选择空闲传感器"
             triggerText="选择传感器"
             placeholder="请选择传感器"
             valueLabel={
-              editing?.sensor?.sn || editing?.sensor_id
+              editing?.sensor?.sn || editing?.sensor_id || undefined
             }
-            fetcher={async ({ current, pageSize, keyword }) => {
-              const result = await querySensors(current, pageSize, keyword);
-              return { items: result.items, total: result.total };
-            }}
+            fetcher={queryAvailableSensors}
             columns={[
               { title: '序列号', dataIndex: 'sn', width: 200 },
             ]}

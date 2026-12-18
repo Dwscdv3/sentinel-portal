@@ -319,21 +319,17 @@ const PointTrendCard = ({
   }, [activeTab, data, rangeDays]);
 
   useEffect(() => {
-    if (!chartRef.current || !chartOption) return;
-    const chart = echarts.getInstanceByDom(chartRef.current) || echarts.init(chartRef.current);
+    const container = chartRef.current;
+    if (!container || !chartOption) return;
+    const chart = echarts.init(container);
     chart.setOption(chartOption, true);
-  }, [chartOption]);
-
-  useEffect(() => {
-    const resize = () => {
-      if (chartRef.current) echarts.getInstanceByDom(chartRef.current)?.resize();
-    };
-    window.addEventListener('resize', resize);
+    const observer = new ResizeObserver(() => chart.resize());
+    observer.observe(container);
     return () => {
-      window.removeEventListener('resize', resize);
-      if (chartRef.current) echarts.getInstanceByDom(chartRef.current)?.dispose();
+      observer.disconnect();
+      chart.dispose();
     };
-  }, []);
+  }, [chartOption]);
 
   return (
     <Card

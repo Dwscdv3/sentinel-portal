@@ -1,4 +1,5 @@
 import { request } from '@umijs/max';
+import { requestAllListItems, requestPagedList } from '@/utils/proTableRequest';
 
 export type SensorMonitoring = {
   id: string;
@@ -31,25 +32,34 @@ export type SensorMonitoringDeviceInstOption = {
   device_spec_id: string;
 };
 
-export async function listAllSensorMonitorings() {
-  const limit = 100;
-  let skip = 0;
-  const all: SensorMonitoring[] = [];
+export function listAllSensorMonitorings(
+  params: {
+    device_inst_id?: string;
+    location_id?: string;
+    sort_by?: string;
+    sort_order?: string;
+  } = {},
+) {
+  return requestAllListItems<SensorMonitoring>('/api/v1/sensor-monitorings', params);
+}
 
-  while (true) {
-    const res = await request<any>('/api/v1/sensor-monitorings', {
-        method: 'GET',
-        params: { skip, limit },
-      });
-    const batch = res?.data?.items || res?.items || res || [];
-    all.push(...batch);
-    if (batch.length < limit) {
-      break;
-    }
-    skip += limit;
-  }
+export type AvailableSensor = { id: string; sn: string };
 
-  return all;
+const availableSensorsUrl = '/api/v1/sensor-monitorings/available-sensors';
+
+export function listAvailableSensors() {
+  return requestAllListItems<AvailableSensor>(availableSensorsUrl, {}, 200);
+}
+
+export async function queryAvailableSensors(params: {
+  current: number;
+  pageSize: number;
+  keyword?: string;
+}) {
+  const { data, total } = await requestPagedList<AvailableSensor>(availableSensorsUrl, {
+    params,
+  });
+  return { items: data, total };
 }
 
 export type PagedDeviceInstResult = {

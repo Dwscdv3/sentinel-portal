@@ -3,6 +3,7 @@ import { requestAllListItems, requestPagedList, type SortParams } from '@/utils/
 
 export type DeviceInst = {
   id: string;
+  workshop_id?: string | null;
   name: string;
   device_spec_id: string;
   code: string;
@@ -37,6 +38,7 @@ export type DeviceDiagnosisTaskResult = {
 };
 
 export type DeviceInstPayload = {
+  workshop_id?: string | null;
   name: string;
   device_spec_id: string;
   code: string;

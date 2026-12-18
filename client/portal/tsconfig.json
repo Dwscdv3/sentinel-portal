@@ -16,8 +16,9 @@
     "jsx": "react-jsx",
     "types": ["node"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@@/*": ["./src/.umi/*"]
     }
   },
-  "include": ["src", "config"]
+  "include": ["src", "config", "src/.umi/typings.d.ts"]
 }

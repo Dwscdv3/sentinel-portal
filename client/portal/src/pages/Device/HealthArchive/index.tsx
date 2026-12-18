@@ -12,6 +12,7 @@ import {
   Button,
   Card,
   Col,
+  ConfigProvider,
   Drawer,
   Empty,
   Row,
@@ -36,10 +37,7 @@ import {
 import styles from './index.less';
 import PointTrendCard from './PointTrendCard';
 
-const STATUS_META: Record<
-  HealthArchiveBucketStatus,
-  { label: string; color: string }
-> = {
+const STATUS_META: Record<HealthArchiveBucketStatus, { label: string; color: string }> = {
   normal: { label: '正常', color: '#52c41a' },
   attention: { label: '关注', color: '#faad14' },
   abnormal: { label: '异常', color: '#fa8c16' },
@@ -83,14 +81,22 @@ const bucketTooltip = (bucket: HealthArchiveBucket) => {
   );
 };
 
-const DeviceHealthArchivePage = () => {
-  const { deviceId = '' } = useParams<{ deviceId: string }>();
+export function HealthArchive({
+  deviceId,
+  embedded = false,
+}: {
+  deviceId: string;
+  embedded?: boolean;
+}) {
   const navigate = useNavigate();
   const fullscreenRef = useRef<HTMLDivElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const [rangeDays, setRangeDays] = useState(1);
   const [intervalHours, setIntervalHours] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const requestId = useRef(0);
+  const RangeControl = embedded ? Select<number> : Segmented<number>;
   const [data, setData] = useState<DeviceHealthArchive | null>(null);
   const [selectedLocationId, setSelectedLocationId] = useState<string>();
   const [selectedDay, setSelectedDay] = useState<HealthArchiveBucket | null>(null);
@@ -120,7 +126,9 @@ const DeviceHealthArchivePage = () => {
 
   const loadData = useCallback(async () => {
     if (!deviceId) return;
+    const revision = ++requestId.current;
     setLoading(true);
+    setFailed(false);
     try {
       const endAt = dayjs();
       const startAt = calendarMode
@@ -132,16 +140,22 @@ const DeviceHealthArchivePage = () => {
         intervalHours: calendarMode ? 24 : intervalHours,
         locationId: selectedLocationId,
       });
-      setData(result);
-    } catch (error: any) {
-      message.error(error?.data?.detail || error?.message || '健康档案加载失败');
+      if (revision === requestId.current) setData(result);
+    } catch {
+      if (revision === requestId.current) {
+        setData(null);
+        setFailed(true);
+      }
     } finally {
-      setLoading(false);
+      if (revision === requestId.current) setLoading(false);
     }
   }, [calendarMode, deviceId, intervalHours, rangeDays, selectedLocationId]);
 
   useEffect(() => {
     void loadData();
+    return () => {
+      requestId.current++;
+    };
   }, [loadData]);
 
   const activeLocationId = selectedLocationId || data?.selectedLocationId || undefined;
@@ -210,33 +224,34 @@ const DeviceHealthArchivePage = () => {
     [activeLocationId, deviceId],
   );
 
-  return (
-    <div ref={fullscreenRef} className={styles.fullscreenHost}>
-      <PageContainer
-      className={styles.archivePage}
-      title={data ? `${data.device.name} · 健康档案` : '设备健康档案'}
-      subTitle={data?.device.code}
-      extra={[
-        <Button
-          key="fullscreen"
-          icon={fullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
-          onClick={() => void toggleFullscreen()}
-        >
-          {fullscreen ? '退出全屏' : '全屏'}
-        </Button>,
-        <Button key="back" icon={<ArrowLeftOutlined />} onClick={() => navigate(-1)}>
-          返回
-        </Button>,
-        <Button key="reload" icon={<ReloadOutlined />} loading={loading} onClick={loadData}>
-          刷新
-        </Button>,
-      ]}
+  const tools = [
+    <Button
+      key="fullscreen"
+      icon={fullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
+      onClick={() => void toggleFullscreen()}
     >
-      <Card style={{ marginBottom: 16 }}>
-        <Space size="large" wrap>
+      {fullscreen ? '退出全屏' : '全屏'}
+    </Button>,
+    !embedded && (
+      <Button key="back" icon={<ArrowLeftOutlined />} onClick={() => navigate(-1)}>
+        返回
+      </Button>
+    ),
+    <Button key="reload" icon={<ReloadOutlined />} loading={loading} onClick={loadData}>
+      刷新
+    </Button>,
+  ];
+  const content = (
+    <ConfigProvider
+      getPopupContainer={() =>
+        fullscreen ? fullscreenRef.current || document.body : document.body
+      }
+    >
+      <Card className={styles.controls} style={{ marginBottom: 16 }}>
+        <Space size={embedded ? [16, 8] : 'large'} wrap>
           <Space>
             <Typography.Text type="secondary">时间范围</Typography.Text>
-            <Segmented
+            <RangeControl
               options={RANGE_OPTIONS}
               value={rangeDays}
               onChange={(value) => setRangeDays(Number(value))}
@@ -246,7 +261,7 @@ const DeviceHealthArchivePage = () => {
             <Space>
               <Typography.Text type="secondary">监测点</Typography.Text>
               <Select
-                style={{ minWidth: 200 }}
+                style={{ width: embedded ? 156 : 200 }}
                 value={activeLocationId}
                 getPopupContainer={(trigger) => trigger.parentElement || document.body}
                 options={data.points.map((point) => ({
@@ -274,7 +289,7 @@ const DeviceHealthArchivePage = () => {
           ) : (
             <Space>
               <Typography.Text type="secondary">时间粒度</Typography.Text>
-              <Segmented
+              <RangeControl
                 options={INTERVAL_OPTIONS}
                 value={intervalHours}
                 onChange={(value) => setIntervalHours(Number(value))}
@@ -389,12 +404,14 @@ const DeviceHealthArchivePage = () => {
                             <div className={styles.rowLabel}>
                               <span>{dayjs(group[0].startAt).format('MM-DD HH:mm')}</span>
                               <span className={styles.rowLabelSeparator}>至</span>
-                              <span>{dayjs(group[group.length - 1].endAt).format('MM-DD HH:mm')}</span>
+                              <span>
+                                {dayjs(group[group.length - 1].endAt).format('MM-DD HH:mm')}
+                              </span>
                             </div>
                             <div
                               className={styles.timeline}
                               style={{
-                                gridTemplateColumns: `repeat(${group.length}, minmax(10px, 40px))`,
+                                gridTemplateColumns: `repeat(${group.length}, minmax(0, 40px))`,
                               }}
                             >
                               {group.map((bucket) => (
@@ -419,10 +436,7 @@ const DeviceHealthArchivePage = () => {
                   <div className={styles.legend}>
                     {Object.entries(STATUS_META).map(([status, meta]) => (
                       <span className={styles.legendItem} key={status}>
-                        <span
-                          className={styles.legendColor}
-                          style={{ background: meta.color }}
-                        />
+                        <span className={styles.legendColor} style={{ background: meta.color }} />
                         {meta.label}
                       </span>
                     ))}
@@ -435,6 +449,7 @@ const DeviceHealthArchivePage = () => {
 
             {activeLocationId && (
               <PointTrendCard
+                key={activeLocationId}
                 deviceId={deviceId}
                 locationId={activeLocationId}
                 locationName={
@@ -444,11 +459,26 @@ const DeviceHealthArchivePage = () => {
             )}
           </>
         ) : (
-          !loading && <Empty description="暂无设备健康档案" />
+          !loading &&
+          (failed ? (
+            <Alert
+              type="warning"
+              showIcon
+              message="健康档案加载失败"
+              action={
+                <Button size="small" onClick={loadData}>
+                  重试
+                </Button>
+              }
+            />
+          ) : (
+            <Empty description="暂无设备健康档案" />
+          ))
         )}
       </Spin>
 
       <Drawer
+        getContainer={fullscreen ? () => fullscreenRef.current! : undefined}
         rootClassName={styles.archiveDrawer}
         title={
           selectedDay
@@ -467,7 +497,11 @@ const DeviceHealthArchivePage = () => {
             <>
               <Row gutter={[12, 12]}>
                 <Col span={8}>
-                  <Statistic title="完成诊断" value={dayDetail.summary.diagnosedCount} suffix="次" />
+                  <Statistic
+                    title="完成诊断"
+                    value={dayDetail.summary.diagnosedCount}
+                    suffix="次"
+                  />
                 </Col>
                 <Col span={8}>
                   <Statistic
@@ -483,7 +517,9 @@ const DeviceHealthArchivePage = () => {
               </Row>
               <Typography.Title level={5} className={styles.dayDetailTitle}>
                 24小时状态
-                <Typography.Text type="secondary">（每格1小时，数字为完成诊断次数）</Typography.Text>
+                <Typography.Text type="secondary">
+                  （每格1小时，数字为完成诊断次数）
+                </Typography.Text>
               </Typography.Title>
               <div className={styles.dayDetailTimeline}>
                 {dayDetail.buckets.map((bucket) => (
@@ -508,9 +544,34 @@ const DeviceHealthArchivePage = () => {
           )}
         </Spin>
       </Drawer>
-      </PageContainer>
+    </ConfigProvider>
+  );
+  const title = data ? `${data.device.name} · 健康档案` : '设备健康档案';
+  return (
+    <div ref={fullscreenRef} className={styles.fullscreenHost}>
+      {embedded ? (
+        <div className={`${styles.archivePage} ${styles.embedded}`}>
+          <div className={styles.archiveHeading}>
+            <h3>{fullscreen ? title : '设备健康档案'}</h3>
+            <Space size={6}>{tools}</Space>
+          </div>
+          {content}
+        </div>
+      ) : (
+        <PageContainer
+          className={styles.archivePage}
+          title={title}
+          subTitle={data?.device.code}
+          extra={tools}
+        >
+          {content}
+        </PageContainer>
+      )}
     </div>
   );
-};
+}
 
-export default DeviceHealthArchivePage;
+export default function DeviceHealthArchivePage() {
+  const { deviceId = '' } = useParams<{ deviceId: string }>();
+  return <HealthArchive key={deviceId} deviceId={deviceId} />;
+}

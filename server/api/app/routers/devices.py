@@ -18,8 +18,9 @@ from pub.models.device import (
     DeviceSpec,
     ProcessDeviceItem,
 )
-from pub.models.sensor import SensorMonitoring
+from pub.models.sensor import Sensor, SensorMonitoring
 from pub.services import LocationService
+from pub.services.device.device_tree_service import DeviceTreeService
 
 from pub.services import (
     DeviceCategoryService,
@@ -61,7 +62,9 @@ from pub.contract.devices import (
     DeviceSpecBearingResponse,
     DeviceInstCreate,
     DeviceInstUpdate,
-    DeviceInstResponse,
+    DeviceTreeNodeCreate,
+    DeviceTreeNodeUpdate,
+    DeviceTreeAssign,
     DeviceDiagnosisTaskCreate,
     SensorMonitoringCreate,
     SensorMonitoringUpdate,
@@ -86,13 +89,10 @@ async def _require_tenant_device(
     tenant_id: UUID,
     device_id: UUID,
 ):
-    if not await DeviceInstService.is_tenant_device_inst(
-        session,
-        tenant_id,
-        device_id,
-    ):
+    device = await DeviceInstService.get_by_id(session, device_id, tenant_id)
+    if device is None:
         raise HTTPException(status_code=404, detail="Device not found")
-    return await DeviceInstService.get_by_id(session, device_id)
+    return device
 
 
 async def _require_tenant_device_spec(
@@ -189,7 +189,11 @@ async def _validate_sensor_monitoring_refs(
         if not ok:
             raise HTTPException(status_code=400, detail="location_id is not owned by current tenant")
 
-    # sensor_id 校验已移除，传感器选择器已确保只显示可用传感器
+    sensor_id = data.get("sensor_id")
+    if sensor_id is not None:
+        owned = SensorMonitoringService.tenant_sensor_ids(tenant_id).where(Sensor.id == sensor_id)
+        if await session.scalar(owned) is None:
+            raise HTTPException(status_code=400, detail="该传感器不属于当前租户或不可用")
 
 
 # ==========================================
@@ -1089,6 +1093,66 @@ async def replace_device_spec_bearings(
 # ==========================================
 # 5. DeviceInst
 # ==========================================
+@router.get("/device-tree")
+async def get_device_tree(
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    return success(await DeviceTreeService.get_tree(session, current_account.tenant_id))
+
+
+@router.get("/device-tree/nodes")
+async def list_production_organizations(
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    return success(await DeviceTreeService.get_organizations(session, current_account.tenant_id))
+
+
+@router.post("/device-tree/nodes")
+async def create_device_tree_node(
+    item: DeviceTreeNodeCreate,
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    return success(await DeviceTreeService.save_node(
+        session, current_account.tenant_id, item, parent_id=item.parent_id
+    ))
+
+
+@router.put("/device-tree/nodes/{node_id}")
+async def update_device_tree_node(
+    node_id: UUID,
+    item: DeviceTreeNodeUpdate,
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    return success(await DeviceTreeService.save_node(
+        session, current_account.tenant_id, item, node_id=node_id
+    ))
+
+
+@router.delete("/device-tree/nodes/{node_id}")
+async def delete_device_tree_node(
+    node_id: UUID,
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    await DeviceTreeService.delete_node(session, current_account.tenant_id, node_id)
+    return success()
+
+
+@router.put("/device-tree/assignments")
+async def assign_device_tree_workshop(
+    item: DeviceTreeAssign,
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    await DeviceTreeService.assign(session, current_account.tenant_id, item.device_ids, item.workshop_id)
+    await session.commit()
+    return success()
+
+
 @router.get("/device-insts")
 async def list_device_insts(
     skip: int = Query(0, ge=0),
@@ -1101,6 +1165,9 @@ async def list_device_insts(
     desc: Optional[str] = Query(None),
     status: Optional[int] = Query(None),
     device_spec_id: Optional[UUID] = Query(None),
+    tree_node_id: UUID | None = Query(None),
+    device_id: UUID | None = Query(None),
+    unassigned: bool = Query(False),
     sort_by: Optional[str] = Query(None),
     sort_order: Optional[str] = Query("ascend"),
     current_account: AccountModel = Depends(get_current_account),
@@ -1120,6 +1187,9 @@ async def list_device_insts(
         desc=desc,
         status=status,
         device_spec_id=device_spec_id,
+        tree_node_id=tree_node_id,
+        device_id=device_id,
+        unassigned=unassigned,
         sort_by=sort_by,
         sort_order=sort_order or "ascend",
     )
@@ -1205,7 +1275,7 @@ async def create_device_inst(
 ):
     tenant_id = cast(UUID, current_account.tenant_id)
     await _require_tenant_device_spec(session, tenant_id, item.device_spec_id)
-    return success(await DeviceInstService.create(session, item.model_dump()))
+    return success(await DeviceInstService.create(session, tenant_id, item.model_dump()))
 
 
 @router.put("/device-insts/{obj_id}")
@@ -1224,7 +1294,7 @@ async def update_device_inst(
     device_spec_id = update_data.get("device_spec_id")
     if device_spec_id is not None:
         await _require_tenant_device_spec(session, tenant_id, device_spec_id)
-    return success(await DeviceInstService.update(session, db_obj, update_data))
+    return success(await DeviceInstService.update(session, tenant_id, db_obj, update_data))
 
 
 @router.delete("/device-insts/{obj_id}")
@@ -1425,6 +1495,19 @@ async def list_sensor_monitoring_device_insts(
     return success(PagedDeviceInstResponse(items=items, total=total))
 
 
+@router.get("/sensor-monitorings/available-sensors")
+async def list_available_sensors(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(20, ge=1, le=200),
+    keyword: Optional[str] = Query(None),
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    return success(await SensorMonitoringService.available_sensors(
+        session, current_account.tenant_id, skip, limit, keyword
+    ))
+
+
 @router.get("/sensor-monitorings/{obj_id}")
 async def get_sensor_monitoring(
     obj_id: UUID,
@@ -1447,6 +1530,8 @@ async def create_sensor_monitoring(
 ):
     tenant_id = cast(UUID, current_account.tenant_id)
     payload = item.model_dump()
+    if payload.get("status") != 1:
+        raise HTTPException(status_code=400, detail="新增绑定必须为启用状态")
     await _validate_sensor_monitoring_refs(session, tenant_id, payload)
     try:
         result = await SensorMonitoringService.create(session, payload)
@@ -1465,12 +1550,23 @@ async def update_sensor_monitoring(
     session: AsyncSession = Depends(get_session),
 ):
     tenant_id = cast(UUID, current_account.tenant_id)
-    db_obj = await SensorMonitoringService.get_by_id_and_tenant(session, obj_id, tenant_id)
+    db_obj = await SensorMonitoringService.get_by_id_and_tenant(session, obj_id, tenant_id, for_update=True)
     if not db_obj:
         raise HTTPException(status_code=404, detail="SensorMonitoring not found")
 
     update_data = item.model_dump(exclude_unset=True)
-    await _validate_sensor_monitoring_refs(session, tenant_id, update_data)
+    if "status" in update_data and update_data["status"] not in (0, 1):
+        raise HTTPException(status_code=400, detail="无效的绑定状态")
+    if db_obj.status != 1 and update_data.get("status") == 1 and "sensor_id" in update_data:
+        raise HTTPException(status_code=409, detail="绑定已变更，请刷新后重新选择")
+    if update_data.get("status", db_obj.status) == 1:
+        refs = {
+            key: update_data.get(key, getattr(db_obj, key))
+            for key in ("device_inst_id", "location_id", "sensor_id")
+        }
+        if None in refs.values():
+            raise HTTPException(status_code=400, detail="请选择设备、测点和传感器")
+        await _validate_sensor_monitoring_refs(session, tenant_id, refs)
     try:
         result = await SensorMonitoringService.update(session, db_obj, update_data)
     except ValueError as exc:
@@ -1486,7 +1582,7 @@ async def delete_sensor_monitoring(
     session: AsyncSession = Depends(get_session),
 ):
     tenant_id = cast(UUID, current_account.tenant_id)
-    db_obj = await SensorMonitoringService.get_by_id_and_tenant(session, obj_id, tenant_id)
+    db_obj = await SensorMonitoringService.get_by_id_and_tenant(session, obj_id, tenant_id, for_update=True)
     if not db_obj:
         raise HTTPException(status_code=404, detail="SensorMonitoring not found")
 

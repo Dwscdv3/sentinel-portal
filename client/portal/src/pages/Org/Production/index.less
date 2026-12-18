@@ -1,0 +1,77 @@
+.org-toolbar,
+.org-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.org-toolbar {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  .ant-input-affix-wrapper {
+    width: min(100%, 284px);
+  }
+  .ant-input-prefix {
+    color: #8c8c8c;
+  }
+}
+
+.org-tools {
+  gap: 6px;
+  margin-left: auto;
+}
+
+.production-table {
+  .ant-table-tbody .org-name-cell {
+    white-space: nowrap;
+    .ant-table-row-indent,
+    .ant-table-row-expand-icon {
+      display: inline-block;
+      vertical-align: middle;
+      float: none;
+      margin-block: 0;
+    }
+  }
+
+  .org-name {
+    display: inline-block;
+    vertical-align: middle;
+    font-weight: 500;
+    max-width: 168px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .org-focused > td.ant-table-cell {
+    background: #f0f7ff;
+  }
+  .org-focused > td:first-child {
+    box-shadow: inset 3px 0 #1677ff;
+  }
+  .ant-empty-image:has(.anticon) {
+    color: #6696d9;
+    font-size: 44px;
+    height: auto;
+  }
+  .ant-empty-description strong {
+    color: #242f42;
+  }
+  .ant-empty-description p {
+    margin-top: 6px;
+  }
+}
+
+.org-path {
+  margin: 8px 0 16px;
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575px) {
+  .production-table .ant-card-body {
+    padding: 12px;
+  }
+  .org-tools {
+    gap: 0;
+  }
+}

@@ -129,6 +129,11 @@ export default defineConfig({
       icon: 'AppstoreOutlined',
       routes: [
         {
+          path: '/device/list',
+          name: '设备树',
+          component: '@/pages/Device/List',
+        },
+        {
           path: '/device/categories',
           name: '设备分类',
           component: '@/pages/Device/Category',
@@ -155,11 +160,12 @@ export default defineConfig({
           hideInMenu: true,
         },
         {
-          path: '/device/list',
-          name: '实例列表',
-          component: '@/pages/Device/List',
-        },
-        {
+            path: '/device/:deviceId/profile',
+            name: '设备信息',
+            component: '@/pages/Device/Profile',
+            hideInMenu: true,
+          },
+          {
           path: '/device/:deviceId/health-archive',
           name: '设备健康档案',
           component: '@/pages/Device/HealthArchive',
@@ -167,7 +173,7 @@ export default defineConfig({
         },
         {
           path: '/device',
-          redirect: '/device/categories',
+          redirect: '/device/list',
         },
       ],
     },
@@ -229,6 +235,17 @@ export default defineConfig({
           component: '@/pages/Org/Tenant',
         },
         {
+          path: '/org/production',
+          name: '生产组织',
+          component: '@/pages/Org/Production',
+        },
+        {
+            path: '/org/production/:nodeId',
+            name: '组织信息',
+            component: '@/pages/Device/Profile',
+            hideInMenu: true,
+          },
+          {
           path: '/org/departments',
           name: '部门资料',
           component: '@/pages/Org/Departments',

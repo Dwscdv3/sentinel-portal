@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { PlusOutlined, SearchOutlined, ReloadOutlined } from '@ant-design/icons';
-import { ProCard, PageContainer, ProTable } from '@ant-design/pro-components';
-import { Button, Form, Input, Modal, Space, Table, Tag, message, Popconfirm, TreeSelect, Tree, Transfer } from 'antd';
+import { EditOutlined, PlusOutlined, TeamOutlined, DeleteOutlined, SearchOutlined } from '@ant-design/icons';
+import { useActionColumn } from '@/components/RowActions';
+import { PageContainer, ProTable } from '@ant-design/pro-components';
+import { Button, Form, Input, Modal, Space, Table, Tag, message, TreeSelect, Transfer } from 'antd';
 import { DepartmentInfo, listDepartments, createDepartment, updateDepartment, deleteDepartment, listEmployees, EmployeeInfo, updateDepartmentMembers } from '@/services/org';
 
 const Departments: React.FC = () => {
@@ -157,6 +158,17 @@ const Departments: React.FC = () => {
   };
   const treeData = buildTree();
 
+  const actions = useActionColumn<DepartmentInfo>((record) => [
+    { label: '编辑', icon: <EditOutlined />, onClick: () => handleEdit(record) },
+    { label: '新增子部门', icon: <PlusOutlined />, onClick: () => handleCreate(record.id) },
+    { label: '成员管理', icon: <TeamOutlined />, onClick: () => handleOpenMembers(record) },
+    {
+      label: '删除', icon: <DeleteOutlined />, more: true, danger: true,
+      confirm: `确定要删除部门“${record.name}”吗？`,
+      onClick: () => handleDelete(record.id),
+    },
+  ]);
+
   const columns = [
     {
       title: '部门名称',
@@ -209,27 +221,7 @@ const Departments: React.FC = () => {
         <Tag color={active ? 'success' : 'error'}>{active ? '启用' : '停用'}</Tag>
       ),
     },
-    {
-      title: '操作',
-      key: 'action',
-      width: 220,
-      render: (_: any, record: DepartmentInfo) => (
-        <Space>
-          <a onClick={() => handleCreate(record.id)}>新增子部门</a>
-          <a onClick={() => handleEdit(record)}>编辑</a>
-          <a onClick={() => handleOpenMembers(record)}>成员管理</a>
-          <Popconfirm
-            title="确认删除"
-            description={`确定要删除部门 "${record.name}" 吗？`}
-            onConfirm={() => handleDelete(record.id)}
-            okText="确认"
-            cancelText="取消"
-          >
-            <a style={{ color: '#ff4d4f' }}>删除</a>
-          </Popconfirm>
-        </Space>
-      ),
-    },
+    actions,
   ];
 
   // Employee Selection columns
@@ -266,9 +258,10 @@ const Departments: React.FC = () => {
         dataSource={treeData}
         columns={columns as any}
         rowKey="id"
+        scroll={{ x: 1030 }}
         loading={loading}
         pagination={false}
-        size="small"
+        size="middle"
         search={false}
         onChange={handleTableChange}
         options={{

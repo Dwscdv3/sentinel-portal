@@ -524,7 +524,31 @@ class DeviceSpecBearingResponse(DeviceSpecBearingInput):
 # ==========================================
 # DeviceInst
 # ==========================================
+class DeviceTreeNodeUpdate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    parent_id: UUID | None = None
+    name: str | None = Field(default=None, min_length=1, max_length=64)
+    leader_id: UUID | None = None
+    employee_ids: list[UUID] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_changes(self):
+        if not self.model_fields_set or ("name" in self.model_fields_set and self.name is None):
+            raise ValueError("请提供有效的组织名称、上级或人员变更")
+        return self
+
+
+class DeviceTreeNodeCreate(DeviceTreeNodeUpdate):
+    name: str = Field(min_length=1, max_length=64)
+
+
+class DeviceTreeAssign(BaseModel):
+    device_ids: list[UUID] = Field(min_length=1, max_length=200)
+    workshop_id: UUID | None
+
+
 class DeviceInstCreate(BaseModel):
+    workshop_id: UUID | None = None
     name: str
     device_spec_id: UUID
     code: str
@@ -537,6 +561,7 @@ class DeviceInstCreate(BaseModel):
 
 
 class DeviceInstUpdate(BaseModel):
+    workshop_id: UUID | None = None
     name: Optional[str] = None
     device_spec_id: Optional[UUID] = None
     code: Optional[str] = None
@@ -558,6 +583,7 @@ class DeviceSpecBrief(BaseModel):
 
 
 class DeviceInstResponse(BaseModel):
+    workshop_id: UUID | None = None
     id: UUID
     name: str
     device_spec_id: UUID

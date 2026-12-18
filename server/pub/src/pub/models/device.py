@@ -18,7 +18,7 @@ from sqlalchemy import (
     UniqueConstraint,
     Uuid,
 )
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import query_expression, relationship
 
 from pub.models import Base
 
@@ -250,6 +250,7 @@ class DeviceInst(Base):
 
     __tablename__ = "device_inst"
 
+    workshop_id = query_expression()
     id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
     name = Column(String(128), nullable=False, unique=True, index=True) # unique code for device instance, e.g. for QR code generation
     code = Column(String(64), nullable=False, unique=True, index=True)  # serial number for physical tracking
@@ -277,6 +278,54 @@ class DeviceInst(Base):
         lazy="selectin",
         uselist=True
     )
+
+
+class DeviceTreeNode(Base):
+    """Tenant-local group, company, factory or workshop. Only workshops hold devices."""
+
+    __tablename__ = "device_tree_node"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "parent_id", "name", name="uq_device_tree_sibling"),
+    )
+
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id = Column(Uuid(as_uuid=True), nullable=False)
+    parent_id = Column(Uuid(as_uuid=True), ForeignKey("device_tree_node.id", ondelete="RESTRICT"))
+    level = Column(SmallInteger, nullable=False, comment="1 集团，2 公司，3 工厂，4 车间")
+    name = Column(String(64), nullable=False)
+
+
+class DeviceTreeMember(Base):
+    """Direct production membership, independent of administrative departments."""
+
+    __tablename__ = "device_tree_member"
+    __table_args__ = (
+        UniqueConstraint("node_id", "is_leader", name="uq_device_tree_leader"),
+    )
+
+    node_id = Column(
+        Uuid(as_uuid=True), ForeignKey("device_tree_node.id", ondelete="CASCADE"), primary_key=True
+    )
+    employee_id = Column(
+        Uuid(as_uuid=True), ForeignKey("employee.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    # A unique index permits many NULLs (members) but only one TRUE per node.
+    is_leader = Column(Boolean, nullable=True, comment="负责人为 TRUE，普通成员为 NULL")
+
+
+class DeviceTreeAssignment(Base):
+    """Absence of an assignment means the device is unassigned."""
+
+    __tablename__ = "device_tree_assignment"
+
+    device_inst_id = Column(
+        Uuid(as_uuid=True), ForeignKey("device_inst.id", ondelete="CASCADE"), primary_key=True
+    )
+    workshop_id = Column(
+        Uuid(as_uuid=True), ForeignKey("device_tree_node.id", ondelete="RESTRICT"),
+        nullable=False, index=True,
+    )
+
 
 class Process(Base):
     """Device combo specification entity model"""
