@@ -115,8 +115,8 @@
   }
 }
 
-/* Customizing ProForm for dark mode */
-:global {
+/* Route styles remain loaded after navigation. Keep Ant overrides local. */
+.loginBox :global {
   .ant-form-item-label > label {
     color: #d1d5db !important;
   }
@@ -131,7 +131,7 @@
     border-radius: 12px;
     transition: all 0.3s ease;
     
-    &:hover, &:focus, &-focused {
+    &:hover, &:focus-within {
       background-color: rgba(255, 255, 255, 0.06) !important;
       border-color: #6366f1 !important;
       box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
