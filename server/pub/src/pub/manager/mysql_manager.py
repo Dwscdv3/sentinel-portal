@@ -1,14 +1,13 @@
 import logging
 from typing import AsyncGenerator
 
-from sqlalchemy import inspect, text
+from sqlalchemy import text
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 
+from pub.manager.device_image_schema import check_device_images
 from pub.manager.schema import schema_lock
-from pub.migrate_device_images import migrate as migrate_device_images
 from pub.models import Base, import_all_models
-from pub.models.device import DeviceInst, DeviceInstImage
 
 logger = logging.getLogger(__name__)
 
@@ -149,14 +148,7 @@ def bootstrap(conn: Connection) -> None:
     """Validate existing installations before the general ORM bootstrap."""
     import_all_models()
     with schema_lock(conn):
-        inspector = inspect(conn)
-        # A fresh install creates both tables in FK order. On existing databases
-        # check the parent and any branch-specific image table before create_all.
-        if (
-            inspector.has_table(DeviceInst.__tablename__)
-            or inspector.has_table(DeviceInstImage.__tablename__)
-        ):
-            migrate_device_images(conn, apply=True)
+        check_device_images(conn, allow_empty=True)
         Base.metadata.create_all(conn)
 
 

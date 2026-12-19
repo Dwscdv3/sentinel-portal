@@ -6,7 +6,18 @@ from sqlalchemy import Column, MetaData, Table, Uuid, create_engine, inspect
 from pub.manager.mysql_manager import bootstrap
 from pub.manager.schema import schema_lock
 from pub.migrate_device_images import SchemaConflict, migrate
+from pub.models import Base
 from pub.models.device import DeviceInst, DeviceInstImage
+
+
+def test_startup_defers_creation_to_orm(monkeypatch):
+    with create_engine("sqlite://").begin() as conn:
+        DeviceInst.__table__.create(conn)
+        create_all = Mock()
+        monkeypatch.setattr(Base.metadata, "create_all", create_all)
+        bootstrap(conn)
+        create_all.assert_called_once_with(conn)
+        assert not inspect(conn).has_table(DeviceInstImage.__tablename__)
 
 
 def test_check_create_and_repeat_without_other_branches():

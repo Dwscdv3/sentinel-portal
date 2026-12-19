@@ -4,59 +4,21 @@ import argparse
 import os
 import sys
 
-from sqlalchemy import create_engine, inspect, make_url
+from sqlalchemy import create_engine, make_url
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
+from pub.manager.device_image_schema import check_device_images
 from pub.manager.schema import SchemaConflict, check_database, schema_lock
-from pub.models.device import DeviceInst, DeviceInstImage
+from pub.models import Base
+from pub.models.device import DeviceInstImage
 
 
 def migrate(conn: Connection, *, apply: bool = False) -> bool:
-    """Return whether creation was needed. Callers hold schema_lock for writes."""
-    inspector = inspect(conn)
-    parent = DeviceInst.__tablename__
-    table = DeviceInstImage.__table__
-    if not inspector.has_table(parent):
-        raise SchemaConflict("缺少设备表，请先初始化业务库")
-    pk = inspector.get_pk_constraint(parent)["constrained_columns"]
-    columns = {c["name"]: c for c in inspector.get_columns(parent)}
-    if pk != ["id"] or getattr(columns["id"]["type"], "length", None) != 32:
-        raise SchemaConflict("设备表主键与图片表的设备引用不兼容")
-
-    missing = not inspector.has_table(table.name)
-    if missing:
-        if not apply:
-            return True
-        table.create(conn, checkfirst=True)
-        inspector = inspect(conn)
-
-    if inspector.get_pk_constraint(table.name)["constrained_columns"] != ["id"]:
-        raise SchemaConflict("图片表主键不兼容")
-    columns = {c["name"]: c for c in inspector.get_columns(table.name)}
-    for field in table.columns:
-        actual = columns.get(field.name)
-        expected = field.type.compile(dialect=conn.dialect)
-        if (not actual or actual["nullable"] != field.nullable
-                or actual["type"].compile(dialect=conn.dialect) != expected):
-            raise SchemaConflict(f"图片表字段缺失或不兼容 {field.name}")
-
-    unique = inspector.get_unique_constraints(table.name)
-    indexes = inspector.get_indexes(table.name)
-    unique.extend(i for i in indexes if i["unique"])
-    if not any(i["column_names"] == ["object_name"] for i in unique):
-        raise SchemaConflict("图片对象名缺少唯一约束")
-    for field in ("tenant_id", "device_inst_id"):
-        if not any(i["column_names"][:1] == [field] for i in indexes):
-            raise SchemaConflict(f"图片表缺少索引 {field}")
-    if not any(
-        fk["constrained_columns"] == ["device_inst_id"]
-        and fk["referred_table"] == parent
-        and fk["referred_columns"] == ["id"]
-        and fk["options"].get("ondelete") == "CASCADE"
-        for fk in inspector.get_foreign_keys(table.name)
-    ):
-        raise SchemaConflict("图片表的设备引用缺少级联删除外键")
+    """The standalone command must not create tables belonging to other features."""
+    missing = check_device_images(conn)
+    if apply and missing:
+        Base.metadata.create_all(conn, tables=[DeviceInstImage.__table__])
     return missing
 
 
