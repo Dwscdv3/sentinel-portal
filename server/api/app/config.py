@@ -46,6 +46,7 @@ class Settings(BaseSettings):
     minio_secret_key: str = "your_minio_secret_key"
     minio_secure: bool = False
     minio_bucket: str = "fft"
+    minio_device_image_bucket: str = "device-images"
 
     # MQTT Configuration
     mqtt_host: str = "host_name_or_ip_address"

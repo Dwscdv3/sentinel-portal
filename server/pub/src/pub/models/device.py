@@ -278,6 +278,29 @@ class DeviceInst(Base):
         uselist=True
     )
 
+
+class DeviceInstImage(Base):
+    """Images attached to a device instance, stored in MinIO."""
+
+    __tablename__ = "device_inst_image"
+
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
+    device_inst_id = Column(
+        Uuid(as_uuid=True),
+        ForeignKey("device_inst.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    tenant_id = Column(Uuid(as_uuid=True), nullable=False, index=True)
+    bucket_name = Column(String(64), nullable=False)
+    object_name = Column(String(255), nullable=False, unique=True)
+    file_name = Column(String(255), nullable=False)
+    content_type = Column(String(64), nullable=False)
+    file_size = Column(Integer, nullable=False, default=0)
+    sort_order = Column(Integer, nullable=False, default=0)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+
 class Process(Base):
     """Device combo specification entity model"""
 

@@ -23,6 +23,17 @@ export type DeviceInst = {
   diagnosis_task_total?: number;
 };
 
+export type DeviceInstImage = {
+  id: string;
+  device_inst_id: string;
+  file_name: string;
+  content_type: string;
+  file_size: number;
+  sort_order: number;
+  created_at: string;
+  url: string;
+};
+
 export type DeviceDiagnosisTaskResult = {
   tasks: Array<{
     id: string;
@@ -90,5 +101,27 @@ export async function createDeviceDiagnosisTasks(
   return request<DeviceDiagnosisTaskResult>(`/api/v1/devices/${deviceId}/diagnosis-tasks`, {
     method: 'POST',
     data: payload || {},
+  });
+}
+
+export async function listDeviceInstImages(deviceId: string) {
+  return request<DeviceInstImage[]>(`/api/v1/device-insts/${deviceId}/images`, {
+    method: 'GET',
+  });
+}
+
+export async function uploadDeviceInstImage(deviceId: string, file: File) {
+  const formData = new FormData();
+  formData.append('file', file);
+  return request<DeviceInstImage>(`/api/v1/device-insts/${deviceId}/images`, {
+    method: 'POST',
+    data: formData,
+    timeout: 60000,
+  });
+}
+
+export async function deleteDeviceInstImage(deviceId: string, imageId: string) {
+  return request<{ message: string }>(`/api/v1/device-insts/${deviceId}/images/${imageId}`, {
+    method: 'DELETE',
   });
 }

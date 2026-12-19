@@ -2,24 +2,45 @@
 Device related management endpoints
 """
 
-from fastapi import APIRouter, Body, Depends, HTTPException, Query, BackgroundTasks
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Body,
+    Depends,
+    File,
+    HTTPException,
+    Query,
+    Response,
+    UploadFile,
+)
+from fastapi.security import HTTPAuthorizationCredentials
 from datetime import datetime
+from minio.error import S3Error
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List, Optional, cast
 from uuid import UUID
 from pydantic import ValidationError
 
+from app.config import settings
+from app.database import minio_manager
 from pub.services import get_session
 from pub.models.customer import Account as AccountModel
 from pub.models.device import (
     DeviceCategory,
     DeviceInst,
+    DeviceInstImage,
     DeviceOperationSchedule,
     DeviceSpec,
     ProcessDeviceItem,
 )
 from pub.models.sensor import SensorMonitoring
 from pub.services import LocationService
+from pub.services.device.device_image_service import (
+    MAX_DEVICE_IMAGE_BYTES,
+    DeviceImageService,
+    build_signed_content_url,
+    verify_image_signature,
+)
 
 from pub.services import (
     DeviceCategoryService,
@@ -37,7 +58,7 @@ from pub.services import (
 from pub.decorators.dashboard_cache import rebuild_dashboard_cache
 from pub.decorators.config_change import monitor_config_change
 
-from app.utils.auth import get_current_account
+from app.utils.auth import bearer_scheme, get_current_account
 from app.utils.response import success
 from pub.contract.devices import (
     DeviceCategoryCreate,
@@ -60,6 +81,7 @@ from pub.contract.devices import (
     DeviceSpecBearingReplace,
     DeviceSpecBearingResponse,
     DeviceInstCreate,
+    DeviceInstImageResponse,
     DeviceInstUpdate,
     DeviceInstResponse,
     DeviceDiagnosisTaskCreate,
@@ -86,13 +108,17 @@ async def _require_tenant_device(
     tenant_id: UUID,
     device_id: UUID,
 ):
-    if not await DeviceInstService.is_tenant_device_inst(
-        session,
-        tenant_id,
-        device_id,
-    ):
-        raise HTTPException(status_code=404, detail="Device not found")
+    await _ensure_tenant_device_exists(session, tenant_id, device_id)
     return await DeviceInstService.get_by_id(session, device_id)
+
+
+async def _ensure_tenant_device_exists(
+    session: AsyncSession,
+    tenant_id: UUID,
+    device_id: UUID,
+) -> None:
+    if not await DeviceInstService.is_tenant_device_inst(session, tenant_id, device_id):
+        raise HTTPException(status_code=404, detail="Device not found")
 
 
 async def _require_tenant_device_spec(
@@ -1237,8 +1263,161 @@ async def delete_device_inst(
 ):
     tenant_id = cast(UUID, current_account.tenant_id)
     db_obj = await _require_tenant_device(session, tenant_id, obj_id)
+    images: List[DeviceInstImage] = []
+    if minio_manager.client is not None:
+        if not await DeviceImageService.lock_device(session, obj_id):
+            raise HTTPException(status_code=404, detail="Device not found")
+        images = await DeviceImageService.list_images(session, tenant_id, obj_id, for_update=True)
     await DeviceInstService.delete(session, db_obj)
+    if images and minio_manager.client is not None:
+        await DeviceImageService.cleanup_minio_objects(minio_manager.client, images)
     return success({"message": "DeviceInst deleted successfully"})
+
+
+def _serialize_device_image(image: DeviceInstImage) -> DeviceInstImageResponse:
+    return DeviceInstImageResponse(
+        id=image.id,
+        device_inst_id=image.device_inst_id,
+        file_name=image.file_name,
+        content_type=image.content_type,
+        file_size=image.file_size,
+        sort_order=image.sort_order,
+        created_at=image.created_at,
+        url=build_signed_content_url(
+            secret=settings.jwt_secret_key,
+            api_prefix=settings.api_prefix,
+            tenant_id=image.tenant_id,
+            device_id=image.device_inst_id,
+            image_id=image.id,
+        ),
+    )
+
+
+@router.get("/device-insts/{obj_id}/images")
+async def list_device_inst_images(
+    obj_id: UUID,
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    tenant_id = cast(UUID, current_account.tenant_id)
+    await _ensure_tenant_device_exists(session, tenant_id, obj_id)
+    images = await DeviceImageService.list_images(session, tenant_id, obj_id)
+    return success([_serialize_device_image(image) for image in images])
+
+
+@router.post("/device-insts/{obj_id}/images")
+async def upload_device_inst_image(
+    obj_id: UUID,
+    file: UploadFile = File(...),
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    tenant_id = cast(UUID, current_account.tenant_id)
+    await _ensure_tenant_device_exists(session, tenant_id, obj_id)
+
+    try:
+        client = minio_manager.get_client()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail="对象存储服务未就绪") from exc
+
+    data = await file.read(MAX_DEVICE_IMAGE_BYTES + 1)
+    try:
+        created = await DeviceImageService.create_image(
+            session=session,
+            minio_client=client,
+            tenant_id=tenant_id,
+            device_id=obj_id,
+            bucket_name=settings.minio_device_image_bucket,
+            file_name=file.filename,
+            data=data,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.error("Failed to upload device image for %s: %s", obj_id, exc, exc_info=True)
+        raise HTTPException(status_code=500, detail="上传图片到对象存储失败") from exc
+
+    return success(_serialize_device_image(created))
+
+
+@router.delete("/device-insts/{obj_id}/images/{image_id}")
+async def delete_device_inst_image(
+    obj_id: UUID,
+    image_id: UUID,
+    current_account: AccountModel = Depends(get_current_account),
+    session: AsyncSession = Depends(get_session),
+):
+    tenant_id = cast(UUID, current_account.tenant_id)
+    await _ensure_tenant_device_exists(session, tenant_id, obj_id)
+    deleted = await DeviceImageService.delete_image(
+        session=session,
+        minio_client=minio_manager.client,
+        tenant_id=tenant_id,
+        device_id=obj_id,
+        image_id=image_id,
+    )
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Device image not found")
+    return success({"message": "Device image deleted successfully"})
+
+
+@router.get("/device-insts/{obj_id}/images/{image_id}/content")
+async def get_device_inst_image_content(
+    obj_id: UUID,
+    image_id: UUID,
+    exp: Optional[int] = Query(None),
+    sig: Optional[str] = Query(None),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
+    session: AsyncSession = Depends(get_session),
+):
+    image: Optional[DeviceInstImage] = None
+    if credentials is not None:
+        try:
+            account = await get_current_account(credentials)
+        except HTTPException:
+            return Response(status_code=401)
+        image = await DeviceImageService.get_image(
+            session, cast(UUID, account.tenant_id), obj_id, image_id
+        )
+        if image is None:
+            return Response(status_code=404)
+    elif exp is not None and sig:
+        candidate = await DeviceImageService.get_image_by_device_and_id(session, obj_id, image_id)
+        if candidate is None or not verify_image_signature(
+            secret=settings.jwt_secret_key,
+            tenant_id=candidate.tenant_id,
+            device_id=obj_id,
+            image_id=image_id,
+            exp=exp,
+            sig=sig,
+        ):
+            return Response(status_code=403)
+        image = candidate
+    else:
+        return Response(status_code=401)
+
+    try:
+        client = minio_manager.get_client()
+        raw_bytes = await DeviceImageService.read_image_bytes(client, image)
+    except RuntimeError:
+        return Response(status_code=503)
+    except S3Error as exc:
+        if exc.code in ("NoSuchKey", "NoSuchBucket"):
+            return Response(status_code=404)
+        logger.error("Failed to read device image %s from MinIO: %s", image_id, exc)
+        return Response(status_code=502)
+    except Exception as exc:
+        logger.error("Failed to read device image %s from MinIO: %s", image_id, exc)
+        return Response(status_code=502)
+
+    return Response(
+        content=raw_bytes,
+        media_type=image.content_type,
+        headers={
+            "Cache-Control": "private, max-age=300",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 # ==========================================

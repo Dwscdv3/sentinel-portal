@@ -557,6 +557,19 @@ class DeviceSpecBrief(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class DeviceInstImageResponse(BaseModel):
+    id: UUID
+    device_inst_id: UUID
+    file_name: str
+    content_type: str
+    file_size: int
+    sort_order: int = 0
+    created_at: datetime
+    url: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class DeviceInstResponse(BaseModel):
     id: UUID
     name: str

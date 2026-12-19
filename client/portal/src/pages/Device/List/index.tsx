@@ -16,6 +16,7 @@ import type { ColumnsType } from 'antd/es/table';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useNavigate } from 'react-router-dom';
 
+import DeviceImages from './DeviceImages';
 import EntityPicker from '@/components/EntityPicker';
 import {
   createDeviceDiagnosisTasks,
@@ -75,6 +76,7 @@ const DeviceListPage = () => {
   const actionRef = useRef<ActionType>();
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
+  const [previewingImage, setPreviewingImage] = useState(false);
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState<DeviceInstRecord | null>(null);
   const [copyMode, setCopyMode] = useState(false);
@@ -333,6 +335,8 @@ const DeviceListPage = () => {
         open={modalOpen}
         modalProps={{
           destroyOnHidden: true,
+          keyboard: !previewingImage,
+          afterClose: () => setPreviewingImage(false),
           onCancel: () => {
             setModalOpen(false);
             setEditing(null);
@@ -478,6 +482,9 @@ const DeviceListPage = () => {
           label="描述"
           rules={[{ max: 128, message: '描述最多128个字符' }]}
         />
+        {editing && !copyMode && (
+          <DeviceImages key={editing.id} deviceId={editing.id} onPreviewChange={setPreviewingImage} />
+        )}
       </ModalForm>
 
       <Modal
