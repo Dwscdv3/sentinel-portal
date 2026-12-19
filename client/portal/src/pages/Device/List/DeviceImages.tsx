@@ -223,14 +223,15 @@ export default function DeviceImages({ deviceId, onPreviewChange }: DeviceImages
       }}>
         {images.map((item) => (
           <div key={item.id} style={{ border: '1px solid #e6eaf0', borderRadius: 8, overflow: 'hidden' }}>
-            <div style={{ aspectRatio: '4 / 3', background: '#f1f5f9' }}>
+            {/* Clip at the frame so Chrome can downsample the full image before cropping. */}
+            <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', background: '#f1f5f9' }}>
               <Image
                 src={item.url}
                 alt={item.file_name}
                 loading="lazy"
                 width="100%"
                 height="100%"
-                style={{ objectFit: 'cover' }}
+                style={{ objectFit: 'cover', overflow: 'visible', display: 'block' }}
               />
             </div>
             <Flex align="center" gap={6} style={{ padding: '6px 8px' }}>
