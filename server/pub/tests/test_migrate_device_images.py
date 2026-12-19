@@ -64,7 +64,7 @@ def mysql_connection(database="test_db"):
     return conn
 
 
-@pytest.mark.parametrize("database", ["sentinel_snapshot", "mysql", "SYS", "information_schema"])
+@pytest.mark.parametrize("database", ["performance_schema", "mysql", "SYS", "information_schema"])
 def test_startup_rejects_protected_database_before_ddl(database):
     conn = mysql_connection(database)
     with pytest.raises(SchemaConflict, match="禁止修改"):

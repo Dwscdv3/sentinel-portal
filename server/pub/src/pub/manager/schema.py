@@ -6,7 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
 PROTECTED_DATABASES = {
-    "mysql", "sys", "information_schema", "performance_schema", "sentinel_snapshot",
+    "mysql", "sys", "information_schema", "performance_schema",
 }
 
 
