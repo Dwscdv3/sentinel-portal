@@ -1,10 +1,14 @@
 import logging
 from typing import AsyncGenerator
 
-from sqlalchemy import text
+from sqlalchemy import inspect, text
+from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 
+from pub.manager.schema import schema_lock
+from pub.migrate_device_images import migrate as migrate_device_images
 from pub.models import Base, import_all_models
+from pub.models.device import DeviceInst, DeviceInstImage
 
 logger = logging.getLogger(__name__)
 
@@ -141,6 +145,21 @@ async def ensure_device_spec_operation_fields(conn) -> None:
         )
 
 
+def bootstrap(conn: Connection) -> None:
+    """Validate existing installations before the general ORM bootstrap."""
+    import_all_models()
+    with schema_lock(conn):
+        inspector = inspect(conn)
+        # A fresh install creates both tables in FK order. On existing databases
+        # check the parent and any branch-specific image table before create_all.
+        if (
+            inspector.has_table(DeviceInst.__tablename__)
+            or inspector.has_table(DeviceInstImage.__tablename__)
+        ):
+            migrate_device_images(conn, apply=True)
+        Base.metadata.create_all(conn)
+
+
 class DatabaseManager:
     """Manager for MySQL database connections"""
 
@@ -186,9 +205,8 @@ class DatabaseManager:
             raise RuntimeError("Database engine not initialized. Call init() first.")
         if self._schema_ready:
             return
-        import_all_models()
         async with self.engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
+            await conn.run_sync(bootstrap)
         self._schema_ready = True
 
     async def close(self) -> None:

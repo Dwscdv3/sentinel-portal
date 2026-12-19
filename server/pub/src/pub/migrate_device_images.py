@@ -8,15 +8,12 @@ from sqlalchemy import create_engine, inspect, make_url
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
+from pub.manager.schema import SchemaConflict, check_database, schema_lock
 from pub.models.device import DeviceInst, DeviceInstImage
 
 
-class SchemaConflict(Exception):
-    """Existing structures must be reviewed before continuing."""
-
-
 def migrate(conn: Connection, *, apply: bool = False) -> bool:
-    """Return whether the image table needs creation. Never rewrite an existing table."""
+    """Return whether creation was needed. Callers hold schema_lock for writes."""
     inspector = inspect(conn)
     parent = DeviceInst.__tablename__
     table = DeviceInstImage.__table__
@@ -73,16 +70,15 @@ def main() -> int:
         url = make_url(os.environ.get("MYSQL_URL", ""))
         if url.get_backend_name() != "mysql" or not url.database or url.database != args.database:
             parser.error("请显式设置指向目标库的 MYSQL_URL，并核对 --database")
-        if apply and url.database.lower() in {
-            "mysql", "sys", "information_schema", "performance_schema", "sentinel_snapshot"
-        }:
-            parser.error("禁止修改该数据库")
         engine = create_engine(url.set(drivername="mysql+pymysql"), hide_parameters=True)
         try:
             with engine.begin() as conn:
-                if conn.exec_driver_sql("SELECT DATABASE()").scalar_one() != args.database:
-                    raise SchemaConflict("实际连接库名与目标不一致")
-                missing = migrate(conn, apply=apply)
+                if apply:
+                    with schema_lock(conn):
+                        missing = migrate(conn, apply=True)
+                else:
+                    check_database(conn)
+                    missing = migrate(conn)
         finally:
             engine.dispose()
     except SchemaConflict as exc:

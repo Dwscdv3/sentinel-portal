@@ -5,8 +5,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from pub.manager.database import db_manager, redis_manager
-from pub.models import Base, import_all_models
-from pub.models.diagnosis import DiagnosisNotificationDelivery
 from pub.services.wx.wx_service import WxService
 from pub.utils.logger import setup_logging
 
@@ -19,21 +17,10 @@ setup_logging(debug=settings.debug)
 logger = logging.getLogger(__name__)
 
 
-async def ensure_notification_schema() -> None:
-    if db_manager.engine is None:
-        raise RuntimeError("Database engine not initialized")
-
-    import_all_models()
-    _ = DiagnosisNotificationDelivery
-    async with db_manager.engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await db_manager.init(settings.mysql_url, settings.debug)
     redis_manager.init(settings.redis_url)
-    await ensure_notification_schema()
 
     wx_service = WxService(
         app_id=settings.wx_app_id,
